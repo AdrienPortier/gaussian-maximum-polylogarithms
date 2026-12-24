@@ -11,13 +11,23 @@ For three independent standard Gaussian variables, $\mathrm{E}[\max(G_1,G_2,G_3)
 
 **Independent variables (Theorem 1.2).** For $n\ge2$,
 
-$$\mathrm{E}[\max(G_1,\dots,G_n)]=\frac{n!}{2^{n-1}\sqrt\pi}\sum_{q=0}^{\lfloor n/2\rfloor-1}w_{n-2-2q}\,U_q,\qquad w_0=1,\quad w_N=\frac{2^{N-1}}{N!},$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/eq-max-n-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/eq-max-n-light.svg">
+    <img alt="Expected maximum of n independent standard Gaussian variables" src="assets/eq-max-n-light.svg">
+  </picture>
+</p>
 
 where $U_q$ is the expectation of the product of the signs of the consecutive differences of $2q+1$ independent centered Gaussian variables with explicit variances. For six and seven variables,
 
-$$\mathrm{E}[\max(G_1,\dots,G_6)]=\frac{45}{2\sqrt\pi}\Big(\frac13-\frac2\pi\arctan\frac1{\sqrt2}+U_2\Big)\approx1.26721,$$
-
-$$\mathrm{E}[\max(G_1,\dots,G_7)]=\frac{315}{4\sqrt\pi}\Big(\frac2{15}-\frac4{3\pi}\arctan\frac1{\sqrt2}+U_2\Big)\approx1.35218,$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/eq-max-6-7-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/eq-max-6-7-light.svg">
+    <img alt="Expected maximum for six and seven independent standard Gaussian variables" src="assets/eq-max-6-7-light.svg">
+  </picture>
+</p>
 
 where $U_2$ is an explicit double series of weight two.
 
