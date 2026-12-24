@@ -8,7 +8,7 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{xcolor,framed}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17, illustration/.style={
   width=7.6cm, height=5.6cm, axis lines=left, axis line style={black!45,-}, tick style={black!45},
@@ -93,7 +93,7 @@ Let $G_1,\dots,G_n$ be independent standard Gaussian variables. For small sample
 \]
 More generally, Afonja~\cite{Afonja1972} reduced the expected maximum of any centered Gaussian vector $(X_1,\dots,X_n)$ with affinely independent components to a linear combination of $(n-2)$-dimensional Gaussian orthant probabilities. Geometrically, an $m$-dimensional Gaussian orthant probability is the normalized volume of a spherical $(m-1)$-simplex in $S^{m-1}$, which can in turn be dissected into \emph{spherical orthoschemes}---simplices whose non-consecutive facets meet orthogonally. For $n\le5$, one has $m=n-2\le3$, so the relevant spherical simplices are at most two-dimensional (circular arcs in $S^1$ and spherical triangles in $S^2$); their normalized volumes are determined by their dihedral angles through elementary inverse trigonometric functions (weight~$1$).
 
-At $n=6$, however, one enters dimension $m=4$ and encounters three-dimensional spherical orthoschemes in $S^3$. As a function of its dihedral angles, the normalized volume of a spherical orthoscheme is the Schl\"afli function. Coxeter~\cite{Coxeter1935} showed in dimension three that it requires non-elementary dilogarithmic (Lobachevsky) functions of weight~$2$, and Aomoto~\cite{Aomoto1977} later represented the Schl\"afli function in all dimensions as an iterated integral. The deep connection between volumes of non-Euclidean simplices and multiple polylogarithms was developed by Goncharov~\cite{Goncharov1999}. Recently, Rudenko~\cite{Rudenko2023} established a striking formula expressing the volume of any hyperbolic orthoscheme as a sum over quadrangulations of a convex polygon, evaluated at square roots of cross-ratios, together with an underlying identity of framed mixed Hodge--Tate structures. On the probabilistic side, the interplay between expected maxima of correlated Gaussian vectors and the geometry of regular spherical simplices has been studied by Kabluchko, Litvak, and Zaporozhets~\cite{KLZ2017} and Kabluchko and Zaporozhets~\cite{KabluchkoZaporozhets2020}.
+At $n=6$, however, one enters dimension $m=4$ and encounters three-dimensional spherical orthoschemes in $S^3$. As a function of its dihedral angles, the normalized volume of a spherical orthoscheme is the Schl\"afli function. Coxeter~\cite{Coxeter1935} showed in dimension three that it requires non-elementary dilogarithmic (Lobachevsky) functions of weight~$2$, and Aomoto~\cite{Aomoto1977} later represented the Schl\"afli function in all dimensions as an iterated integral. The deep connection between volumes of non-Euclidean simplices and multiple polylogarithms was developed by Goncharov~\cite{Goncharov1999}. Recently, Rudenko~\cite{Rudenko2023} established a formula expressing the volume of any hyperbolic orthoscheme as a sum over quadrangulations of a convex polygon, evaluated at square roots of cross-ratios, together with an underlying identity of framed mixed Hodge--Tate structures. On the probabilistic side, the interplay between expected maxima of correlated Gaussian vectors and the geometry of regular spherical simplices has been studied by Kabluchko, Litvak, and Zaporozhets~\cite{KLZ2017} and Kabluchko and Zaporozhets~\cite{KabluchkoZaporozhets2020}.
 
 The purpose of this paper is to identify the exact class of special functions needed for $\EE[\max(X_1,\dots,X_n)]$ for every $n\ge2$ and to give explicit formulas. We first prove a spherical quadrangulation formula (Theorem~\ref{thm:main}) for the signed orthant expectation $U(x_0,\dots,x_{2q+1})$ of independent centered Gaussian variables with arbitrary variances. Our proof does not rely on the results of~\cite{Rudenko2023}: it is entirely elementary, combining Plackett's differential identity~\cite{Plackett1954} (the Gaussian counterpart of Schl\"afli's differential formula) with a rational-function cancellation across polygon dissections, and it directly yields an explicit domain of convergence together with control of the analytic continuation branches. From this we deduce finite multiple-polylogarithm formulas of weight at most $\lfloor n/2\rfloor-1$ for independent standard Gaussian variables (Theorem~\ref{thm:iid}) and for arbitrary centered Gaussian vectors with nonsingular difference covariance (Theorem~\ref{thm:general}), together with an unconditionally convergent positive-term series for the ordering probability $\PP(N_1>\dots>N_m>0)$ (Proposition~\ref{prop:series}).
 
@@ -109,7 +109,7 @@ Writing $N_i=G_i/\sqrt{\Delta_i}$ in terms of a standard Gaussian vector $\mathb
 \[
 K=\Bigl\{\mathbf y\in\R^m:\frac{y_1}{\sqrt{\Delta_1}}>\frac{y_2}{\sqrt{\Delta_2}}>\dots>\frac{y_m}{\sqrt{\Delta_m}}>0\Bigr\}.
 \]
-Its facets have inward normals $\mathbf u_i=\Delta_i^{-1/2}\mathbf e_i-\Delta_{i+1}^{-1/2}\mathbf e_{i+1}$ for $1\le i\le m-1$ and $\mathbf u_m=\Delta_m^{-1/2}\mathbf e_m$, which satisfy $\langle\mathbf u_i,\mathbf u_j\rangle=0$ whenever $|i-j|\ge2$. By rotational invariance of the standard Gaussian law, $\PP(N_1>\dots>N_m>0)$ is therefore precisely the normalized $(m-1)$-dimensional spherical volume of the orthoscheme $K\cap S^{m-1}$.
+Its facets have inward normals $\mathbf u_i=\Delta_i^{-1/2}\mathbf e_i-\Delta_{i+1}^{-1/2}\mathbf e_{i+1}$ for $1\le i\le m-1$ and $\mathbf u_m=\Delta_m^{-1/2}\mathbf e_m$, which satisfy $\langle\mathbf u_i,\mathbf u_j\rangle=0$ whenever $|i-j|\ge2$. By rotational invariance of the standard Gaussian distribution, $\PP(N_1>\dots>N_m>0)$ is therefore precisely the normalized $(m-1)$-dimensional spherical volume of the orthoscheme $K\cap S^{m-1}$.
 
 To analyze these ordering probabilities, we introduce their even-order signed building blocks. Let $q\ge1$ and $x_0<x_1<\dots<x_{2q+1}\le\infty$, and let $N_1,\dots,N_{2q+1}$ be independent centered Gaussian variables with $\Var N_i=1/(x_i-x_{i-1})$, with the convention that $N_{2q+1}=0$ when $x_{2q+1}=\infty$. Define
 \begin{equation}\label{eq:U}
@@ -312,20 +312,85 @@ The remainder of the paper is organized into two sections, whose logical depende
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Stealth, font=\small,
-  box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, minimum height=8mm}]
-\node[box] (du) at (0,2.2) {Lemma~\ref{lem:dU}\\ derivative of $U$};
-\node[box] (co) at (0,0.9) {Lemma~\ref{lem:convergence}\\ convergence};
-\node[box] (ca) at (0,-0.4) {Lemma~\ref{lem:cancel}\\ cancellation};
-\node[box] (main) at (4.4,0.9) {Theorem~\ref{thm:main}\\ quadrangulations};
-\node[box] (bl) at (4.4,-1.4) {Lemma~\ref{lem:blocks}\\ order probabilities};
-\node[box] (cone) at (4.4,-2.7) {Lemma~\ref{lem:cone}\\ dissection};
-\node[box] (iid) at (9.2,0.9) {Theorem~\ref{thm:iid}\\ independent};
-\node[box] (gen) at (9.2,-1.4) {Theorem~\ref{thm:general}\\ dependent};
-\draw[->] (du) -- (main); \draw[->] (co) -- (main); \draw[->] (ca) -- (main);
-\draw[->] (main) -- (iid); \draw[->] (main) -- (gen); \draw[->] (bl) -- (iid); \draw[->] (bl) -- (gen); \draw[->] (cone) -- (gen);
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\fontsize{8.3}{10.1}\selectfont,
+  execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\thinmuskip=3mu\medmuskip=4mu\thickmuskip=5mu},
+  box/.style={draw=black!50, rounded corners=3pt, align=center, inner sep=3.5pt, minimum height=10mm, text width=40mm},
+  analytic/.style={box, fill=green!12!white},
+  certified/.style={box, draw=orange!70!black, fill=orange!13},
+  literature/.style={box, fill=black!13},
+  result/.style={box, draw=black, very thick, fill=green!7!white},
+  open/.style={box, draw=red!55!black, dashed, fill=red!4},
+  dependency/.style={-{Stealth[length=2mm]}, black!65, thick, rounded corners=3pt},
+  heading/.style={font=\bfseries\fontsize{8.5}{10}\selectfont, text=black!65},
+  panel/.style={draw=black!40, rounded corners=4pt, inner sep=6pt, fill=black!2}
+]
+
+% Generated by maps.py; edit the specification there.
+
+\node[heading] at (0.0,1.00) {Literature};
+\node[heading] at (4.8,1.00) {Formula for $U$ (Sec.~\ref*{sec:quadrangulation})};
+\node[heading] at (9.6,1.00) {Maximum (Sec.~\ref*{sec:maximum})};
+\node[heading] at (14.4,1.00) {Results};
+\node[literature] (plackett) at (0.00,0.00) {\textbf{Plackett's identity}\\
+  Derivative of an orthant\\ probability in a correlation};
+\node[literature] (afonja) at (0.00,-3.34) {\textbf{Afonja's reduction}\\
+  Maximum as a sum of\\ orthant probabilities};
+\node[analytic] (dU) at (4.80,0.00) {\textbf{Derivative in $x_0$}\\
+  Two variables fewer\\
+  Lemma~\ref*{lem:dU}};
+\node[analytic] (cancel) at (4.80,-1.55) {\textbf{Cancellation}\\
+  Boundary terms cancel\\
+  Lemmas~\ref*{lem:convergence} and~\ref*{lem:cancel}};
+\node[analytic] (blocks) at (9.60,-2.57) {\textbf{Even blocks}\\
+  Products of functions $U$\\
+  Lemma~\ref*{lem:blocks}};
+\node[analytic] (cone) at (9.60,-4.12) {\textbf{Orthant dissection}\\
+  Cones cut into orthoschemes\\
+  Lemma~\ref*{lem:cone}};
+\node[analytic] (integ) at (9.60,-5.67) {\textbf{Iterated integration}\\
+  One variable at a time\\
+  Section~\ref*{sec:maximum}};
+\node[result] (main) at (14.40,-0.78) {\textbf{Quadrangulation formula}\\
+  $U$ by multiple polylogarithms\\
+  Theorem~\ref*{thm:main}};
+\node[result] (iid) at (14.40,-2.57) {\textbf{Independent variables}\\
+  $\EE[\max(G_1,\dots,G_n)]$, $n\ge2$\\
+  Theorem~\ref*{thm:iid}};
+\node[result] (general) at (14.40,-4.12) {\textbf{Dependent variables}\\
+  Nonsingular covariance\\
+  Theorem~\ref*{thm:general}};
+\node[result] (series) at (14.40,-5.67) {\textbf{Positive series}\\
+  Series of positive terms\\
+  Proposition~\ref*{prop:series}};
+\coordinate (panel0) at ($(main.east)+(0.5,0)$);
+\begin{scope}[on background layer]
+  \node[panel, fit=(main)(iid)(general)(series)(panel0)] {};
+  \draw[dependency] (plackett) -- (dU);
+  \draw[dependency] (dU.east) -- ++(0.4,0) |- (main.west);
+  \draw[dependency] (cancel.east) -- ++(0.4,0) |- (main.west);
+  \draw[dependency] (afonja.east) -- ++(0.4,0) |- (blocks.west);
+  \draw[dependency] (afonja.east) -- ++(0.4,0) |- (cone.west);
+  \draw[dependency] (blocks) -- (iid);
+  \draw[dependency] (cone) -- (general);
+  \draw[dependency] (integ) -- (series);
+  \draw[dependency] (main.east) -- ++(0.42,0) |- (iid.east);
+  \draw[dependency] (main.east) -- ++(0.42,0) |- (general.east);
+\end{scope}
+\begin{scope}[shift={(-1.90,-6.47)}, every node/.style={font=\fontsize{8}{9.5}\selectfont, anchor=west}]
+  \draw[draw=black, very thick, fill=green!7!white, rounded corners=1pt] (0,1.57) rectangle ++(0.28,0.24);
+  \node at (0.4,1.69) {Result of the paper};
+  \draw[draw=black!50, fill=green!12!white, rounded corners=1pt] (0,1.15) rectangle ++(0.28,0.24);
+  \node at (0.4,1.27) {Analytical step};
+  \draw[draw=black!50, fill=black!13, rounded corners=1pt] (0,0.73) rectangle ++(0.28,0.24);
+  \node at (0.4,0.85) {Literature};
+  \draw[dependency] (0,0.43) -- ++(0.56,0);
+  \node at (0.65,0.43) {Used in the proof};
+\end{scope}
 \end{tikzpicture}
-\caption{Logical architecture of the proofs: Section~\ref{sec:quadrangulation} combines the differential identity, convergence bounds, and rational-function cancellation to prove the quadrangulation formula (Theorem~\ref{thm:main}), which Section~\ref{sec:maximum} pairs with block factorization and orthant dissection to establish the independent and dependent expected-maximum formulas.}\label{fig:scheme}
+}
+\caption{Structure of the proofs. Each arrow points from a statement to a step or a result whose proof uses it.}\label{fig:scheme}
 \end{figure}
 
 \section{The quadrangulation formula}\label{sec:quadrangulation}
@@ -453,14 +518,14 @@ Writing $Z_i\defeq N_i-N_{i+1}$, we have
 \[
 \PP(N_1>\dots>N_{m+1})=2^{-m}\,\EE\Bigl[\prod_{i=1}^m(1+\sgn Z_i)\Bigr]=2^{-m}\sum_{I\subseteq\{1,\dots,m\}}\EE\Bigl[\prod_{i\in I}\sgn Z_i\Bigr].
 \]
-Decompose $I$ into its maximal contiguous intervals $I_1,\dots,I_s$, which are pairwise disjoint and non-adjacent. Because $Z_i$ and $Z_j$ share no underlying variable when $|i-j|\ge2$, the block products $\prod_{i\in I_r}\sgn Z_i$ are mutually independent. If $|I_r|$ is odd, negating $(N_1,\dots,N_{m+1})$ reverses the sign of $\prod_{i\in I_r}\sgn Z_i$ without altering its law, so its expectation vanishes. If $I_r=\{a+1,\dots,a+2q\}$ has even length, then $\EE[\prod_{i\in I_r}\sgn Z_i]=U(x_a,\dots,x_{a+2q+1})$, since the product involves $N_{a+1},\dots,N_{a+2q+1}$.
+Decompose $I$ into its maximal contiguous intervals $I_1,\dots,I_s$, which are pairwise disjoint and non-adjacent. Because $Z_i$ and $Z_j$ share no underlying variable when $|i-j|\ge2$, the block products $\prod_{i\in I_r}\sgn Z_i$ are mutually independent. If $|I_r|$ is odd, negating $(N_1,\dots,N_{m+1})$ reverses the sign of $\prod_{i\in I_r}\sgn Z_i$ without altering its distribution, so its expectation vanishes. If $I_r=\{a+1,\dots,a+2q\}$ has even length, then $\EE[\prod_{i\in I_r}\sgn Z_i]=U(x_a,\dots,x_{a+2q+1})$, since the product involves $N_{a+1},\dots,N_{a+2q+1}$.
 \end{proof}
 
 We recall Afonja's formula~\cite{Afonja1972}: if $(X_1,\dots,X_n)$ is a centered Gaussian vector whose differences $(X_1-X_n,\dots,X_{n-1}-X_n)$ have nonsingular covariance matrix, then
 \begin{equation}\label{eq:afonja}
 \EE[\max(X_1,\dots,X_n)]=\sum_{1\le i<j\le n}\sqrt{\frac{D_{ij}}{2\pi}}\;\PP(Y_k>0\text{ for all }k\ne i,j),
 \end{equation}
-where $D_{ij}=\Var(X_i-X_j)$ and $\mathbf Y=(Y_k)_{k\ne i,j}$ has the conditional law of $(X_i-X_k)_{k\ne i,j}$ given $X_i=X_j$. For completeness we include the brief proof: applying Gaussian integration by parts to a smooth approximation $M_\eps(\mathbf x)$ of $\max_i x_i$ (such as $\eps\log\sum_{i=1}^n e^{x_i/\eps}$, which satisfies $\sum_j\partial_i\partial_j M_\eps=0$) yields
+where $D_{ij}=\Var(X_i-X_j)$ and $\mathbf Y=(Y_k)_{k\ne i,j}$ has the conditional distribution of $(X_i-X_k)_{k\ne i,j}$ given $X_i=X_j$. For completeness we include the brief proof: applying Gaussian integration by parts to a smooth approximation $M_\eps(\mathbf x)$ of $\max_i x_i$ (such as $\eps\log\sum_{i=1}^n e^{x_i/\eps}$, which satisfies $\sum_j\partial_i\partial_j M_\eps=0$) yields
 \[
 \EE\Bigl[\sum_{i=1}^n X_i\,\partial_i M_\eps(\mathbf X)\Bigr]=\sum_{1\le i<j\le n}D_{ij}\,\EE[-\partial_i\partial_j M_\eps(\mathbf X)].
 \]

@@ -25,7 +25,7 @@ where $U_q$ is the expectation of the product of the signs of the consecutive di
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/eq-max-6-7-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/eq-max-6-7-light.svg">
-    <img alt="Expected maximum for six and seven independent standard Gaussian variables" src="assets/eq-max-6-7-light.svg">
+    <img alt="Expected maximum of six and of seven independent standard Gaussian variables" src="assets/eq-max-6-7-light.svg">
   </picture>
 </p>
 
