@@ -5,7 +5,6 @@
 \usepackage[english]{babel}
 \usepackage{lmodern,microtype}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs,array}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{xcolor,framed}
 \usepackage{tikz}
@@ -34,9 +33,10 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
-\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remark}{Remark}[section]
 \numberwithin{equation}{section}
 
 % Intervals: [a,b] closed, ]a,b[ open.
@@ -73,7 +73,7 @@
 \maketitle
 
 \begin{abstract}
-We express the expected maximum of $n$ centered, jointly Gaussian variables with nonsingular covariance of the differences, for every $n$, by finitely many multiple polylogarithms of weight at most $\lfloor n/2\rfloor-1$ at explicit algebraic arguments. For independent standard variables the arguments are square roots of rational numbers. The main step is a formula for the probability that independent centered Gaussian variables with arbitrary variances are in decreasing order. It is a sum over the dissections of a convex polygon into quadrilaterals, and the arguments are square roots of cross-ratios of the partial sums of the inverse variances. A formula of this type for the volumes of hyperbolic orthoschemes is due to Rudenko (2023). We give an elementary proof in the spherical case, by the differential formula of Schl\"afli and a cancellation of rational functions. We also give a series with positive terms that converges for all variances.
+We express the expected maximum of $n$ centered, jointly Gaussian variables whose differences have nonsingular covariance matrix, for every $n\ge2$, in terms of finitely many multiple polylogarithms of weight at most $\lfloor n/2\rfloor-1$ evaluated at explicit algebraic arguments. For independent standard Gaussian variables the arguments are square roots of positive rational numbers up to factors $\pm1$ and $\pm\ii$. The main ingredient is a quadrangulation formula for the signed expectation $\EE[\prod_{i=1}^{2q}\sgn(N_i-N_{i+1})]$ of independent centered Gaussian variables with arbitrary variances, from which the ordering probability $\PP(N_1>\dots>N_m>0)$ follows directly: it is a sum over dissections of a convex $(2q+2)$-gon into quadrilaterals, with arguments given by square roots of cross-ratios of the partial sums of the inverse variances. An analogous formula for volumes of hyperbolic orthoschemes is due to Rudenko (2023). Here we give an elementary, self-contained proof in the spherical setting, using Plackett's identity (the Gaussian counterpart of Schl\"afli's differential formula) and an exact cancellation of rational functions; this also yields an explicit domain of absolute convergence and controls the analytic continuation branches. Finally, we derive a positive-term series for $\PP(N_1>\dots>N_m>0)$ that converges unconditionally for all variances.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Expected maximum, Gaussian vector, order statistics, orthant probability, multiple polylogarithm, orthoscheme, Schl\"afli function, cross-ratio.
@@ -82,50 +82,105 @@ We express the expected maximum of $n$ centered, jointly Gaussian variables with
 
 \section{Introduction}\label{sec:intro}
 
-\subsection{The question}
+Let $G_1,\dots,G_n$ be independent standard Gaussian variables. For small sample sizes, the expected maximum $\EE[\max(G_1,\dots,G_n)]$ admits classical elementary expressions:
+\[
+\EE[\max(G_1,G_2)]=\frac1{\sqrt\pi},\qquad
+\EE[\max(G_1,G_2,G_3)]=\frac3{2\sqrt\pi},
+\]
+\[
+\EE[\max(G_1,\dots,G_4)]=\frac3{\sqrt\pi}\Bigl(1-\frac2\pi\arctan\frac1{\sqrt2}\Bigr),\qquad
+\EE[\max(G_1,\dots,G_5)]=\frac5{\sqrt\pi}\Bigl(1-\frac3\pi\arctan\frac1{\sqrt2}\Bigr).
+\]
+More generally, Afonja~\cite{Afonja1972} reduced the expected maximum of any centered Gaussian vector $(X_1,\dots,X_n)$ with affinely independent components to a linear combination of $(n-2)$-dimensional Gaussian orthant probabilities. Geometrically, an $m$-dimensional Gaussian orthant probability is the normalized volume of a spherical $(m-1)$-simplex in $S^{m-1}$, which can in turn be dissected into \emph{spherical orthoschemes}---simplices whose non-consecutive facets meet orthogonally. For $n\le5$, one has $m=n-2\le3$, so the relevant spherical simplices are at most two-dimensional (circular arcs in $S^1$ and spherical triangles in $S^2$); their normalized volumes are determined by their dihedral angles through elementary inverse trigonometric functions (weight~$1$).
 
-Let $G_1,\dots,G_n$ be independent standard Gaussian variables. For $n\le5$ the number $\EE[\max(G_1,\dots,G_n)]$ is an elementary expression; for example, $\EE[\max(G_1,G_2,G_3)]=\frac3{2\sqrt\pi}$. More generally, Afonja~\cite{Afonja1972} expressed the expected maximum of dependent Gaussian variables by orthant probabilities, which are elementary for $n\le5$. For larger $n$ no elementary expression is known. Which functions are needed for every $n$, and what is the formula?
+At $n=6$, however, one enters dimension $m=4$ and encounters three-dimensional spherical orthoschemes in $S^3$. As a function of its dihedral angles, the normalized volume of a spherical orthoscheme is the Schl\"afli function. Coxeter~\cite{Coxeter1935} showed in dimension three that it requires non-elementary dilogarithmic (Lobachevsky) functions of weight~$2$, and Aomoto~\cite{Aomoto1977} later represented the Schl\"afli function in all dimensions as an iterated integral. The deep connection between volumes of non-Euclidean simplices and multiple polylogarithms was developed by Goncharov~\cite{Goncharov1999}. Recently, Rudenko~\cite{Rudenko2023} established a striking formula expressing the volume of any hyperbolic orthoscheme as a sum over quadrangulations of a convex polygon, evaluated at square roots of cross-ratios, together with an underlying identity of framed mixed Hodge--Tate structures. On the probabilistic side, the interplay between expected maxima of correlated Gaussian vectors and the geometry of regular spherical simplices has been studied by Kabluchko, Litvak, and Zaporozhets~\cite{KLZ2017} and Kabluchko and Zaporozhets~\cite{KabluchkoZaporozhets2020}.
 
-\subsection{Main results}
+The purpose of this paper is to identify the exact class of special functions needed for $\EE[\max(X_1,\dots,X_n)]$ for every $n\ge2$ and to give explicit formulas. We first prove a spherical quadrangulation formula (Theorem~\ref{thm:main}) for the signed orthant expectation $U(x_0,\dots,x_{2q+1})$ of independent centered Gaussian variables with arbitrary variances. Our proof does not rely on the results of~\cite{Rudenko2023}: it is entirely elementary, combining Plackett's differential identity~\cite{Plackett1954} (the Gaussian counterpart of Schl\"afli's differential formula) with a rational-function cancellation across polygon dissections, and it directly yields an explicit domain of convergence together with control of the analytic continuation branches. From this we deduce finite multiple-polylogarithm formulas of weight at most $\lfloor n/2\rfloor-1$ for independent standard Gaussian variables (Theorem~\ref{thm:iid}) and for arbitrary centered Gaussian vectors with nonsingular difference covariance (Theorem~\ref{thm:general}), together with an unconditionally convergent positive-term series for the ordering probability $\PP(N_1>\dots>N_m>0)$ (Proposition~\ref{prop:series}).
 
-\paragraph{Ordered Gaussian variables.} Let $q\ge1$ and $x_0<x_1<\dots<x_{2q+1}\le\infty$. Let $N_1,\dots,N_{2q+1}$ be independent centered Gaussian variables with $\Var N_i=1/(x_i-x_{i-1})$; if $x_{2q+1}=\infty$, then $N_{2q+1}=0$. Let
+\subsection{Quadrangulations and ordered Gaussian variables}
+
+Let $m\ge1$ and $x_0<x_1<\dots<x_m<\infty$, and set $\Delta_i\defeq x_i-x_{i-1}>0$ for $1\le i\le m$. Let $N_1,\dots,N_m$ be independent centered Gaussian variables with variances $\Var N_i=1/\Delta_i$.
+
+\begin{definition}[Spherical orthoschemes]\label{def:orthoscheme}
+A \emph{spherical orthoscheme} in $S^{m-1}$ is a spherical $(m-1)$-simplex whose facets $F_1,\dots,F_m$ can be ordered so that non-consecutive facets are orthogonal, that is, the dihedral angle between $F_i$ and $F_j$ equals $\pi/2$ whenever $|i-j|\ge2$.
+\end{definition}
+
+Writing $N_i=G_i/\sqrt{\Delta_i}$ in terms of a standard Gaussian vector $\mathbf G=(G_1,\dots,G_m)$ in $\R^m$, the ordering event $\{N_1>\dots>N_m>0\}$ coincides with $\{\mathbf G\in K\}$, where $K$ is the simplicial cone
+\[
+K=\Bigl\{\mathbf y\in\R^m:\frac{y_1}{\sqrt{\Delta_1}}>\frac{y_2}{\sqrt{\Delta_2}}>\dots>\frac{y_m}{\sqrt{\Delta_m}}>0\Bigr\}.
+\]
+Its facets have inward normals $\mathbf u_i=\Delta_i^{-1/2}\mathbf e_i-\Delta_{i+1}^{-1/2}\mathbf e_{i+1}$ for $1\le i\le m-1$ and $\mathbf u_m=\Delta_m^{-1/2}\mathbf e_m$, which satisfy $\langle\mathbf u_i,\mathbf u_j\rangle=0$ whenever $|i-j|\ge2$. By rotational invariance of the standard Gaussian law, $\PP(N_1>\dots>N_m>0)$ is therefore precisely the normalized $(m-1)$-dimensional spherical volume of the orthoscheme $K\cap S^{m-1}$.
+
+To analyze these ordering probabilities, we introduce their even-order signed building blocks. Let $q\ge1$ and $x_0<x_1<\dots<x_{2q+1}\le\infty$, and let $N_1,\dots,N_{2q+1}$ be independent centered Gaussian variables with $\Var N_i=1/(x_i-x_{i-1})$, with the convention that $N_{2q+1}=0$ when $x_{2q+1}=\infty$. Define
 \begin{equation}\label{eq:U}
-U(x_0,\dots,x_{2q+1})\defeq\EE\Big[\prod_{i=1}^{2q}\sgn(N_i-N_{i+1})\Big].
+U(x_0,\dots,x_{2q+1})\defeq\EE\Bigl[\prod_{i=1}^{2q}\sgn(N_i-N_{i+1})\Bigr].
 \end{equation}
-The probability of every order of independent centered Gaussian variables is a polynomial in such numbers (Lemma~\ref{lem:blocks}).
+As we show in Lemma~\ref{lem:blocks}, the probability of any ordering of independent centered Gaussian variables is a polynomial in such expectations $U$.
 
-\paragraph{Quadrangulations.} Let $P$ be a convex polygon with the vertices $0,1,\dots,2q+1$ in this order. A \emph{quadrangulation} $Q$ of $P$ is a dissection of $P$ into quadrilaterals by diagonals; it has $q$ quadrilaterals, and there are $\frac1{2q+1}\binom{3q}q$ quadrangulations. For a quadrilateral $v$ with the vertices $v_0<v_1<v_2<v_3$ let
+\begin{definition}[Rooted quadrangulations and admissible labelings]\label{def:quad}
+Let $q\ge1$, and let $P$ be a convex $(2q+2)$-gon with vertices $0,1,\dots,2q+1$ in cyclic order.
+\begin{enumerate}
+\item A \emph{quadrangulation} $Q$ of $P$ is a dissection of $P$ into quadrilaterals by non-crossing diagonals. Every quadrangulation contains $q$ quadrilaterals, and the total number of quadrangulations of $P$ is the Fuss--Catalan number $\frac1{2q+1}\binom{3q}q$.
+\item Each quadrilateral $v\in Q$ has vertices $v_0<v_1<v_2<v_3$ of alternating parity (since every diagonal splits $P$ into subpolygons with evenly many vertices). Given $x_0<\dots<x_{2q+1}\le\infty$, its \emph{cross-ratio} and \emph{parity} are
 \begin{equation}\label{eq:cross}
 c_v\defeq\frac{(x_{v_1}-x_{v_0})(x_{v_3}-x_{v_2})}{(x_{v_2}-x_{v_1})(x_{v_3}-x_{v_0})},\qquad\eps_v\defeq(-1)^{v_0};
 \end{equation}
-for $v_3=2q+1$ and $x_{2q+1}=\infty$ the quotient of the two infinite factors is replaced by $1$. We call $v$ \emph{even} if $\eps_v=1$ and \emph{odd} if $\eps_v=-1$. The quadrilateral with the side $\{0,2q+1\}$ is the \emph{root}. For every other $v\in Q$ the quadrilateral on the other side of $\{v_0,v_3\}$ is the \emph{parent} of $v$, and $v$ is its \emph{child}. A labeling $k$ of $Q$ assigns an odd number $k_v\in\{1,3,5,\dots\}$ to every $v\in Q$. It is \emph{admissible} if for every child $w$ of $v$
+when $v_3=2q+1$ and $x_{2q+1}=\infty$, the ratio $(x_{v_3}-x_{v_2})/(x_{v_3}-x_{v_0})$ is replaced by $1$. We call $v$ \emph{even} if $\eps_v=1$ and \emph{odd} if $\eps_v=-1$.
+\item The unique quadrilateral containing the boundary edge $\{0,2q+1\}$ is the \emph{root} of $Q$; note that it is always even, since $v_0=0$. For every other $v\in Q$, the unique quadrilateral on the opposite side of $\{v_0,v_3\}$ is the \emph{parent} of $v$, and $v$ is a \emph{child} of its parent. This equips $Q$ with a rooted tree structure in which each quadrilateral has at most three children, attached to its sides $\{v_0,v_1\}$, $\{v_1,v_2\}$, and $\{v_2,v_3\}$.
+\item An \emph{odd labeling} $k=(k_v)_{v\in Q}$ assigns an odd positive integer $k_v\in\{1,3,5,\dots\}$ to each $v\in Q$. It is \emph{admissible} if for every parent $v\in Q$ and every child $w$ of $v$,
 \begin{equation}\label{eq:admissible}
 k_w\le k_v\ \text{ if $v$ is even},\qquad k_w<k_v\ \text{ if $v$ is odd}.
 \end{equation}
-Let $\mathcal D$ be the set of all $(x_0,\dots,x_{2q+1})$ such that for $1\le p\le q$ and all $0=j_0<j_1<\dots<j_{2p+1}=2q+1$ with alternating parity
+\end{enumerate}
+\end{definition}
+
+Let $\mathcal D$ denote the set of all tuples $(x_0,\dots,x_{2q+1})$ with $x_0<\dots<x_{2q+1}\le\infty$ such that for every $1\le p\le q$ and all indices $0=j_0<j_1<\dots<j_{2p+1}=2q+1$ of alternating parity,
 \begin{equation}\label{eq:C}
-C(j_0,\dots,j_{2p+1})\defeq\frac{\prod_{i=0}^{p}(x_{j_{2i+1}}-x_{j_{2i}})}{(x_{j_{2p+1}}-x_{j_0})\prod_{i=1}^{p}(x_{j_{2i}}-x_{j_{2i-1}})}<1 .
+C(j_0,\dots,j_{2p+1})\defeq\frac{\prod_{i=0}^{p}(x_{j_{2i+1}}-x_{j_{2i}})}{(x_{j_{2p+1}}-x_{j_0})\prod_{i=1}^{p}(x_{j_{2i}}-x_{j_{2i-1}})}<1,
 \end{equation}
+again replacing the ratio of the two infinite factors by $1$ when $x_{2q+1}=\infty$.
 
 \begin{mainresult}
 \begin{theorem}[Quadrangulation formula]\label{thm:main}
-For $(x_0,\dots,x_{2q+1})\in\mathcal D$
+For every $(x_0,\dots,x_{2q+1})\in\mathcal D$,
 \begin{equation}\label{eq:main}
-U(x_0,\dots,x_{2q+1})=\Big(\frac2\pi\Big)^q\sum_Q\ \sum_{k}\ \prod_{v\in Q}\frac{\ii\,\eps_v}{k_v}\Big(\ii\,c_v^{\eps_v/2}\Big)^{k_v},
+U(x_0,\dots,x_{2q+1})=\Bigl(\frac2\pi\Bigr)^q\sum_Q\ \sum_{k}\ \prod_{v\in Q}\frac{\ii\,\eps_v}{k_v}\bigl(\ii\,c_v^{\eps_v/2}\bigr)^{k_v},
 \end{equation}
-where $Q$ runs through all quadrangulations of $P$ and $k$ through all admissible labelings of $Q$. The sum converges absolutely, and all terms are real. For all other $(x_0,\dots,x_{2q+1})$ the formula holds if the sum over $k$ is replaced for every $Q$ by its analytic continuation along a common path that starts in $\mathcal D$, stays close to the real points, and avoids the singularities.
+where $Q$ runs over all quadrangulations of $P$ and $k$ over all admissible labelings of $Q$. The series converges absolutely, and every term is real. For all other tuples $x_0<\dots<x_{2q+1}\le\infty$, formula~\eqref{eq:main} remains valid if the inner sum over $k$ is replaced for each $Q$ by its analytic continuation along a common path starting in $\mathcal D$, staying within a small complex neighborhood of the real configurations, and avoiding the singularities.
 \end{theorem}
 \end{mainresult}
 
-The sum over $k$ is a multiple polylogarithm. For $|z_1|,\dots,|z_d|<1$ and positive integers $n_i$ let
+Each inner sum over $k$ in~\eqref{eq:main} is a linear combination of multiple polylogarithms.
+
+\begin{definition}[Multiple polylogarithms]\label{def:mpl}
+For integers $n_1,\dots,n_d\ge1$ and complex arguments $z_1,\dots,z_d$ satisfying $|z_r z_{r+1}\cdots z_d|<1$ for every $1\le r\le d$ (in particular, on the open unit polydisc $|z_1|,\dots,|z_d|<1$), the \emph{multiple polylogarithm} of \emph{weight} $n_1+\dots+n_d$ and \emph{depth} $d$ is the absolutely convergent series
 \[
-\Li_{n_1,\dots,n_d}(z_1,\dots,z_d)\defeq\sum_{0<m_1<\dots<m_d}\frac{z_1^{m_1}\cdots z_d^{m_d}}{m_1^{n_1}\cdots m_d^{n_d}}
+\Li_{n_1,\dots,n_d}(z_1,\dots,z_d)\defeq\sum_{0<m_1<\dots<m_d}\frac{z_1^{m_1}\cdots z_d^{m_d}}{m_1^{n_1}\cdots m_d^{n_d}}.
 \]
-be the multiple polylogarithm of the weight $n_1+\dots+n_d$ and the depth $d$. The admissible labelings of $Q$ can be divided according to the order of the labels and the equalities between them, and the restriction to odd labels is a mean over the signs of the arguments. So for every $Q$ the sum over $k$ is a finite linear combination with rational coefficients, up to the factor $\pm\ii^q$, of multiple polylogarithms of the weight $q$ and a depth at most $q$. Their arguments are products of the numbers $\pm\ii\,c_v^{\eps_v/2}$. For $q=1$ formula~\eqref{eq:main} is
+\end{definition}
+
+For a fixed quadrangulation $Q$, partitioning the admissible labelings according to the weak total order (strict inequalities and equalities) among the labels $(k_v)_{v\in Q}$ turns the tree constraints into nested sums with strict inequalities, while restricting each index to odd integers is effected by averaging over signs $\pm$ of the corresponding arguments (since $\frac12(z^m-(-z)^m)$ selects odd $m$). Consequently, each sum over $k$ in~\eqref{eq:main} is $\pm\ii^q$ times a finite $\mathbb Q$-linear combination of multiple polylogarithms of weight $q$ and depth at most $q$, evaluated at products of the numbers $\pm\ii\,c_v^{\eps_v/2}$.
+
+\begin{example}[Weight $q=1$: a single quadrilateral]\label{ex:q1}
+For $q=1$, the polygon $P$ is the quadrilateral $0123$, which has a single quadrangulation consisting solely of the even root $v=0123$ ($\eps_v=1$). Its cross-ratio is
+\[
+c_{0123}=\frac{(x_1-x_0)(x_3-x_2)}{(x_2-x_1)(x_3-x_0)},
+\]
+and the domain $\mathcal D$ is defined by the single inequality $c_{0123}<1$. An admissible labeling simply assigns an odd integer $k=2r+1$ ($r\ge0$) to $v$. Using $\ii\cdot\ii^{2r+1}=\ii^{2r+2}=-(-1)^r$, Theorem~\ref{thm:main} yields
+\[
+U(x_0,x_1,x_2,x_3)
+=\frac2\pi\sum_{r=0}^\infty\frac{\ii}{2r+1}\bigl(\ii\sqrt{c_{0123}}\bigr)^{2r+1}
+=-\frac2\pi\sum_{r=0}^\infty\frac{(-1)^r}{2r+1}\,c_{0123}^{r+1/2},
+\]
+which sums explicitly to
 \begin{equation}\label{eq:q1}
-U(x_0,x_1,x_2,x_3)=-\frac2\pi\arctan\sqrt{\frac{(x_1-x_0)(x_3-x_2)}{(x_2-x_1)(x_3-x_0)}} .
+U(x_0,x_1,x_2,x_3)=-\frac2\pi\arctan\sqrt{\frac{(x_1-x_0)(x_3-x_2)}{(x_2-x_1)(x_3-x_0)}}.
 \end{equation}
-The three quadrangulations for $q=2$ are shown in Figure~\ref{fig:hexagon}.
+Because $\arctan\sqrt c$ is analytic on $\oointerval0\infty$, identity~\eqref{eq:q1} extends by analytic continuation to all $x_0<x_1<x_2<x_3\le\infty$. In particular, evaluating at $(0,1,2,4)$ gives $c_{0123}=\frac{1\cdot2}{1\cdot4}=\frac12<1$, so $(0,1,2,4)\in\mathcal D$ and
+\[
+U(0,1,2,4)=-\frac2\pi\arctan\frac1{\sqrt2}.
+\]
+\end{example}
 
 \begin{figure}[ht]
 \centering
@@ -140,73 +195,103 @@ The three quadrangulations for $q=2$ are shown in Figure~\ref{fig:hexagon}.
 \node at (0,-2) {\t};
 \end{scope}}
 \end{tikzpicture}
-\caption{The quadrangulations of the hexagon. The root is the quadrilateral with the thick side. The child in the middle is odd; the other quadrilaterals are even.}\label{fig:hexagon}
+\caption{The three quadrangulations of the hexagon ($q=2$). The root is the quadrilateral containing the thick boundary edge $\{0,5\}$. The child $1234$ in the middle is odd ($\eps_{1234}=-1$); all other quadrilaterals are even.}\label{fig:hexagon}
 \end{figure}
 
-\paragraph{The expected maximum.} For independent variables only the values of $U$ at the points $0,1,\dots,2q,2q+2$ occur. Let $U_0\defeq1$, and for $q\ge1$
+\begin{remark}[Relation to Rudenko's hyperbolic formula]\label{rem:rudenko}
+Rudenko~\cite{Rudenko2023} proved a quadrangulation formula for volumes of hyperbolic orthoschemes, involving alternating multiple polylogarithms at square roots of cross-ratios, together with a stronger equality of framed mixed Hodge--Tate structures. Formula~\eqref{eq:main} is the spherical counterpart for the function $U$, which is a signed combination of spherical orthoscheme volumes. We do not use the results of~\cite{Rudenko2023}: the contribution of Theorem~\ref{thm:main} is a self-contained, elementary proof directly in the spherical setting that identifies the exact convergence domain $\mathcal D$, specifies the analytic continuation branches explicitly, and connects the quadrangulation expansion directly to Gaussian order statistics and expected maxima.
+\end{remark}
+
+\subsection{Expected maxima of Gaussian vectors}
+
+For independent standard Gaussian variables, only the values of $U$ at the integer configurations $(0,1,\dots,2q,2q+2)$ arise. Set $U_0\defeq1$, and for $q\ge1$ define
 \begin{equation}\label{eq:Uq}
 U_q\defeq U(0,1,\dots,2q,2q+2),\qquad w_0\defeq1,\qquad w_N\defeq\frac{2^{N-1}}{N!}\quad(N\ge1).
 \end{equation}
 
 \begin{mainresult}
 \begin{theorem}[Independent variables]\label{thm:iid}
-For $n\ge2$ and independent standard Gaussian variables $G_1,\dots,G_n$
+For every $n\ge2$ and independent standard Gaussian variables $G_1,\dots,G_n$,
 \begin{equation}\label{eq:iid}
-\EE[\max(G_1,\dots,G_n)]=\frac{n!}{2^{n-1}\sqrt\pi}\sum_{q=0}^{\lfloor n/2\rfloor-1}w_{n-2-2q}\,U_q .
+\EE[\max(G_1,\dots,G_n)]=\frac{n!}{2^{n-1}\sqrt\pi}\sum_{q=0}^{\lfloor n/2\rfloor-1}w_{n-2-2q}\,U_q.
 \end{equation}
-So the expected maximum is $1/\sqrt\pi$ times a finite linear combination, with coefficients in $\mathbb Q[1/\pi]$, of multiple polylogarithms of weight at most $\lfloor n/2\rfloor-1$, whose arguments are, up to factors $\pm1$ and $\pm\ii$, square roots of positive rational numbers. For points outside $\mathcal D$ these are the continuations in Theorem~\ref{thm:main}.
+In particular, $\EE[\max(G_1,\dots,G_n)]$ equals $1/\sqrt\pi$ times a finite $\mathbb Q[1/\pi]$-linear combination of multiple polylogarithms of weight at most $\lfloor n/2\rfloor-1$, whose arguments are, up to factors $\pm1$ and $\pm\ii$, square roots of positive rational numbers. For points outside $\mathcal D$, these polylogarithms are understood via the analytic continuations in Theorem~\ref{thm:main}.
 \end{theorem}
 \end{mainresult}
 
-By~\eqref{eq:q1}, $U_1=-\frac2\pi\arctan\frac1{\sqrt2}$. For $q=2$ the cross-ratios are $c_{0345}=1$, $c_{0123}=c_{1234}=\frac13$, $c_{0145}=\frac19$, $c_{0125}=\frac23$, and $c_{2345}=\frac12$, where $0,\dots,5$ are the numbers of the vertices. This gives
-\begin{equation}\label{eq:U2}
-U_2=\frac4{\pi^2}\sum_{l}\ \sum_{k\le l}\frac{(-1)^{(k+l)/2}}{k\,l}\Big(3^{k/2-l}-3^{-k/2}-\big(\tfrac23\big)^{l/2}2^{-k/2}\Big),
-\end{equation}
-where $k$ and $l$ run through the odd positive integers. The point is on the boundary of $\mathcal D$, and the sum over $l$ of the second term converges conditionally. So for six and seven variables
+\begin{example}[Small $n$ and the hexagon $q=2$]\label{ex:hexagon}
+Substituting $U_0=1$, $U_1=-\frac2\pi\arctan\frac1{\sqrt2}$ (from Example~\ref{ex:q1}), and the weights $w_0=w_1=w_2=1$, $w_3=\frac23$ into~\eqref{eq:iid} immediately reproduces the classical elementary formulas for $n\le5$:
 \begin{align*}
-\EE[\max(G_1,\dots,G_6)]&=\frac{45}{2\sqrt\pi}\Big(\frac13-\frac2\pi\arctan\frac1{\sqrt2}+U_2\Big)\approx1.26721,\\
-\EE[\max(G_1,\dots,G_7)]&=\frac{315}{4\sqrt\pi}\Big(\frac2{15}-\frac4{3\pi}\arctan\frac1{\sqrt2}+U_2\Big)\approx1.35218 .
+\EE[\max(G_1,\dots,G_4)]&=\frac{4!}{2^3\sqrt\pi}(w_2 U_0+w_0 U_1)
+=\frac3{\sqrt\pi}\Bigl(1-\frac2\pi\arctan\frac1{\sqrt2}\Bigr),\\
+\EE[\max(G_1,\dots,G_5)]&=\frac{5!}{2^4\sqrt\pi}(w_3 U_0+w_1 U_1)
+=\frac{15}{2\sqrt\pi}\Bigl(\frac23-\frac2\pi\arctan\frac1{\sqrt2}\Bigr)\\
+&=\frac5{\sqrt\pi}\Bigl(1-\frac3\pi\arctan\frac1{\sqrt2}\Bigr).
 \end{align*}
+The first non-elementary constant is $U_2=U(0,1,2,3,4,6)$, corresponding to the three quadrangulations of the hexagon in Figure~\ref{fig:hexagon}. Labeling the root by an odd integer $l$ and its child by an odd integer $k$, the root $v$ is even in all three quadrangulations, so the parent--child admissibility condition~\eqref{eq:admissible} imposes the weak inequality $k\le l$ in every case. (In larger polygons $q\ge3$, an odd quadrilateral such as $1234$ can itself have children, and any child of an odd quadrilateral is subject to the strict inequality in~\eqref{eq:admissible}.) Using $\ii^2\cdot\ii^{k+l}=-(-1)^{(k+l)/2}$, the three quadrangulations at $(x_0,\dots,x_5)=(0,1,2,3,4,6)$ contribute as follows:
+\begin{itemize}
+\item \emph{Diagonal $\{0,3\}$:} root $0345$ ($\eps=1$, $c_{0345}=\frac{3\cdot2}{1\cdot6}=1$) and child $0123$ ($\eps=1$, $c_{0123}=\frac{1\cdot1}{1\cdot3}=\frac13$), giving $-\frac{(-1)^{(k+l)/2}}{kl}\,3^{-k/2}$.
+\item \emph{Diagonal $\{1,4\}$:} root $0145$ ($\eps=1$, $c_{0145}=\frac{1\cdot2}{3\cdot6}=\frac19$) and odd child $1234$ ($\eps=-1$, $c_{1234}=\frac{1\cdot1}{1\cdot3}=\frac13$). Here the odd parity $\eps_{1234}=-1$ both flips the overall sign and inverts the cross-ratio exponent to $-k/2$, giving $+\frac{(-1)^{(k+l)/2}}{kl}\,3^{-l}\cdot3^{k/2}=+\frac{(-1)^{(k+l)/2}}{kl}\,3^{k/2-l}$ (which still decays exponentially because $k\le l$ implies $3^{k/2-l}\le3^{-l/2}$).
+\item \emph{Diagonal $\{2,5\}$:} root $0125$ ($\eps=1$, $c_{0125}=\frac{1\cdot4}{1\cdot6}=\frac23$) and child $2345$ ($\eps=1$, $c_{2345}=\frac{1\cdot2}{1\cdot4}=\frac12$), giving $-\frac{(-1)^{(k+l)/2}}{kl}\bigl(\frac23\bigr)^{l/2}2^{-k/2}$.
+\end{itemize}
+Multiplying the sum by $(2/\pi)^2=4/\pi^2$ produces
+\begin{equation}\label{eq:U2}
+U_2=\frac4{\pi^2}\sum_{l}\ \sum_{k\le l}\frac{(-1)^{(k+l)/2}}{k\,l}\Bigl(3^{k/2-l}-3^{-k/2}-\bigl(\tfrac23\bigr)^{l/2}2^{-k/2}\Bigr),
+\end{equation}
+where $k$ and $l$ range over the odd positive integers. The configuration $(0,1,2,3,4,6)$ lies on the boundary of $\mathcal D$ because $c_{0345}=1$, and the outer sum over $l$ of the middle term $-3^{-k/2}$ converges conditionally (justified via Abel's theorem in the proof of Theorem~\ref{thm:iid}). Substituting $U_0,U_1,U_2$ together with $w_4=\frac13$ and $w_5=\frac2{15}$ into~\eqref{eq:iid} gives, for six and seven variables,
+\begin{align*}
+\EE[\max(G_1,\dots,G_6)]&=\frac{45}{2\sqrt\pi}\Bigl(\frac13-\frac2\pi\arctan\frac1{\sqrt2}+U_2\Bigr)\approx1.26721,\\
+\EE[\max(G_1,\dots,G_7)]&=\frac{315}{4\sqrt\pi}\Bigl(\frac2{15}-\frac4{3\pi}\arctan\frac1{\sqrt2}+U_2\Bigr)\approx1.35218.
+\end{align*}
+\end{example}
 
-For dependent variables let $(X_1,\dots,X_n)$ be a centered Gaussian vector. For $1\le i<j\le n$ let $D_{ij}\defeq\Var(X_i-X_j)$, and let $Y=(Y_k)_{k\ne i,j}$ be a centered Gaussian vector with the conditional covariance matrix of $(X_i-X_k)_{k\ne i,j}$ given $X_i=X_j$. Let $m\defeq n-2$, and let $\sigma=(\sigma_1,\dots,\sigma_m)$ be an order of the indices $k\ne i,j$. For fixed numbers $\lambda_k>0$ and $Z\defeq\sum_k\lambda_kY_k$ let
+We now turn to dependent Gaussian variables. Let $(X_1,\dots,X_n)$ be a centered jointly Gaussian vector. For each pair $1\le i<j\le n$, set $D_{ij}\defeq\Var(X_i-X_j)$, and let $\mathbf Y=(Y_k)_{k\ne i,j}$ be a centered Gaussian vector whose covariance matrix is the conditional covariance matrix of $(X_i-X_k)_{k\ne i,j}$ given $X_i=X_j$. Put $m\defeq n-2$, and let $\sigma=(\sigma_1,\dots,\sigma_m)$ be an ordering of the index set $\{1,\dots,n\}\setminus\{i,j\}$. For any fixed positive weights $\lambda_k>0$ and $Z\defeq\sum_{k\ne i,j}\lambda_k Y_k$, define
 \begin{equation}\label{eq:S}
 S_l\defeq\Var(Z\mid Y_{\sigma_1},\dots,Y_{\sigma_l}),\qquad
 \eps(\sigma)\defeq\prod_{l=1}^m\sgn\Cov(Y_{\sigma_l},Z\mid Y_{\sigma_1},\dots,Y_{\sigma_{l-1}}).
 \end{equation}
-Here $S_0=\Var Z$ and $S_m=0$. All these numbers are rational functions of the covariances.
+Here $S_0=\Var Z$ and $S_m=0$; all quantities in~\eqref{eq:S} are explicit rational functions of the covariances of $(X_1,\dots,X_n)$.
 
 \begin{mainresult}
 \begin{theorem}[Dependent variables]\label{thm:general}
-Suppose that the covariance matrix of $(X_1-X_n,\dots,X_{n-1}-X_n)$ is nonsingular. Then for every choice of the numbers $\lambda_k>0$, which may depend on $i$ and $j$,
+Suppose that the covariance matrix of $(X_1-X_n,\dots,X_{n-1}-X_n)$ is nonsingular. Then for every choice of positive weights $\lambda_k>0$ (which may depend on $i$ and $j$),
 \begin{equation}\label{eq:general}
 \EE[\max(X_1,\dots,X_n)]=\sum_{1\le i<j\le n}\sqrt{\frac{D_{ij}}{2\pi}}\ \sum_{\sigma:\ \eps(\sigma)\ne0}\eps(\sigma)\,V(0,S_{m-1},S_{m-2},\dots,S_0),
 \end{equation}
-where for $x_0<\dots<x_m$ and $x_{m+1}\defeq\infty$
+where for $x_0<\dots<x_m$ and $x_{m+1}\defeq\infty$,
 \begin{equation}\label{eq:V}
 V(x_0,\dots,x_m)\defeq2^{-m}\sum_{\mathcal I}\ \prod_{\{a+1,\dots,a+2q\}\in\mathcal I}U(x_a,x_{a+1},\dots,x_{a+2q+1}),
 \end{equation}
-and $\mathcal I$ runs through all sets of pairwise disjoint intervals of even length in $\{1,\dots,m\}$ such that no two of them are adjacent. So the expected maximum is a finite linear combination of the numbers $\sqrt{D_{ij}}$, whose coefficients are polynomials in multiple polylogarithms of total weight at most $\lfloor n/2\rfloor-1$ at algebraic functions of the covariances, divided by powers of $\pi$.
+and $\mathcal I$ runs over all collections of pairwise disjoint, non-adjacent intervals of even length in $\{1,\dots,m\}$. Consequently, $\EE[\max(X_1,\dots,X_n)]$ is a finite linear combination of the numbers $\sqrt{D_{ij}}$ whose coefficients are polynomials in multiple polylogarithms of total weight at most $\lfloor n/2\rfloor-1$, evaluated at algebraic functions of the covariances and divided by powers of $\pi$.
 \end{theorem}
 \end{mainresult}
 
-The empty set $\mathcal I$ gives the term $1$ in~\eqref{eq:V}. The number $V(x_0,\dots,x_m)$ is the probability $\PP(N_1>\dots>N_m>0)$ for independent centered Gaussian variables with the variances $1/(x_i-x_{i-1})$. For numerical purposes the following series is simpler, since it has positive terms and converges for all $x_0<\dots<x_m$. Let $(-1)!!\defeq0!!\defeq1$.
+In~\eqref{eq:V}, the empty collection $\mathcal I=\emptyset$ contributes $1$, and by Lemma~\ref{lem:blocks} the quantity $V(x_0,\dots,x_m)$ equals the ordering probability $\PP(N_1>\dots>N_m>0)$ for independent centered Gaussian variables with variances $1/(x_i-x_{i-1})$. For direct numerical evaluation, the following positive-term expansion avoids both analytic continuation and alternating cancellations, converging for every $x_0<\dots<x_m$. We use the convention $(-1)!!\defeq0!!\defeq1$.
 
 \begin{proposition}[Positive series]\label{prop:series}
-Let $m\ge1$, let $r_i\defeq(x_m-x_{m-i})/(x_m-x_{m-i-1})$ for $1\le i\le m-1$, and let $\kappa_m\defeq(2\pi)^{-m/2}$ for even $m$ and $\kappa_m\defeq\frac12(2\pi)^{-(m-1)/2}$ for odd $m$. Then
+Let $m\ge1$, set $r_i\defeq(x_m-x_{m-i})/(x_m-x_{m-i-1})\in\oointerval01$ for $1\le i\le m-1$, and put $\kappa_m\defeq(2\pi)^{-m/2}$ if $m$ is even and $\kappa_m\defeq\frac12(2\pi)^{-(m-1)/2}$ if $m$ is odd. Then
 \begin{equation}\label{eq:series}
 V(x_0,\dots,x_m)=\kappa_m\prod_{i=1}^{m-1}\sqrt{1-r_i}\ \sum_{k_1<\dots<k_{m-1}}\ \prod_{i=1}^{m-1}\frac{(k_i-1)!!}{k_i!!}\,r_i^{k_i/2},
 \end{equation}
-where the sum is over the integers $0<k_1<\dots<k_{m-1}$ with $k_i\equiv i\pmod2$. In particular, for $n\ge3$ the expected maximum of $n$ independent standard Gaussian variables is $\frac{n!}{2\sqrt\pi}$ times the right-hand side of~\eqref{eq:series} with $m=n-2$ and
+where the sum ranges over all integers $0<k_1<\dots<k_{m-1}$ satisfying $k_i\equiv i\pmod2$. In particular, for $n\ge3$, the expected maximum of $n$ independent standard Gaussian variables equals $\frac{n!}{2\sqrt\pi}$ times the right-hand side of~\eqref{eq:series} with $m=n-2$ and
 \[
-r_i=\frac{i(i+3)}{(i+1)(i+2)} .
+r_i=\frac{i(i+3)}{(i+1)(i+2)}.
 \]
 \end{proposition}
 
-\subsection{Illustration}
+\begin{remark}[Nonsingularity and numerical behavior outside $\mathcal D$]\label{rem:singular-domain}
+Two structural features of Theorems~\ref{thm:iid}--\ref{thm:general} and Proposition~\ref{prop:series} merit comment.
+\begin{enumerate}
+\item The nonsingularity hypothesis on $\Cov(X_1-X_n,\dots,X_{n-1}-X_n)$ in Theorem~\ref{thm:general} ensures simultaneously that $D_{ij}>0$ for all $i<j$ (needed for the density $(2\pi D_{ij})^{-1/2}$ in Afonja's formula~\eqref{eq:afonja}) and that each conditional vector $\mathbf Y$ has nonsingular covariance matrix (allowing it to be represented by a basis in Lemma~\ref{lem:cone}). If $D_{ij}=0$ for some pair $i\ne j$, then $X_i=X_j$ almost surely and one duplicate variable can be discarded without changing the maximum. More generally, when the difference covariance drops rank, the orthant normals are linearly dependent; one can still recover $\EE[\max_i X_i]$ as the limit of~\eqref{eq:general} under a vanishing independent perturbation $\mathbf X+\delta\mathbf G$ ($\delta\downarrow0$), since $|\EE[\max_i(X_i+\delta G_i)]-\EE[\max_i X_i]|\le\delta\,\EE[\max_i|G_i|]$.
+\item For independent standard Gaussian variables, the configuration $(0,1,\dots,2q,2q+2)$ lies strictly inside $\mathcal D$ for $q=1$ ($n=4,5$), on the boundary $\partial\mathcal D$ for $q=2$ ($n=6,7$), and strictly outside $\overline{\mathcal D}$ for every $q\ge3$ (i.e., $n\ge8$; already at $q=3$ one has $C(0,3,4,7)=\frac{3\cdot4}{1\cdot8}=\frac32>1$). Thus, for $n\ge8$, the quadrangulation series~\eqref{eq:main} diverges and requires analytic continuation (and the number of quadrangulations $\frac1{2q+1}\binom{3q}q$ also grows rapidly). By contrast, Proposition~\ref{prop:series} expresses $V(x_0,\dots,x_m)$ as an unconditionally convergent series of positive terms for all $x_0<\dots<x_m$, making it far simpler for direct numerical evaluation outside $\mathcal D$.
+\end{enumerate}
+\end{remark}
 
-Figure~\ref{fig:example} shows the expected maximum of $n$ standard Gaussian variables for $2\le n\le100\,000$. The bound $\sqrt{2\log n}$ holds for every dependence. For independent variables it is still $9\%$ larger than the exact value for $n=100\,000$, where the values are $4.798$ and $4.384$. The other curves belong to dependent variables, which are covered by Theorem~\ref{thm:general}. If the correlation decreases geometrically with the distance, the dependence delays the growth, but the curve approaches the one for independent variables: for the correlation $0.9$ of neighbors the difference is $0.76$ for $n=10$ and $0.10$ for $n=100\,000$. If all pairs have the correlation $\frac12$, the expected maximum is the one for independent variables divided by $\sqrt2$, and the difference grows without a bound. The curves were computed by numerical integration; the terms of the closed formulas become very numerous for large $n$.
+\subsection{Numerical behavior and proof strategy}
 
-\begin{figure}[ht]
+Figure~\ref{fig:example} displays the expected maximum of $n$ standard Gaussian variables across $2\le n\le100\,000$ for several correlation structures covered by Theorem~\ref{thm:general}. The universal upper bound $\sqrt{2\log n}$ holds under arbitrary dependence, yet even for independent variables it remains $9\%$ above the exact value at $n=100\,000$ ($4.798$ versus $4.384$). When the correlation decays geometrically with index distance, dependence slows the initial growth but the curve gradually approaches the independent benchmark: for nearest-neighbor correlation $0.9$, the gap narrows from $0.76$ at $n=10$ to $0.10$ at $n=100\,000$. By contrast, when every pair shares correlation $\frac12$, the expected maximum equals that of independent variables divided by $\sqrt2$, so the gap grows without bound. Because the number of terms in the closed-form formulas grows rapidly with $n$, the curves in Figure~\ref{fig:example} were evaluated by numerical integration.
+
+\begin{figure}[htbp]
 \centering
 % figure: output of verification/make_figure.py
 \begin{tikzpicture}
@@ -223,35 +308,9 @@ Figure~\ref{fig:example} shows the expected maximum of $n$ standard Gaussian var
 \caption{Expected maximum of $n$ standard Gaussian variables as a function of $n$ for different correlations.}\label{fig:example}
 \end{figure}
 
-\subsection{Related work}
+The remainder of the paper is organized into two sections, whose logical dependencies are summarized in Figure~\ref{fig:scheme}. In Section~\ref{sec:quadrangulation}, we prove Theorem~\ref{thm:main} by differentiating with respect to the single variable $x_0$: on the probabilistic side, only $\operatorname{Corr}(N_1-N_2,N_2-N_3)$ varies, reducing $\partial U/\partial x_0$ to a lower-order function via Plackett's identity (Lemma~\ref{lem:dU}); on the combinatorial side, differentiating eliminates $1/k_v$ and produces geometric sums whose boundary contributions cancel identically across quadrangulations (Lemmas~\ref{lem:convergence} and~\ref{lem:cancel}), while both sides vanish as $x_0\uparrow x_1$. In Section~\ref{sec:maximum}, we factor ordering probabilities into even-length blocks of $U$ (Lemma~\ref{lem:blocks}), combine this with Afonja's reduction and an inductive orthant dissection into orthoschemes (Lemma~\ref{lem:cone}) to prove Theorems~\ref{thm:iid} and~\ref{thm:general}, and finally establish Proposition~\ref{prop:series} by iterated one-dimensional integration.
 
-The probability $\PP(N_1>\dots>N_m>0)$ is the normalized volume of a spherical simplex that is an orthoscheme, that is, whose dihedral angles are right angles except for the angles between consecutive facets. As a function of the angles it is the function of Schl\"afli, which Coxeter~\cite{Coxeter1935} studied in dimension three; Aomoto~\cite{Aomoto1977} wrote it as an iterated integral. The connection of volumes of non-Euclidean simplices with polylogarithms was developed by Goncharov~\cite{Goncharov1999}. Rudenko~\cite{Rudenko2023} proved a formula for the volumes of hyperbolic orthoschemes as a sum over quadrangulations, with alternating polylogarithms at square roots of cross-ratios, and an equality of framed mixed Hodge--Tate structures that contains it. Formula~\eqref{eq:main} is the corresponding formula for the function $U$, a combination of volumes of spherical orthoschemes. We do not use the results of~\cite{Rudenko2023}. The points that are new to our knowledge are the elementary proof, which includes the convergence and the branches of the functions, and the consequences for Gaussian variables. Kabluchko, Litvak, and Zaporozhets~\cite{KLZ2017} and Kabluchko and Zaporozhets~\cite{KabluchkoZaporozhets2020} studied expected maxima and regular spherical simplices. Table~\ref{tab:known} gives an overview.
-
-\begin{table}[ht]
-\centering
-\small
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{6.2cm} >{\raggedright\arraybackslash}p{3.8cm}}
-\toprule
-Quantity & Expression & Source\\
-\midrule
-expected maximum, $n\le5$ & elementary functions & \cite{Afonja1972}\\
-hyperbolic orthoschemes & sum over quadrangulations & \cite{Rudenko2023}\\
-\midrule
-$\EE\prod\sgn(N_i-N_{i+1})$ & sum over quadrangulations, elementary proof & Theorem~\ref{thm:main}\\
-expected maximum, independent, every $n$ & polylogarithms at square roots of rational numbers & Theorem~\ref{thm:iid}\\
-expected maximum, every $n$ & polylogarithms, algebraic arguments & Theorem~\ref{thm:general}\\
-$\PP(N_1>\dots>N_m>0)$ & series with positive terms & Proposition~\ref{prop:series}\\
-\bottomrule
-\end{tabular}
-\caption{Known and new expressions.}\label{tab:known}
-\end{table}
-
-\subsection{Method}
-
-If only $x_0$ moves, then only the correlation of $N_1-N_2$ and $N_2-N_3$ changes, and the derivative of $U$ is a function of the same type with two points less (Lemma~\ref{lem:dU}). We show that the right-hand side of~\eqref{eq:main} has the same derivative. The derivative cancels a factor $1/k_v$, so that a geometric sum over $k_v$ remains, and its boundary terms cancel in the sum over all quadrangulations. Both sides vanish for $x_0\to x_1$. For the expected maximum we use the formula of Afonja and dissect the orthant into orthoschemes. Figure~\ref{fig:scheme} shows the structure.
-
-\begin{figure}[ht]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Stealth, font=\small,
   box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, minimum height=8mm}]
@@ -266,175 +325,208 @@ If only $x_0$ moves, then only the correlation of $N_1-N_2$ and $N_2-N_3$ change
 \draw[->] (du) -- (main); \draw[->] (co) -- (main); \draw[->] (ca) -- (main);
 \draw[->] (main) -- (iid); \draw[->] (main) -- (gen); \draw[->] (bl) -- (iid); \draw[->] (bl) -- (gen); \draw[->] (cone) -- (gen);
 \end{tikzpicture}
-\caption{Structure of the proofs. An arrow means that a statement is used in the proof of the next one.}\label{fig:scheme}
+\caption{Logical architecture of the proofs: Section~\ref{sec:quadrangulation} combines the differential identity, convergence bounds, and rational-function cancellation to prove the quadrangulation formula (Theorem~\ref{thm:main}), which Section~\ref{sec:maximum} pairs with block factorization and orthant dissection to establish the independent and dependent expected-maximum formulas.}\label{fig:scheme}
 \end{figure}
 
 \section{The quadrangulation formula}\label{sec:quadrangulation}
 
-We write $[ij]\defeq x_j-x_i$, $Z_i\defeq N_i-N_{i+1}$, and $U\defeq1$ for two points, that is, for $q=0$.
+The proof of Theorem~\ref{thm:main} proceeds by induction on the weight $q$, treating the leftmost parameter $x_0$ as a single real variable while holding $x_1,\dots,x_{2q+1}$ fixed. On the probabilistic side, varying $x_0$ modifies only $\Var N_1$ and therefore alters only one correlation among the differences $Z_i=N_i-N_{i+1}$; Plackett's identity then lowers the weight by one (Lemma~\ref{lem:dU}). On the quadrangulation side, grouping the summands into nested level subpolygons yields absolute, locally uniform convergence on $\mathcal D$ together with vanishing at the boundary $x_0\uparrow x_1$ (Lemma~\ref{lem:convergence}). Differentiating term by term with respect to $x_0$ cancels the $1/k_v$ factor at every quadrilateral incident to vertex $0$, turning the sum over $k_v$ into a geometric series whose leaf contribution reproduces the derivative of $U$ while all remaining endpoint terms cancel identically across quadrangulations (Lemma~\ref{lem:cancel}). Analytic continuation then extends the identity from $\mathcal D$ to all ordered tuples.
+
+Throughout this section we write $[ij]\defeq x_j-x_i$ and $Z_i\defeq N_i-N_{i+1}$, and we adopt the convention $U\defeq1$ for two points ($q=0$).
 
 \begin{lemma}\label{lem:dU}
-Let $q\ge1$, and let $c_{0123}$ be the number~\eqref{eq:cross} for the vertices $0,1,2,3$. Then
+Let $q\ge1$, and let $c_{0123}$ be the cross-ratio~\eqref{eq:cross} for the vertices $0,1,2,3$. Then
 \[
 \frac{\partial U}{\partial x_0}(x_0,\dots,x_{2q+1})=-\frac2\pi\,U(x_0,x_3,x_4,\dots,x_{2q+1})\,\frac{\partial}{\partial x_0}\arctan\sqrt{c_{0123}},
 \]
-and $U(x_0,\dots,x_{2q+1})\to0$ for $x_0\to x_1$.
+and $U(x_0,\dots,x_{2q+1})\to0$ as $x_0\uparrow x_1$.
 \end{lemma}
 
 \begin{proof}
-The variables $Z_i$ and $Z_j$ are uncorrelated for $|i-j|\ge2$. The number $x_0$ occurs only in $\Var N_1$, so that of all correlations only
+The differences $Z_i$ and $Z_j$ are independent whenever $|i-j|\ge2$, and the parameter $x_0$ enters only through $\Var N_1=1/[01]$. Consequently, among all pairwise correlations of $(Z_1,\dots,Z_{2q})$, only
 \[
 \rho\defeq\operatorname{Corr}(Z_1,Z_2)=\frac{-\Var N_2}{\sqrt{(\Var N_1+\Var N_2)(\Var N_2+\Var N_3)}}=-\sqrt{\frac{[01][23]}{[02][13]}}
 \]
-depends on $x_0$. By Pl\"ucker's relation $[02][13]=[01][23]+[12][03]$ we have $\arcsin\rho=-\arctan\sqrt{c_{0123}}$. By the identity of Plackett~\cite{Plackett1954}, the derivative of $\EE[\prod\sgn Z_i]$ with respect to $\rho$ is $4\varphi_\rho(0,0)=\frac2{\pi\sqrt{1-\rho^2}}$ times the conditional expectation of $\prod_{i\ge3}\sgn Z_i$ given $Z_1=Z_2=0$, where $\varphi_\rho$ is the density of two standard Gaussian variables with the correlation $\rho$. Given $N_1=N_2=N_3$, the common value is a centered Gaussian variable with the inverse variance $[01]+[12]+[23]=[03]$, and it is independent of $N_4,N_5,\dots$. So the conditional expectation is $U(x_0,x_3,\dots,x_{2q+1})$. If $x_0\to x_1$, then $\Var N_1\to\infty$ and $\sgn(N_1-N_2)-\sgn N_1\to0$ in probability. Since $N_1$ is symmetric and independent of the other variables, $U\to0$.
+depends on $x_0$ (with the ratio $[23]/[13]$ replaced by $1$ if $q=1$ and $x_3=\infty$). By Pl\"ucker's identity $[02][13]=[01][23]+[12][03]$, we have $1-\rho^2=[12][03]/([02][13])$, hence $\rho/\sqrt{1-\rho^2}=-\sqrt{c_{0123}}$ and therefore $\arcsin\rho=-\arctan\sqrt{c_{0123}}$.
+
+By Plackett's identity~\cite{Plackett1954} applied to the orthant decomposition of $\sgn Z_1\sgn Z_2=4\ind{\{Z_1>0,Z_2>0\}}-2\ind{\{Z_1>0\}}-2\ind{\{Z_2>0\}}+1$, the derivative of $\EE[\prod_{i=1}^{2q}\sgn Z_i]$ with respect to $\rho$ equals $4\varphi_\rho(0,0)=\frac2{\pi\sqrt{1-\rho^2}}$ times the conditional expectation of $\prod_{i\ge3}\sgn Z_i$ given $Z_1=Z_2=0$, where $\varphi_\rho$ is the standard bivariate Gaussian density with correlation $\rho$. Note that $\frac2{\pi\sqrt{1-\rho^2}}\,\frac{\partial\rho}{\partial x_0}=\frac2\pi\frac{\partial}{\partial x_0}\arcsin\rho=-\frac2\pi\frac{\partial}{\partial x_0}\arctan\sqrt{c_{0123}}$. Conditioning on $Z_1=Z_2=0$ means setting $N_1=N_2=N_3$; the joint density of $(N_1,N_2,N_3)$ restricted to this diagonal is proportional to $\exp(-\frac12([01]+[12]+[23])t^2)=\exp(-\frac12[03]t^2)$, so the common value is a centered Gaussian variable with inverse variance $[03]$ (or $0$ if $q=1$ and $x_3=\infty$) and is independent of $N_4,\dots,N_{2q+1}$. Thus the conditional expectation equals $U(x_0,x_3,\dots,x_{2q+1})$.
+
+Finally, as $x_0\uparrow x_1$ we have $\Var N_1=1/[01]\to\infty$, so $\PP(|N_1|\le|N_2|)\to0$ and hence $\sgn(N_1-N_2)-\sgn N_1\to0$ in probability. Since $N_1$ is symmetric and independent of $N_2,\dots,N_{2q+1}$, dominated convergence gives $U(x_0,\dots,x_{2q+1})\to\EE[\sgn N_1]\,\EE[\prod_{i=2}^{2q}\sgn Z_i]=0$.
 \end{proof}
 
-Let $F(x_0,\dots,x_{2q+1})$ be the double sum in~\eqref{eq:main}, and let $F\defeq1$ for two points. For a quadrangulation $Q$ and $v\in Q$ let $y_v\defeq\ii\,c_v^{\eps_v/2}$. The three sides $\{v_0,v_1\}$, $\{v_1,v_2\}$, and $\{v_2,v_3\}$ of $v$ are called the first, the second, and the third side. The vertices of $v$ have alternating parity, since every diagonal of $Q$ divides $P$ into polygons with an even number of vertices. So a child at the first or the third side of $v$ has the same parity as $v$, and a child at the second side has the other parity.
+Let $F(x_0,\dots,x_{2q+1})$ denote the double sum in~\eqref{eq:main}, with the convention $F\defeq1$ for two points ($q=0$). For a quadrangulation $Q$ and $v\in Q$, put $y_v\defeq\ii\,c_v^{\eps_v/2}$. We refer to the edges $\{v_0,v_1\}$, $\{v_1,v_2\}$, and $\{v_2,v_3\}$ of $v$ as its first, second, and third sides, respectively. Because the vertices of $v$ alternate in parity, a child attached along the first or third side of $v$ has the same parity as $v$, whereas a child attached along the second side has the opposite parity.
 
 \begin{lemma}\label{lem:convergence}
-Let $H$ be a union of quadrilaterals of $Q$ that is a polygon with the vertices $j_0<\dots<j_{2p+1}$, and let $j_0$ be even. Then
+Let $H$ be a union of quadrilaterals of $Q$ forming a convex subpolygon with vertices $j_0<\dots<j_{2p+1}$, where $j_0$ is even. Then
 \[
-\prod_{v\subset H}c_v^{\eps_v}=\frac{[j_0j_1][j_2j_3]\cdots[j_{2p}j_{2p+1}]}{[j_1j_2][j_3j_4]\cdots[j_{2p-1}j_{2p}]\,[j_0j_{2p+1}]} .
+\prod_{v\subset H}c_v^{\eps_v}=\frac{[j_0j_1][j_2j_3]\cdots[j_{2p}j_{2p+1}]}{[j_1j_2][j_3j_4]\cdots[j_{2p-1}j_{2p}]\,[j_0j_{2p+1}]}.
 \]
-We denote this number by $C(H)$. The sum $F$ converges absolutely and locally uniformly in $\mathcal D$. If $(x_0,\dots,x_{2q+1})\in\mathcal D$, then $\mathcal D$ contains the points with $x_0$ replaced by $x_0'\in\cointerval{x_0}{x_1}$, and $F(x_0',x_1,\dots,x_{2q+1})\to0$ for $x_0'\to x_1$. Moreover, $(x_0,x_3,\dots,x_{2q+1})\in\mathcal D$ if $q\ge2$.
+We denote this quantity by $C(H)$. The series $F$ converges absolutely and locally uniformly in $\mathcal D$. Moreover, if $(x_0,\dots,x_{2q+1})\in\mathcal D$, then $(x_0',x_1,\dots,x_{2q+1})\in\mathcal D$ for every $x_0'\in\cointerval{x_0}{x_1}$, $F(x_0',x_1,\dots,x_{2q+1})\to0$ as $x_0'\uparrow x_1$, and $(x_0,x_3,\dots,x_{2q+1})\in\mathcal D$ whenever $q\ge2$.
 \end{lemma}
 
 \begin{proof}
-Let $\{a,b\}$ be a diagonal inside $H$, $v$ its child, and $u$ its parent, that is, $a=v_0$ and $b=v_3$. In $c_v^{\eps_v}$ the factor $[ab]$ has the exponent $-\eps_v$. In $c_u^{\eps_u}$ it has the exponent $\eps_u=\eps_v$ if $\{a,b\}$ is the first or the third side of $u$, and $-\eps_u=\eps_v$ if it is the second side. So these factors cancel, and the sides of $H$ remain. The side $\{j_i,j_{i+1}\}$ belongs to a quadrilateral $u$, and by the same rule its exponent is $1$ if $j_i$ is even, and $-1$ if $j_i$ is odd.
+Consider any interior diagonal $\{a,b\}$ of $H$, separating a parent quadrilateral $u$ from its child $v$ (so that $a=v_0$ and $b=v_3$). In $c_v^{\eps_v}$, the factor $[ab]$ carries exponent $-\eps_v$. In $c_u^{\eps_u}$, it carries exponent $\eps_u=\eps_v$ if $\{a,b\}$ is the first or third side of $u$, and $-\eps_u=\eps_v$ if $\{a,b\}$ is the second side of $u$. All interior diagonals therefore cancel pairwise, leaving only the boundary edges of $H$. Each edge $\{j_i,j_{i+1}\}$ ($0\le i\le2p$) is the first, second, or third side of a unique $u\subset H$; by the same parity rule, its exponent in $c_u^{\eps_u}$ is $(-1)^{j_i}$ ($1$ if $j_i$ is even, $-1$ if $j_i$ is odd). The remaining edge $\{j_0,j_{2p+1}\}$ is the parent side of the root quadrilateral of $H$, whose smallest vertex $j_0$ is even, so it carries exponent $-1$. This proves the product identity.
 
-Let $k$ be an admissible labeling, and let $K$ be the label of the root. Since $k$ does not increase from a parent to a child, the set $H_t\defeq\{v:k_v\ge t\}$ is for $1\le t\le K$ a polygon that contains the root, and
+Now let $k$ be an admissible labeling of $Q$ with root label $K$. Since $k$ is nonincreasing from parent to child, each level set $H_t\defeq\{v\in Q:k_v\ge t\}$ ($1\le t\le K$) is a connected subtree containing the root, hence a convex subpolygon of $P$ containing the root edge $\{0,2q+1\}$. Grouping factors by level gives
 \begin{equation}\label{eq:layers}
-\prod_{v\in Q}|y_v|^{k_v}=\prod_{t=1}^{K}C(H_t)^{1/2}.
+\prod_{v\in Q}|y_v|^{k_v}=\prod_{v\in Q}\prod_{t=1}^{k_v}c_v^{\eps_v/2}=\prod_{t=1}^{K}C(H_t)^{1/2}.
 \end{equation}
-The labeling is determined by the numbers of the $t$ with $H_t=H$. So the sum over $k$ of~\eqref{eq:layers} is at most $\prod_H(1-C(H)^{1/2})^{-1}$, where $H$ runs through the finitely many polygons that consist of quadrilaterals of $Q$ and contain the root. By~\eqref{eq:C} this is finite and locally bounded in $\mathcal D$.
+Because $H_1\supseteq\dots\supseteq H_K$, the labeling $k$ is uniquely recovered from the multiplicities $m_H\defeq\#\{1\le t\le K:H_t=H\}$ via $k_v=\sum_{H\ni v}m_H$. Summing~\eqref{eq:layers} over all admissible $k$ is therefore bounded above by $\prod_H(1-C(H)^{1/2})^{-1}$, where $H$ ranges over the finitely many subpolygons of $P$ built from quadrilaterals of $Q$ and containing the root. By~\eqref{eq:C}, every $C(H)$ is strictly smaller than $1$ on $\mathcal D$, so the bound is finite and locally uniform in $\mathcal D$.
 
-The number $C(H)$ depends on $x_0$ only by the factor $[0j_1]/[0\,(2q+1)]$, which is at most $1$ and decreases if $x_0$ increases; for $x_{2q+1}=\infty$ this factor is $[0j_1]$ up to a constant. So $\mathcal D$ contains the points with $x_0'$, and the terms of~\eqref{eq:layers} are bounded by their values at $x_0$. Since $H_1=P$ and $C(P)$ contains the factor $[01]$, every term tends to $0$ for $x_0'\to x_1$. So $F\to0$ by dominated convergence. The last statement is clear, since the conditions~\eqref{eq:C} for the smaller set of points are among those for all points.
+Finally, for any alternating subpolygon $H$ with vertices $0=j_0<j_1<\dots<j_{2p+1}=2q+1$, the quantity $C(H)$ depends on $x_0$ only through the ratio $[0j_1]/[0\,(2q+1)]=1-[j_1\,(2q+1)]/[0\,(2q+1)]$ (or simply $[0j_1]$ up to a constant factor when $x_{2q+1}=\infty$), which strictly decreases as $x_0$ increases toward $x_1$. Hence replacing $x_0$ by $x_0'\in\cointerval{x_0}{x_1}$ keeps the tuple inside $\mathcal D$ and does not increase any term in~\eqref{eq:layers}. Since $H_1=P$ and $C(P)$ contains the factor $[01]=x_1-x_0'$, each individual summand vanishes as $x_0'\uparrow x_1$, whence $F(x_0',x_1,\dots,x_{2q+1})\to0$ by dominated convergence. For $q\ge2$, the inequalities~\eqref{eq:C} for $(x_0,x_3,\dots,x_{2q+1})$ form a subset of those for $(x_0,\dots,x_{2q+1})$, so $(x_0,x_3,\dots,x_{2q+1})\in\mathcal D$.
 \end{proof}
 
 \begin{lemma}\label{lem:cancel}
 For $q\ge1$ and $(x_0,\dots,x_{2q+1})\in\mathcal D$,
 \[
-\frac{\partial F}{\partial x_0}(x_0,\dots,x_{2q+1})=-F(x_0,x_3,x_4,\dots,x_{2q+1})\,\frac{\partial}{\partial x_0}\arctan\sqrt{c_{0123}} .
+\frac{\partial F}{\partial x_0}(x_0,\dots,x_{2q+1})=-F(x_0,x_3,x_4,\dots,x_{2q+1})\,\frac{\partial}{\partial x_0}\arctan\sqrt{c_{0123}}.
 \]
 \end{lemma}
 
 \begin{proof}
-We write $\partial=\partial/\partial x_0$. Only the numbers $c_v$ of the quadrilaterals with the vertex $0$ depend on $x_0$. We call them \emph{initial}. They are even, and an initial quadrilateral that is not the root is the child at the first side of an initial parent. The series is a locally uniformly convergent series of functions that are holomorphic in a neighborhood of $\mathcal D$, so it can be differentiated term by term. Since $\partial(c_v^{k_v/2}/k_v)=\frac12c_v^{k_v/2}\,\partial\log c_v$,
+Write $\partial\defeq\partial/\partial x_0$. Only the cross-ratios $c_v$ of quadrilaterals incident to vertex $0$ depend on $x_0$; we call these quadrilaterals \emph{initial}. Every initial quadrilateral has $v_0=0$ and is therefore even ($\eps_v=1$), and an initial quadrilateral that is not the root is necessarily the child attached to the first side of an initial parent. By Lemma~\ref{lem:convergence}, the series defining $F$ converges locally uniformly as a sum of functions holomorphic in a complex neighborhood of $\mathcal D$, so it may be differentiated term by term. Using $\partial(c_v^{k_v/2}/k_v)=\frac12c_v^{k_v/2}\,\partial\log c_v$, we obtain
 \[
-\partial F=\sum_Q\ \sum_{v\in Q\text{ initial}}\frac\ii2\,\partial\log c_v\ \sum_ky_v^{k_v}\prod_{w\ne v}\frac{\ii\,\eps_w}{k_w}\,y_w^{k_w}.
+\partial F=\sum_Q\ \sum_{v\in Q\text{ initial}}\frac\ii2\,\partial\log c_v\ \sum_k y_v^{k_v}\prod_{w\ne v}\frac{\ii\,\eps_w}{k_w}\,y_w^{k_w}.
 \]
-For fixed labels of the other quadrilaterals, $k_v$ runs through the odd numbers with $L\le k_v\le M$. Here $L$ is the largest label of the children of $v$, and $L=1$ if $v$ has no children; $M$ is the label of the parent of $v$, and $M=\infty$ if $v$ is the root. Only labels with $L\le M$ occur, and
+With the labels of all $w\ne v$ held fixed, $k_v$ ranges over the odd integers satisfying $L\le k_v\le M$, where $L$ is the maximum label among the children of $v$ (with $L\defeq1$ if $v$ has no children) and $M$ is the label of the parent of $v$ (with $M\defeq\infty$ if $v$ is the root); note that both inequalities are weak because both $v$ and its parent (when it exists) are even. Only labelings with $L\le M$ appear, and whenever $v$ is the root we have $|y_v|=C(\{v\})^{1/2}<1$ on $\mathcal D$. Since $y_v^2=-c_v$, summing the geometric progression gives
 \begin{equation}\label{eq:geometric}
-\sum_{k_v}y_v^{k_v}=\frac{y_v^L-y_v^{M+2}}{1-y_v^2}=\frac{y_v^L+c_v\,y_v^{M}}{1+c_v},
+\sum_{\substack{L\le k_v\le M\\ k_v\text{ odd}}}y_v^{k_v}=\frac{y_v^L-y_v^{M+2}}{1-y_v^2}=\frac{y_v^L+c_v\,y_v^{M}}{1+c_v},
 \end{equation}
-where the terms with $M$ are omitted for $M=\infty$. This gives three kinds of terms.
+where the term $c_vy_v^M$ is absent when $M=\infty$. Expanding~\eqref{eq:geometric} separates $\partial F$ into three types of contributions.
 
-\emph{First kind: $y_v^L$ if $v$ has no children.} Then $v$ has the vertices $0,1,2,3$, and
+\emph{First kind: $y_v^L$ when $v$ has no children.} A leaf incident to vertex $0$ must have all three non-parent sides on the boundary of $P$, so $v=0123$, $L=1$, and
 \[
-\frac\ii2\,\partial\log c_v\,\frac{y_v}{1+c_v}=-\frac{\sqrt{c_v}}{2(1+c_v)}\,\partial\log c_v=-\partial\arctan\sqrt{c_{0123}} .
+\frac\ii2\,\partial\log c_v\,\frac{y_v}{1+c_v}=-\frac{\sqrt{c_v}}{2(1+c_v)}\,\partial\log c_v=-\partial\arctan\sqrt{c_{0123}}.
 \]
-The other labels are the admissible labelings of $Q\setminus\{v\}$, a quadrangulation of the polygon without the vertices $1$ and $2$; the condition $L\le M$ holds since $L=1$. All quadrangulations of this polygon occur, and the parities do not change. So the sum of these terms is the right-hand side of the lemma. It remains to show that the sum of all other terms is zero.
+The remaining labels range freely over all admissible labelings of $Q\setminus\{v\}$ (since $L=1\le M$ holds automatically), and $Q\setminus\{v\}$ ranges over all quadrangulations of the polygon obtained by deleting vertices $1$ and $2$, leaving all remaining vertex parities unchanged. Hence the contributions of the first kind sum precisely to the right-hand side of the lemma. It remains to prove that the contributions of the second and third kinds sum to zero.
 
-\emph{Second kind: $y_v^L$ if $v$ has children.} Let $\ell=L$, and let $T\ne\emptyset$ be the set of the children of $v$ with the label $\ell$. Then all quadrilaterals in $\{v\}\cup T$ occur with the exponent $\ell$. The other children of $v$ have labels smaller than $\ell$. The children of $w\in T$ have labels at most $\ell$ if $w$ is even and smaller than $\ell$ if $w$ is odd. We write each condition $k_x<\ell$ as the condition $k_x\le\ell$ minus the condition $k_x=\ell$, and repeat this for the children of $x$ if $x$ is odd and $k_x=\ell$. The result is a sum over polygons $H$ with $p\ge2$ quadrilaterals, among them $v$ as the quadrilateral with the smallest and the largest vertex, in which all quadrilaterals have the exponent $\ell$, while the only condition for the other quadrilaterals next to $H$ is that the labels of the children are at most $\ell$ and that the label of the parent is at least $\ell$; the conditions~\eqref{eq:admissible} hold for the pairs outside $H$. The quadrangulations of $H$ that occur are those in which no even quadrilateral other than $v$ has a child in $H$. We call them \emph{special}. The sign is the product of $\sum_{\emptyset\ne T\subset A}(-1)^{|A\setminus T|}=-(-1)^{|A|}$, where $A\ne\emptyset$ is the set of the children of $v$ in $H$, and of $-1$ for each of the other $p-1-|A|$ quadrilaterals. So it is $(-1)^p$, and the total coefficient of $\prod_{w\subset H}y_w^\ell$ is
+\emph{Second kind: $y_v^L$ when $v$ has children.} Put $\ell\defeq L$, and let $T\ne\emptyset$ be the set of children of $v$ whose label equals $\ell$. Then every quadrilateral in $\{v\}\cup T$ contributes the exponent $\ell$, while every other child $x$ of $v$ satisfies $k_x<\ell$; likewise, for each $w\in T$, its children satisfy $k_y\le\ell$ if $w$ is even and $k_y<\ell$ if $w$ is odd. We replace each strict constraint $k_x<\ell$ by the signed difference between $k_x\le\ell$ and $k_x=\ell$, and iterate this expansion on the children of every odd quadrilateral $x$ that acquires the equality $k_x=\ell$.
+
+Collecting the resulting terms produces a sum over convex subpolygons $H$ made of $p\ge2$ quadrilaterals, with $v\in Q_H$ as the root of $H$ (containing both vertex $0$ and the largest vertex of $H$), such that every quadrilateral in $Q_H$ carries the exponent $\ell$. Outside $H$, the only constraints at the boundary of $H$ are that children of quadrilaterals in $H$ have labels at most $\ell$ and the parent of $v$ (if any) has label at least $\ell$, while the admissibility rules~\eqref{eq:admissible} remain unchanged on all pairs outside $H$. By construction, the internal quadrangulations $Q_H$ of $H$ that arise are precisely those in which no even quadrilateral other than $v$ has a child in $H$; we call such quadrangulations \emph{special}. If $A\ne\emptyset$ denotes the set of children of $v$ in $H$, then any nonempty subset $T\subseteq A$ yields the same $H$ with sign $(-1)^{|A\setminus T|}$ from the children in $A\setminus T$ and $(-1)^{p-1-|A|}$ from the remaining $p-1-|A|$ quadrilaterals of $H\setminus(\{v\}\cup A)$. Since $\sum_{\emptyset\ne T\subseteq A}(-1)^{|A\setminus T|}=-(-1)^{|A|}$, the net sign is $-(-1)^{|A|}(-1)^{p-1-|A|}=(-1)^p$. Using $(\partial\log c_v)/(1+c_v)=\partial\log\frac{c_v}{1+c_v}$, the total coefficient multiplying $\prod_{w\subset H}y_w^\ell$ is
 \begin{equation}\label{eq:second}
-\frac\ii2\Big(\frac\ii\ell\Big)^{p-1}(-1)^p\,A_H,\qquad
-A_H\defeq\sum_{Q_H\text{ special}}\Big(\prod_{w\in Q_H,\,w\ne v}\eps_w\Big)\,\partial\log\frac{c_v}{1+c_v}.
+\frac\ii2\Bigl(\frac\ii\ell\Bigr)^{p-1}(-1)^p\,A_H,\qquad
+A_H\defeq\sum_{Q_H\text{ special}}\Bigl(\prod_{w\in Q_H,\,w\ne v}\eps_w\Bigr)\,\partial\log\frac{c_v}{1+c_v}.
 \end{equation}
-By Lemma~\ref{lem:convergence}, $\prod_{w\subset H}y_w=\ii^p\,C(H)^{1/2}$ does not depend on the quadrangulation of $H$.
+Crucially, by Lemma~\ref{lem:convergence}, $\prod_{w\subset H}y_w=\ii^p\,C(H)^{1/2}$ depends only on the polygon $H$ and not on the choice of internal quadrangulation $Q_H$, and neither do the external label constraints.
 
-\emph{Third kind: $c_vy_v^M$.} Let $\ell=M$ be the label of the parent $u$ of $v$. The children of $v$ have labels at most $\ell$ because of $L\le M$, and the other children of $u$ too, since $u$ is even. So we get the polygons $H=u\cup v$ with $p=2$ and the same conditions for the other labels as before. The coefficient of $(y_uy_v)^\ell$ is
+\emph{Third kind: $c_vy_v^M$.} Here $v$ is initial and not the root, so its parent $u$ is also initial (hence even, $\eps_u=1$) and carries label $\ell\defeq M$. Because $L\le M=\ell$ and $u$ is even, all children of $v$ and all other children of $u$ have labels at most $\ell$, while the parent of $u$ (if any) has label at least $\ell$. Thus we obtain hexagonal subpolygons $H=u\cup v$ ($p=2$) with the exact same external constraints as in the second kind, and the coefficient of $(y_uy_v)^\ell$ is
 \begin{equation}\label{eq:third}
 \frac\ii2\cdot\frac\ii\ell\;\frac{c_v}{1+c_v}\,\partial\log c_v=\frac\ii2\cdot\frac\ii\ell\;\partial\log(1+c_v).
 \end{equation}
 
-\emph{Hexagons.} Let $p=2$, and number the vertices of $H$ by $0,\dots,5$. All three quadrangulations are special. By Pl\"ucker's relation
+We now show that the net coefficient vanishes for every subpolygon $H$ with $p\ge2$ quadrilaterals. By Pl\"ucker's relation $[v_1v_2][v_0v_3]+[v_0v_1][v_2v_3]=[v_0v_2][v_1v_3]$,
 \begin{equation}\label{eq:R}
-\frac{c_v}{1+c_v}=\frac{[v_0v_1][v_2v_3]}{[v_0v_2][v_1v_3]},\qquad1+c_v=\frac{[v_0v_2][v_1v_3]}{[v_1v_2][v_0v_3]} .
+\frac{c_v}{1+c_v}=\frac{[v_0v_1][v_2v_3]}{[v_0v_2][v_1v_3]},\qquad 1+c_v=\frac{[v_0v_2][v_1v_3]}{[v_1v_2][v_0v_3]}.
 \end{equation}
-The child $1234$ is odd; the children $0123$ and $2345$ are even. The third kind occurs only for the child $0123$, since it must be initial. So the sum of~\eqref{eq:second} and~\eqref{eq:third} is $-\frac1{2\ell}$ times
-\[
-\partial\log\frac{[03]}{[04]}-\partial\log\frac{[01]}{[04]}+\partial\log\frac{[01]}{[02]}+\partial\log\frac{[02]}{[03]}=0 ,
-\]
-where the first three terms belong to the roots $0345$, $0145$, and $0125$, and factors without $x_0$ are omitted.
 
-\emph{Larger polygons.} Let $p\ge3$, and number the vertices of $H$ by $0,\dots,2p+1$. Only the second kind occurs. For a polygon with $j$ quadrilaterals at a side of $v$ let $e_j$ or $o_j$ be the sum of $\prod\eps_w$ over its quadrangulations that are allowed in a special quadrangulation, if the quadrilateral next to $v$ is even or odd, respectively; $e_0\defeq o_0\defeq1$. An even quadrilateral has no children in $H$, so $e_1=1$ and $e_j=0$ for $j\ge2$. An odd quadrilateral has odd children at the first and the third side and an even child at the second side. So the formal power series $O(z)\defeq\sum_jo_jz^j$ satisfies $O=1-z\,O^2(1+z)$. The only solution is $O(z)=1/(1+z)$, and $o_j=(-1)^j$. Let $j_1$, $j_2$, and $j_3$ be the numbers of the quadrilaterals at the three sides of $v$. Then $j_1+j_2+j_3=p-1$, $v_1=2j_1+1$, and $v_2=2j_1+2j_2+2=2p-2j_3$. Hence by~\eqref{eq:R}
+\emph{Case $p=2$ (hexagons).} Relabel the vertices of $H$ as $0,1,\dots,5$ (preserving vertex $0$). All three quadrangulations of $H$ are special: the child $1234$ is odd, whereas the children $0123$ and $2345$ are even. A contribution of the third kind occurs only when the child is initial, namely for $v=0123$. Adding~\eqref{eq:second} and~\eqref{eq:third} and dropping factors independent of $x_0$ in~\eqref{eq:R}, we obtain $-\frac1{2\ell}$ times
 \[
-A_H=\sum_{j_1,j_3\in\{0,1\}}(-1)^{p-1-j_1-j_3}\,\big(\partial\log[0\,(2j_1+1)]-\partial\log[0\,(2p-2j_3)]\big)=0,
+\partial\log\frac{[03]}{[04]}-\partial\log\frac{[01]}{[04]}+\partial\log\frac{[01]}{[02]}+\partial\log\frac{[02]}{[03]}=0,
 \]
-since the first term does not depend on $j_3$ and the second one does not depend on $j_1$. Here $j_2=p-1-j_1-j_3\ge0$ because of $p\ge3$.
+where the first three terms come from the roots $0345$, $0145$, and $0125$, and the fourth comes from the third-kind term for $v=0123$.
+
+\emph{Case $p\ge3$ (larger polygons).} Here only the second kind occurs; relabel the vertices of $H$ as $0,1,\dots,2p+1$. For a subpolygon of $j$ quadrilaterals attached to a side of $v$, let $e_j$ (resp.\ $o_j$) denote the sum of $\prod\eps_w$ over its special sub-quadrangulations when the quadrilateral adjacent to $v$ is even (resp.\ odd), with $e_0\defeq o_0\defeq1$. An even quadrilateral other than $v$ has no children in $H$, so $e_1=1$ and $e_j=0$ for $j\ge2$, giving $\sum_{j\ge0}e_jz^j=1+z$. An odd quadrilateral contributes $\eps_w=-1$, has odd subpolygons on its first and third sides, and has an even subpolygon on its second side; hence the formal power series $O(z)\defeq\sum_{j\ge0}o_jz^j$ satisfies $O(z)=1-z\,O(z)^2(1+z)$. Its unique formal power series solution is $O(z)=1/(1+z)$, so $o_j=(-1)^j$ for all $j\ge0$.
+
+Let $j_1$, $j_2$, and $j_3$ be the numbers of quadrilaterals attached to the first, second, and third sides of $v$. Since $v$ is even, the quadrilaterals adjacent to its first and third sides are even while the one adjacent to its second side is odd; hence $j_1,j_3\in\{0,1\}$ and $j_2=p-1-j_1-j_3\ge0$ (which holds for every $j_1,j_3\in\{0,1\}$ because $p\ge3$). Counting boundary vertices gives $v_1=2j_1+1$ and $v_2=2p-2j_3$. Applying~\eqref{eq:R} and discarding factors independent of $x_0$, we find
+\[
+A_H=\sum_{j_1,j_3\in\{0,1\}}(-1)^{p-1-j_1-j_3}\,\bigl(\partial\log[0\,(2j_1+1)]-\partial\log[0\,(2p-2j_3)]\bigr)=0,
+\]
+since the first logarithm is independent of $j_3$ and the second is independent of $j_1$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-We show $U=(2/\pi)^qF$ in $\mathcal D$ by induction on $q$. For $q=0$ both sides are $1$. Let $q\ge1$. By Lemmas~\ref{lem:dU} and~\ref{lem:cancel} and by the induction hypothesis for $(x_0,x_3,\dots,x_{2q+1})$, both sides have the same derivative with respect to $x_0$ on $\cointerval{x_0}{x_1}$, where the points remain in $\mathcal D$ by Lemma~\ref{lem:convergence}. Both sides tend to $0$ for $x_0\to x_1$. So they are equal. The terms are real, since $\ii^{k_v+1}=\pm1$.
+We prove that $U=(2/\pi)^qF$ on $\mathcal D$ by induction on $q$. For $q=0$ both sides equal $1$. For $q\ge1$ and $(x_0,\dots,x_{2q+1})\in\mathcal D$, Lemma~\ref{lem:convergence} guarantees that $(x_0',x_1,\dots,x_{2q+1})\in\mathcal D$ for all $x_0'\in\cointerval{x_0}{x_1}$ and that $(x_0',x_3,\dots,x_{2q+1})\in\mathcal D$ (when $q\ge2$). By Lemmas~\ref{lem:dU} and~\ref{lem:cancel} together with the induction hypothesis, $U$ and $(2/\pi)^qF$ have the same derivative with respect to $x_0'$ throughout $\cointerval{x_0}{x_1}$, and both vanish as $x_0'\uparrow x_1$. Therefore they are equal. Every summand in~\eqref{eq:main} is real because $k_v$ is odd, so $\ii^{k_v+1}=\pm1$.
 
-The set $\mathcal D$ is not empty. For $x_{2q+1}=\infty$ and $x_{i+1}-x_i>x_i-x_0$ for $1\le i<2q$, each factor $[j_{2i}j_{2i+1}]$ with $i<p$ in~\eqref{eq:C} is smaller than the factor $[j_{2i+1}j_{2i+2}]$ in the denominator, so $C<1$. The numbers $c_v$ and $C$ are invariant under projective maps, so there are also points in $\mathcal D$ with $x_{2q+1}<\infty$. The set of all points $x_0<\dots<x_{2q+1}$ is convex, and $U$ is real analytic on it, since the correlation matrix of the $Z_i$ is nonsingular and depends analytically on the points. So $U$ has a holomorphic extension to a simply connected complex neighborhood of the real points. For every $Q$ the sum over $k$ is a combination of multiple polylogarithms of algebraic functions. It can be continued along all paths that avoid an algebraic hypersurface. The equality remains true for the continuations along a path in this neighborhood, by the identity theorem.
+To justify the analytic continuation statement, observe first that $\mathcal D$ is nonempty. Taking $x_{2q+1}=\infty$ and choosing $x_0<x_1<\dots<x_{2q}$ so that $x_{i+1}-x_i>x_i-x_0$ for all $1\le i<2q$, every numerator factor $[j_{2i}j_{2i+1}]$ ($0\le i<p$) in~\eqref{eq:C} satisfies $[j_{2i}j_{2i+1}]\le x_{j_{2i+1}}-x_0<[j_{2i+1}j_{2i+2}]$, so $C<1$. Because the cross-ratios $c_v$ and the alternating products $C$ are invariant under M\"obius transformations, $\mathcal D$ also contains configurations with finite $x_{2q+1}$. The real parameter space $\{x_0<\dots<x_{2q+1}\}$ is convex, and $U$ is real-analytic on it because the correlation matrix of $(Z_1,\dots,Z_{2q})$ is nonsingular and depends analytically on $(x_0,\dots,x_{2q+1})$; hence $U$ extends holomorphically to a simply connected complex neighborhood of the real configurations. For each quadrangulation $Q$, the inner sum over $k$ is a finite linear combination of multiple polylogarithms evaluated at algebraic functions, which admits analytic continuation along every path avoiding an algebraic singularity hypersurface. By the identity theorem, formula~\eqref{eq:main} continues to hold along any common path starting in $\mathcal D$, remaining within this complex neighborhood, and avoiding those singularities.
 \end{proof}
 
 \section{The expected maximum}\label{sec:maximum}
 
+We now connect the quadrangulation formula of Section~\ref{sec:quadrangulation} to expected maxima of Gaussian vectors in three steps. First, Lemma~\ref{lem:blocks} expands the ordering probability $\PP(N_1>\dots>N_{m+1})$ into products of the signed expectations $U$ over non-adjacent intervals of even length, using the independence of non-adjacent differences $Z_i=N_i-N_{i+1}$ and symmetry of odd-length blocks. Second, Afonja's reduction~\eqref{eq:afonja} expresses $\EE[\max(X_1,\dots,X_n)]$ in terms of $(n-2)$-dimensional Gaussian orthant probabilities; in the i.i.d.\ case, exchangeability immediately reduces these probabilities to a single ordering probability, proving Theorem~\ref{thm:iid}. Third, for general dependent Gaussian vectors, Lemma~\ref{lem:cone} dissects an arbitrary simplicial cone into signed orthoscheme cones by successively projecting an interior ray onto the facet hyperplanes; interpreting the squared lengths of the projected vectors as conditional variances yields Theorem~\ref{thm:general}. Finally, iterating an elementary one-dimensional Gaussian tail expansion yields the unconditionally convergent positive series of Proposition~\ref{prop:series}.
+
 \begin{lemma}\label{lem:blocks}
-Let $m\ge1$ and $x_0<\dots<x_m<x_{m+1}\le\infty$, and let $N_1,\dots,N_{m+1}$ be as in~\eqref{eq:U}. Then $\PP(N_1>N_2>\dots>N_{m+1})$ is the right-hand side of~\eqref{eq:V}.
+Let $m\ge1$ and $x_0<\dots<x_m<x_{m+1}\le\infty$, and let $N_1,\dots,N_{m+1}$ be as in~\eqref{eq:U}. Then $\PP(N_1>N_2>\dots>N_{m+1})$ equals the right-hand side of~\eqref{eq:V}.
 \end{lemma}
 
 \begin{proof}
-The probability is $2^{-m}\,\EE[\prod_{i=1}^m(1+\sgn Z_i)]=2^{-m}\sum_{I\subset\{1,\dots,m\}}\EE[\prod_{i\in I}\sgn Z_i]$. Let $I_1,\dots,I_s$ be the maximal intervals in $I$. Since $Z_i$ and $Z_j$ are uncorrelated for $|i-j|\ge2$, the products over the different $I_r$ are independent. If $|I_r|$ is odd, then $\EE[\prod_{i\in I_r}\sgn Z_i]=0$ by the symmetry of the distribution. If $I_r=\{a+1,\dots,a+2q\}$, then the expectation is $U(x_a,\dots,x_{a+2q+1})$, since it contains the variables $N_{a+1},\dots,N_{a+2q+1}$.
+Writing $Z_i\defeq N_i-N_{i+1}$, we have
+\[
+\PP(N_1>\dots>N_{m+1})=2^{-m}\,\EE\Bigl[\prod_{i=1}^m(1+\sgn Z_i)\Bigr]=2^{-m}\sum_{I\subseteq\{1,\dots,m\}}\EE\Bigl[\prod_{i\in I}\sgn Z_i\Bigr].
+\]
+Decompose $I$ into its maximal contiguous intervals $I_1,\dots,I_s$, which are pairwise disjoint and non-adjacent. Because $Z_i$ and $Z_j$ share no underlying variable when $|i-j|\ge2$, the block products $\prod_{i\in I_r}\sgn Z_i$ are mutually independent. If $|I_r|$ is odd, negating $(N_1,\dots,N_{m+1})$ reverses the sign of $\prod_{i\in I_r}\sgn Z_i$ without altering its law, so its expectation vanishes. If $I_r=\{a+1,\dots,a+2q\}$ has even length, then $\EE[\prod_{i\in I_r}\sgn Z_i]=U(x_a,\dots,x_{a+2q+1})$, since the product involves $N_{a+1},\dots,N_{a+2q+1}$.
 \end{proof}
 
-We use the formula of Afonja~\cite{Afonja1972}: if the $X_i$ are affinely independent, that is, if the matrix in Theorem~\ref{thm:general} is nonsingular, then
+We recall Afonja's formula~\cite{Afonja1972}: if $(X_1,\dots,X_n)$ is a centered Gaussian vector whose differences $(X_1-X_n,\dots,X_{n-1}-X_n)$ have nonsingular covariance matrix, then
 \begin{equation}\label{eq:afonja}
-\EE[\max(X_1,\dots,X_n)]=\sum_{1\le i<j\le n}\sqrt{\frac{D_{ij}}{2\pi}}\;\PP(Y_k>0\text{ for all }k\ne i,j).
+\EE[\max(X_1,\dots,X_n)]=\sum_{1\le i<j\le n}\sqrt{\frac{D_{ij}}{2\pi}}\;\PP(Y_k>0\text{ for all }k\ne i,j),
 \end{equation}
-For completeness we give the short proof. Gaussian integration by parts, applied to a smooth approximation of the maximum, gives $\EE[\max_iX_i]=\sum_i\EE[X_i\ind{\{X_i=\max\}}]=\sum_{i<j}D_{ij}\,\delta_{ij}$, where $\delta_{ij}$ is the density of $X_i-X_j$ at $0$ times the conditional probability that $X_i>X_k$ for all $k\ne i,j$ given $X_i=X_j$. The density is $(2\pi D_{ij})^{-1/2}$.
+where $D_{ij}=\Var(X_i-X_j)$ and $\mathbf Y=(Y_k)_{k\ne i,j}$ has the conditional law of $(X_i-X_k)_{k\ne i,j}$ given $X_i=X_j$. For completeness we include the brief proof: applying Gaussian integration by parts to a smooth approximation $M_\eps(\mathbf x)$ of $\max_i x_i$ (such as $\eps\log\sum_{i=1}^n e^{x_i/\eps}$, which satisfies $\sum_j\partial_i\partial_j M_\eps=0$) yields
+\[
+\EE\Bigl[\sum_{i=1}^n X_i\,\partial_i M_\eps(\mathbf X)\Bigr]=\sum_{1\le i<j\le n}D_{ij}\,\EE[-\partial_i\partial_j M_\eps(\mathbf X)].
+\]
+Passing to the limit $\eps\downarrow0$ gives $\EE[\max_i X_i]=\sum_{i<j}D_{ij}\delta_{ij}$, where $\delta_{ij}$ is the density of $X_i-X_j$ at $0$, namely $(2\pi D_{ij})^{-1/2}$, multiplied by the conditional probability $\PP(X_i>X_k\text{ for all }k\ne i,j\mid X_i=X_j)$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:iid}]
-For independent standard variables $D_{ij}=2$. Given $G_i=G_j$, the common value $\Gamma$ is a Gaussian variable with the variance $\frac12$ and independent of the other variables. So by~\eqref{eq:afonja}
+For $n=2$, $\EE[\max(G_1,G_2)]=1/\sqrt\pi$, which agrees with~\eqref{eq:iid}. Assume now that $n\ge3$ and set $m\defeq n-2\ge1$. For independent standard Gaussian variables we have $D_{ij}=2$ for all $i<j$, and conditioned on $G_i=G_j$, the common value $\Gamma$ is a centered Gaussian variable of variance $\frac12$, independent of the remaining $m$ variables. By exchangeability and~\eqref{eq:afonja},
 \[
-\EE[\max(G_1,\dots,G_n)]=\frac{n(n-1)}{2\sqrt\pi}\,(n-2)!\;\PP(G_1<\dots<G_m<\Gamma),\qquad m=n-2 .
+\EE[\max(G_1,\dots,G_n)]=\frac{n(n-1)}{2\sqrt\pi}\,m!\,\PP(G_1<\dots<G_m<\Gamma).
 \]
-By symmetry the last probability is $\PP(N_1>\dots>N_{m+1})$ with the variances $1,\dots,1,\frac12$, that is, for the points $0,1,\dots,m,m+2$. We use Lemma~\ref{lem:blocks} and sort the sets $\mathcal I$ by the interval that contains $m$. If its length is $2q\ge2$, the corresponding factor is $U(m-2q,\dots,m,m+2)=U_q$. The other intervals are contained in $\{1,\dots,m-2q-1\}$, and their contribution depends only on consecutive integers. For $N\defeq m-2q\ge1$ it is, again by Lemma~\ref{lem:blocks}, $2^{N-1}\,\PP(G_1>\dots>G_N)=2^{N-1}/N!=w_N$, and for $N=0$ it is $1=w_0$. If no interval contains $m$, the contribution is $w_m$ in the same way. Hence the probability is $2^{-m}\sum_qw_{m-2q}U_q$. This gives~\eqref{eq:iid}. The arguments of the polylogarithms are described after Theorem~\ref{thm:main}, and the numbers $c_v$ are rational here.
+By symmetry, this probability equals $\PP(N_1>\dots>N_{m+1})$ for independent centered Gaussian variables with variances $1,\dots,1,\frac12$, corresponding to the configuration $(0,1,\dots,m,m+2)$.
 
-For $q=2$ the point is on the boundary of $\mathcal D$, since $C(0,3,4,5)=c_{0345}=1$, and all other numbers $C$ are smaller than $1$. We replace $x_0=0$ by $x_0\in\oointerval01$. These points are in $\mathcal D$ by the monotonicity in the proof of Lemma~\ref{lem:convergence}. For $x_0\to0$ the terms with $l$ of the first quadrangulation have the form $(-c_{0345})^{(l-1)/2}\,b_l/l$, where the numbers $b_l$ converge exponentially fast, uniformly in $x_0$. So~\eqref{eq:U2} follows from Abel's theorem.
+Apply Lemma~\ref{lem:blocks} and group the collections $\mathcal I$ according to the interval containing $m$, if any. If the interval containing $m$ has even length $2q\ge2$, it is $\{m-2q+1,\dots,m\}$ and contributes the factor $U(m-2q,\dots,m,m+2)=U_q$ (by translation invariance). The remaining intervals of $\mathcal I$ cannot touch $m-2q$, so they lie in $\{1,\dots,N-1\}$ where $N\defeq m-2q$. For $N=0$ there is only the empty subcollection, contributing $1=w_0$; for $N\ge1$, Lemma~\ref{lem:blocks} applied to $(0,1,\dots,N)$ (i.e., $N$ independent standard Gaussian variables) shows that their total contribution is $2^{N-1}\PP(G_1>\dots>G_N)=2^{N-1}/N!=w_N$. If no interval in $\mathcal I$ contains $m$, all intervals lie in $\{1,\dots,m-1\}$ and contribute $w_m=w_m U_0$ in the same way. Hence $\PP(N_1>\dots>N_{m+1})=2^{-m}\sum_{q=0}^{\lfloor m/2\rfloor}w_{m-2q}U_q$, and multiplying by $\frac{n!}{2\sqrt\pi}$ yields~\eqref{eq:iid}. The multiple-polylogarithm representation follows directly from Theorem~\ref{thm:main}, as all cross-ratios $c_v$ are positive rational numbers.
+
+To justify~\eqref{eq:U2} for $q=2$, note that $(0,1,2,3,4,6)$ lies on $\partial\mathcal D$ because $C(0,3,4,5)=c_{0345}=1$, whereas every other alternating product $C$ is strictly smaller than $1$. Replacing $x_0=0$ by $x_0\in\oointerval01$ places $(x_0,1,2,3,4,6)$ inside $\mathcal D$ by the monotonicity in Lemma~\ref{lem:convergence}. As $x_0\downarrow0$, the second and third quadrangulations in Figure~\ref{fig:hexagon} converge absolutely and uniformly (their polygon products stay bounded strictly below $1$). In the first quadrangulation (root $0345$, child $0123$), the contribution to $F$ over odd $l=2r+1$ takes the form $\sqrt{c_{0345}}\sum_{r=0}^\infty\frac{(-c_{0345})^r}{2r+1}\,b_{2r+1}(x_0)$, where $b_l(x_0)\defeq\sum_{k\le l\text{ odd}}\frac{(-1)^{(k-1)/2}}{k}c_{0123}^{k/2}$ approaches $b_\infty(x_0)=\arctan\sqrt{c_{0123}}$ with error $O(3^{-l/2})$ uniformly in $x_0\in\cointerval01$. Passing to the limit $x_0\downarrow0$ (so $c_{0345}\uparrow1$) in the uniformly convergent remainder and applying Abel's theorem to the main alternating series yields~\eqref{eq:U2}.
 \end{proof}
 
 \begin{lemma}\label{lem:cone}
-Let $(n_k)_{k\in B}$ be a basis of a Euclidean space $E$ of dimension $m\ge1$, let $o=\sum_k\lambda_kn_k$ with $\lambda_k>0$, and let $K\defeq\{y\in E:\langle n_k,y\rangle\ge0\text{ for all }k\}$. For an order $\sigma$ of $B$ let $o_l$ be the orthogonal projection of $o$ to the orthogonal complement of $n_{\sigma_1},\dots,n_{\sigma_l}$, and $\eps(\sigma)\defeq\prod_{l=1}^m\sgn\langle n_{\sigma_l},o_{l-1}\rangle$. Then, up to a null set,
+Let $(\mathbf n_k)_{k\in B}$ be a basis of an $m$-dimensional Euclidean space $E$ ($m\ge1$), let $\mathbf o=\sum_{k\in B}\lambda_k\mathbf n_k$ with $\lambda_k>0$, and let $K\defeq\{\mathbf y\in E:\langle\mathbf n_k,\mathbf y\rangle\ge0\text{ for all }k\in B\}$. For an ordering $\sigma=(\sigma_1,\dots,\sigma_m)$ of $B$, let $\mathbf o_l$ be the orthogonal projection of $\mathbf o$ onto the orthogonal complement of $\mathbf n_{\sigma_1},\dots,\mathbf n_{\sigma_l}$ (with $\mathbf o_0\defeq\mathbf o$), and set $\eps(\sigma)\defeq\prod_{l=1}^m\sgn\langle\mathbf n_{\sigma_l},\mathbf o_{l-1}\rangle$. Then, outside a set of measure zero,
 \[
-\ind K=\sum_{\sigma:\,\eps(\sigma)\ne0}\eps(\sigma)\,\ind{\operatorname{cone}(o_0,o_1,\dots,o_{m-1})} .
+\ind K=\sum_{\sigma:\,\eps(\sigma)\ne0}\eps(\sigma)\,\ind{\operatorname{cone}(\mathbf o_0,\mathbf o_1,\dots,\mathbf o_{m-1})}.
 \]
 \end{lemma}
 
 \begin{proof}
-We use induction on $m$. For $m=1$ the cone is the half-line generated by $n_1$ and by $o$. Let $m\ge2$. The vector $-o$ is not in $K$, since otherwise $-|o|^2=\sum_k\lambda_k\langle n_k,-o\rangle\ge0$. For almost all $y$ the half-line $\{y-to:t\ge0\}$ meets the facets $K_k\defeq K\cap n_k^\perp$ of $K$ only in their relative interiors and is not parallel to those that it meets. It meets $K$ in a bounded interval, which may be empty. It leaves $K$ through a facet with $\langle n_k,o\rangle>0$ and enters $K$ through a facet with $\langle n_k,o\rangle<0$. Hence
+We argue by induction on $m$. For $m=1$, $K=\R_+\mathbf n_1=\R_+\mathbf o$ and $\langle\mathbf n_1,\mathbf o\rangle=\lambda_1\|\mathbf n_1\|^2>0$, so the identity holds immediately. Assume now that $m\ge2$. First, $-\mathbf o\notin K$, since otherwise $-\|\mathbf o\|^2=\sum_k\lambda_k\langle\mathbf n_k,-\mathbf o\rangle\ge0$, contradicting $\mathbf o\ne\mathbf0$. Moreover, for any $\mathbf y\in E$, the half-line $L_{\mathbf y}\defeq\{\mathbf y-t\mathbf o:t\ge0\}$ intersects $K$ in a bounded (possibly empty) interval: whenever $\mathbf y-t\mathbf o\in K$, taking the linear combination with weights $\lambda_k>0$ gives $\langle\mathbf o,\mathbf y\rangle-t\|\mathbf o\|^2\ge0$, i.e., $t\le\langle\mathbf o,\mathbf y\rangle/\|\mathbf o\|^2$.
+
+For almost every $\mathbf y\in E$, the half-line $L_{\mathbf y}$ avoids all faces of $K$ of codimension at least $2$ and is not parallel to any facet $K_k\defeq K\cap\mathbf n_k^\perp$ that it meets. As $t$ increases from $0$ to $\infty$, $L_{\mathbf y}$ leaves $K$ through a facet $K_k$ with $\langle\mathbf n_k,\mathbf o\rangle>0$ and enters $K$ through a facet $K_k$ with $\langle\mathbf n_k,\mathbf o\rangle<0$. If $\mathbf y\in K$, it exits once (total sign $+1$); if $\mathbf y\notin K$, it either misses $K$ or enters once and exits once (total sign $0$). Since $L_{\mathbf y}$ meets $K_k$ if and only if $\mathbf y\in K_k+\R_+\mathbf o$, we obtain
 \[
-\ind K(y)=\sum_k\sgn\langle n_k,o\rangle\,\ind{K_k+\R_+o}(y).
+\ind K(\mathbf y)=\sum_{k\in B}\sgn\langle\mathbf n_k,\mathbf o\rangle\,\ind{K_k+\R_+\mathbf o}(\mathbf y)
 \]
-In the space $n_k^\perp$ the cone $K_k$ is defined by the projections $n_j'$ of the vectors $n_j$, $j\ne k$. They are a basis, and the projection of $o$ is $o_1=\sum_{j\ne k}\lambda_jn_j'$. The induction hypothesis for $K_k$ and $o_1$ gives the assertion, since $\langle n_j',o_1\rangle=\langle n_j,o_1\rangle$ and since the projections of $o_1$ are $o_2,\dots,o_{m-1}$.
+for almost every $\mathbf y\in E$. Inside the hyperplane $\mathbf n_k^\perp$, the orthogonal projections $(\mathbf n_j')_{j\ne k}$ of the remaining basis vectors form a basis defining $K_k=\{\mathbf z\in\mathbf n_k^\perp:\langle\mathbf n_j',\mathbf z\rangle\ge0\text{ for all }j\ne k\}$, and the projection of $\mathbf o$ is $\mathbf o_1=\sum_{j\ne k}\lambda_j\mathbf n_j'$. Applying the induction hypothesis to $K_k$ and $\mathbf o_1$ yields the claim, since $\langle\mathbf n_j',\mathbf o_1\rangle=\langle\mathbf n_j,\mathbf o_1\rangle$ and the successive projections of $\mathbf o_1$ are $\mathbf o_2,\dots,\mathbf o_{m-1}$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:general}]
-By~\eqref{eq:afonja} we have to show that $\PP(Y_k>0\text{ for all }k)$ is the inner sum in~\eqref{eq:general}. We write $Y_k=\langle n_k,\mathbf G\rangle$ with a basis $(n_k)$ of a Euclidean space of dimension $m$ and a standard Gaussian vector $\mathbf G$; the covariance matrix of $Y$ is nonsingular by assumption. We use Lemma~\ref{lem:cone}. The variable $\langle o,\mathbf G\rangle$ is $Z$, and $\langle o_l,\mathbf G\rangle$ is $Z$ minus its projection on $Y_{\sigma_1},\dots,Y_{\sigma_l}$. So $\langle n_{\sigma_l},o_{l-1}\rangle$ is the conditional covariance in~\eqref{eq:S}, and $\langle o_l,o_{l'}\rangle=S_{l'}$ for $l\le l'$. If $\eps(\sigma)\ne0$, then $S_{l-1}>S_l$ for $1\le l\le m$. The vectors $o_{m-1},o_{m-2}-o_{m-1},\dots,o_0-o_1$ are orthogonal, and their squared lengths are $\Delta_i\defeq x_i-x_{i-1}$ with $x_0=0$ and $x_i=S_{m-i}$. Let $g_1,\dots,g_m$ be the coordinates of $\mathbf G$ in the corresponding orthonormal basis. A point $\sum_l\mu_lo_l$ has the coordinates $g_i=\sqrt{\Delta_i}\,\sum_{l\le m-i}\mu_l$. So $\mathbf G$ is in the cone if and only if
+For $n=2$, both sides equal $\sqrt{D_{12}/(2\pi)}$. Assume $n\ge3$ and set $m\defeq n-2\ge1$. By Afonja's formula~\eqref{eq:afonja}, it suffices to show that for each pair $i<j$, $\PP(Y_k>0\text{ for all }k\ne i,j)$ equals the inner sum in~\eqref{eq:general}. Because the covariance matrix of $(X_1-X_n,\dots,X_{n-1}-X_n)$ is nonsingular, the covariance matrix of $\mathbf Y=(Y_k)_{k\ne i,j}$ is positive definite. Hence we may represent $Y_k=\langle\mathbf n_k,\mathbf G\rangle$, where $(\mathbf n_k)$ is a basis of an $m$-dimensional Euclidean space $E$ and $\mathbf G$ is a standard Gaussian vector in $E$.
+
+Apply Lemma~\ref{lem:cone} with $\mathbf o=\sum_k\lambda_k\mathbf n_k$. Then $Z=\langle\mathbf o,\mathbf G\rangle$, and $\langle\mathbf o_l,\mathbf G\rangle$ is the residual $Z-\EE[Z\mid Y_{\sigma_1},\dots,Y_{\sigma_l}]$. It follows that $\langle\mathbf n_{\sigma_l},\mathbf o_{l-1}\rangle$ equals the conditional covariance $\Cov(Y_{\sigma_l},Z\mid Y_{\sigma_1},\dots,Y_{\sigma_{l-1}})$ in~\eqref{eq:S}, and that $\langle\mathbf o_l,\mathbf o_{l'}\rangle=\|\mathbf o_{l'}\|^2=S_{l'}$ whenever $l\le l'$. If $\eps(\sigma)\ne0$, then $\langle\mathbf n_{\sigma_l},\mathbf o_{l-1}\rangle\ne0$ for every $1\le l\le m$, so $S_{l-1}>S_l$ for all $l$.
+
+With $\mathbf o_m\defeq\mathbf0$, the $m$ vectors $\mathbf o_{m-i}-\mathbf o_{m-i+1}$ ($1\le i\le m$) are pairwise orthogonal and have squared norms $\Delta_i\defeq S_{m-i}-S_{m-i+1}=x_i-x_{i-1}$, where $x_0\defeq0$ and $x_i\defeq S_{m-i}$. Let $g_1,\dots,g_m$ be the coordinates of $\mathbf G$ in the resulting orthonormal basis $\mathbf e_i\defeq(\mathbf o_{m-i}-\mathbf o_{m-i+1})/\sqrt{\Delta_i}$. Since $\mathbf o_l=\sum_{i=1}^{m-l}\sqrt{\Delta_i}\,\mathbf e_i$, any vector $\sum_{l=0}^{m-1}\mu_l\mathbf o_l$ has coordinates $g_i=\sqrt{\Delta_i}\sum_{l=0}^{m-i}\mu_l$. Thus $\mathbf G\in\operatorname{cone}(\mathbf o_0,\dots,\mathbf o_{m-1})$ if and only if
 \[
-\frac{g_1}{\sqrt{\Delta_1}}\ge\frac{g_2}{\sqrt{\Delta_2}}\ge\dots\ge\frac{g_m}{\sqrt{\Delta_m}}\ge0 .
+\frac{g_1}{\sqrt{\Delta_1}}\ge\frac{g_2}{\sqrt{\Delta_2}}\ge\dots\ge\frac{g_m}{\sqrt{\Delta_m}}\ge0.
 \]
-These are independent centered Gaussian variables with the variances $1/\Delta_i$, and the probability is $V(x_0,\dots,x_m)$ by Lemma~\ref{lem:blocks} with $x_{m+1}=\infty$. The last statement follows from Theorem~\ref{thm:main}, since the sum of the numbers $q$ of the intervals in $\mathcal I$ is at most $\lfloor m/2\rfloor=\lfloor n/2\rfloor-1$.
+The quotients $g_i/\sqrt{\Delta_i}$ are independent centered Gaussian variables with variances $1/\Delta_i$, so by Lemma~\ref{lem:blocks} with $x_{m+1}=\infty$ the probability of this event is $V(x_0,\dots,x_m)$. Substituting into Lemma~\ref{lem:cone} gives~\eqref{eq:general}. The final assertion follows from Theorem~\ref{thm:main}, as the sum of the weights $q$ over the disjoint intervals in $\mathcal I$ is at most $\lfloor m/2\rfloor=\lfloor n/2\rfloor-1$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:series}]
-Let $\Delta_i\defeq x_i-x_{i-1}$ and $s_i\defeq x_m-x_{m-i}=\Delta_m+\dots+\Delta_{m-i+1}$, so that $r_i=s_i/s_{i+1}$. For integers $k\ge0$ and $a,t>0$
+Set $\Delta_i\defeq x_i-x_{i-1}$ and $s_i\defeq x_m-x_{m-i}=\Delta_m+\dots+\Delta_{m-i+1}$ for $1\le i\le m$, so that $r_i=s_i/s_{i+1}$. For every integer $k\ge0$ and all $a,t>0$,
 \begin{equation}\label{eq:step}
-\int_0^ts^ke^{-as^2/2}\,ds=e^{-at^2/2}\sum_{l}\frac{(k-1)!!}{l!!}\,a^{(l-k-1)/2}\,t^l,
+\int_0^t s^k e^{-as^2/2}\,ds=e^{-at^2/2}\sum_{l}\frac{(k-1)!!}{l!!}\,a^{(l-k-1)/2}\,t^l,
 \end{equation}
-where $l$ runs through $k+1,k+3,\dots$, since both sides vanish for $t=0$ and have the same derivative. By Lemma~\ref{lem:blocks}
+where $l$ runs over $k+1,k+3,\dots$, because both sides vanish at $t=0$ and differentiating the right-hand side telescopes directly to $t^k e^{-at^2/2}$. By Lemma~\ref{lem:blocks},
 \[
-V=\prod_{i=1}^m\sqrt{\frac{\Delta_i}{2\pi}}\int_{t_1>\dots>t_m>0}e^{-(\Delta_1t_1^2+\dots+\Delta_mt_m^2)/2}\,dt .
+V(x_0,\dots,x_m)=\prod_{i=1}^m\sqrt{\frac{\Delta_i}{2\pi}}\int_{t_1>\dots>t_m>0}e^{-(\Delta_1t_1^2+\dots+\Delta_mt_m^2)/2}\,dt_1\cdots dt_m.
 \]
-We integrate over $t_m\in\oointerval0{t_{m-1}}$, then over $t_{m-1}$, and so on, and use~\eqref{eq:step} with $a=s_1,\dots,s_{m-1}$. All terms are positive. The last integral is $\int_0^\infty t^ke^{-s_mt^2/2}dt=(k-1)!!\,s_m^{-(k+1)/2}\beta$ with $\beta=1$ for odd $k$ and $\beta=\sqrt{\pi/2}$ for even $k$, where $k=k_{m-1}$, and $k=0$ for $m=1$. The powers of $s_1,\dots,s_m$ are together $\prod_{i=1}^ms_i^{-1/2}\prod_{i=1}^{m-1}r_i^{k_i/2}$, and $\Delta_{m-i}/s_{i+1}=1-r_i$. This gives~\eqref{eq:series}.
+We integrate successively over $t_m\in\oointerval0{t_{m-1}}$, then $t_{m-1}\in\oointerval0{t_{m-2}}$, and so on down to $t_2$, applying~\eqref{eq:step} at step $i$ with $a=s_i$ ($1\le i\le m-1$). Since every term is positive, Tonelli's theorem justifies interchanging the sums and integrals. The final integral over $t_1\in\oointerval0\infty$ is
+\[
+\int_0^\infty t_1^k e^{-s_m t_1^2/2}\,dt_1=(k-1)!!\,s_m^{-(k+1)/2}\beta,
+\]
+where $k=k_{m-1}$ (with $k\defeq0$ if $m=1$), $\beta=1$ when $k$ is odd ($m$ even), and $\beta=\sqrt{\pi/2}$ when $k$ is even ($m$ odd). Collecting the powers of $s_1,\dots,s_m$ yields $\prod_{i=1}^m s_i^{-1/2}\prod_{i=1}^{m-1}r_i^{k_i/2}$; since $\Delta_m=s_1$, $\Delta_{m-i}/s_{i+1}=1-r_i$, and $(2\pi)^{-m/2}\beta=\kappa_m$, formula~\eqref{eq:series} follows.
 
-For independent standard variables we use~\eqref{eq:afonja}. The probability $\PP(Y_k>0\text{ for all }k)$ is $m!$ times $\PP(Y_1>\dots>Y_m>0)$. We take $\lambda_k=1$ in Theorem~\ref{thm:general}. By symmetry all orders have the same $S_l$ and $\eps(\sigma)=1$. The covariances of $Y$ are $\frac32$ on the diagonal and $\frac12$ elsewhere, and given $l$ of the variables the covariance matrix of the others is the identity matrix plus the matrix with the entries $\frac1{l+2}$. So with $j\defeq m-l$
+For $n\ge3$ independent standard Gaussian variables, apply Theorem~\ref{thm:general} with $m=n-2$ and $\lambda_k=1$. Here $D_{ij}=2$, and the conditional vector $\mathbf Y=(Y_k)_{k\ne i,j}$ has covariance matrix $\mathbf I_m+\frac12\mathbf 1_m\mathbf 1_m^\top$. By the Sherman--Morrison formula, conditioning on any $l$ coordinates leaves the remaining $j\defeq m-l$ coordinates with covariance matrix $\mathbf I_j+\frac1{l+2}\mathbf 1_j\mathbf 1_j^\top$. Consequently, all $m!$ orderings $\sigma$ give $\eps(\sigma)=1$ and the same conditional variances
 \[
-S_{m-j}=j+\frac{j^2}{n-j}=\frac{nj}{n-j},\qquad x_j=\frac{nj}{n-j}\quad(0\le j\le m).
+S_{m-j}=j+\frac{j^2}{n-j}=\frac{nj}{n-j},\qquad x_j=\frac{nj}{n-j}\quad(0\le j\le m),
 \]
-Hence $s_i=x_m-x_{m-i}=\frac{n^2i}{2(i+2)}$ and $r_i=\frac{i(i+3)}{(i+1)(i+2)}$. The factor is $\frac{n(n-1)}2\cdot\frac1{\sqrt\pi}\cdot m!=\frac{n!}{2\sqrt\pi}$.
+since $l+2=n-j$. Thus $s_i=x_m-x_{m-i}=\frac{n^2i}{2(i+2)}$ and $r_i=s_i/s_{i+1}=\frac{i(i+3)}{(i+1)(i+2)}$. Summing over all $\binom n2$ pairs $(i,j)$ and all $m!$ orderings supplies the prefactor $\frac{n(n-1)}2\cdot\frac1{\sqrt\pi}\cdot m!=\frac{n!}{2\sqrt\pi}$.
 \end{proof}
 
 \section*{Declarations}
