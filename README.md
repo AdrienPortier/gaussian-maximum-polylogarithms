@@ -47,7 +47,7 @@ From eight variables on, a constant of weight three appears, and every two furth
   </picture>
 </p>
 
-The probability on the right is an orthant probability in dimension $n-2$, which standard software computes numerically. It is a single term, but it is not elementary from six variables on, and the formula above says which constants it is made of.
+The probability on the right is an orthant probability in dimension $n-2$, which standard software computes numerically. It is a single term. The formula above writes it with the constants $\kappa_k$, and from six variables on it contains a constant of weight two.
 
 **Quadrangulation formula (Theorem 1.1).** The number $U_q$ depends on $2q+2$ points $x_0\lt x_1\lt \dots\lt x_{2q+1}$; for the expected maximum they are $0,1,\dots,2q,2q+2$. The theorem writes $U_q$ as a sum over the quadrangulations of a convex polygon whose vertices $0,1,\dots,2q+1$ stand for these points.
 
@@ -69,7 +69,7 @@ The probability on the right is an orthant probability in dimension $n-2$, which
 
 ![Edges and normal cones for two singular examples](assets/edges-and-normal-cones.png)
 
-> Figure 2 of the manuscript. The variables are $X_i=a_i\cdot G$ for points $a_i$ and a standard Gaussian vector $G$, and only the edges of the convex hull of the points contribute. Left: six points in the plane. Five edges contribute, the normal cone of each edge is a half-line (arrow), and the point inside contributes nothing. Right: the variables $\pm G_1,\pm G_2,\pm G_3$. The normal cone of the thick edge is the shaded sector.
+> Figure 3 of the manuscript. The variables are $X_i=a_i\cdot G$ for points $a_i$ and a standard Gaussian vector $G$, and only the edges of the convex hull of the points contribute. Left: six points in the plane. Five edges contribute, the normal cone of each edge is a half-line (arrow), and the point inside contributes nothing. Right: the variables $\pm G_1,\pm G_2,\pm G_3$. The normal cone of the thick edge is the shaded sector.
 
 **Moments of the order statistics (Theorem 1.5, Proposition 1.6).** All moments and product moments of the order statistics have formulas of the same type, with weight at most $`\lfloor r/2\rfloor`$ for an even order and $`\lfloor (r-1)/2\rfloor`$ for an odd order. This gives the variance of the maximum. For independent variables:
 
@@ -83,9 +83,9 @@ The probability on the right is an orthant probability in dimension $n-2$, which
 | 7 | 1.352178 | 2.220304 | 0.391918 |
 | 8 | 1.423600 | 2.399535 | 0.372897 |
 
-**The weight cannot be reduced (Theorem 1.7).** For $r=n-1$, the moments of the order statistics, as functions of the covariance matrix, cannot be written with polylogarithms of a smaller weight on any open set, except the moments that vanish by symmetry. In particular, the expected maximum of six correlated variables is not a combination of logarithms and arctangents of algebraic functions with algebraic coefficients. The theorem concerns functions of the covariances. It does not say that the numbers obtained for independent variables cannot be simplified.
+**The weight cannot be reduced (Theorem 1.7).** For $r=n-1$, the moments of one order statistic, as functions of the covariance matrix, cannot be written with polylogarithms of a smaller weight on any open set, except the odd moments of the median of an odd number of variables. The product moments are not covered: the product of all the order statistics is the product of the variables, and its expectation is a polynomial in the covariances. In particular, the expected maximum of six correlated variables is not a combination of logarithms and arctangents of algebraic functions with algebraic coefficients. The theorem concerns functions of the covariances. It does not say that the numbers obtained for independent variables cannot be simplified.
 
-![Structure of the proofs (Figure 4 of the manuscript)](assets/proof-structure.png)
+![Structure of the proofs (Figure 5 of the manuscript)](assets/proof-structure.png)
 
 The probability of every order of independent centered Gaussian variables is a polynomial in the numbers $U$. If only the first point $x_0$ moves, the derivative of $U$ is a number of the same type with two points less, and the quadrangulation formula has the same derivative: differentiation removes a factor $1/k_v$, a geometric sum over $k_v$ remains, and its boundary terms cancel in the sum over all quadrangulations. For the expected maximum, the formula of Afonja (1972) is combined with a dissection of the orthant into orthoschemes.
 
@@ -95,7 +95,7 @@ This figure complements the manuscript. It shows computed values and is not used
 
 ![Expected maximum of n standard Gaussian variables for several correlations](assets/expected-maximum.png)
 
-> Figure 3 of the manuscript, for $2\le n\le100\\,000$ on a logarithmic scale. The bound $\sqrt{2\log n}$ holds for every dependence, but it is still $9\\%$ above the value for independent variables at $n=100\\,000$ ($4.798$ against $4.384$). A correlation that decays geometrically with the distance delays the growth, and the curve then catches up with the independent one: for the correlation $0.9^{|i-j|}$ the difference is $0.76$ at $n=10$ and $0.10$ at $n=100\\,000$. If all pairs have the correlation $1/2$, the expected maximum is the independent one divided by $\sqrt2$, and the gap grows without bound.
+> Figure 4 of the manuscript, for $2\le n\le100\\,000$ on a logarithmic scale. The bound $\sqrt{2\log n}$ holds for every dependence, but it is still $9\\%$ above the value for independent variables at $n=100\\,000$ ($4.798$ against $4.384$). A correlation that decays geometrically with the distance delays the growth, and the curve then catches up with the independent one: for the correlation $0.9^{|i-j|}$ the difference is $0.76$ at $n=10$ and $0.10$ at $n=100\\,000$. If all pairs have the correlation $1/2$, the expected maximum is the independent one divided by $\sqrt2$, and the gap grows without bound.
 
 ## Reproduce the checks
 
@@ -104,7 +104,7 @@ This figure complements the manuscript. It shows computed values and is not used
 | [`check_polylog.py`](verification/check_polylog.py) | Compares the quadrangulation formula for *q* ≤ 4, the expected maximum for *n* ≤ 9, the formula for correlated variables, and the positive series with quadrature, elementary cases, and simulation. |
 | [`check_moments.py`](verification/check_moments.py) | Compares the formulas for the moments with quadrature, the formulas for singular covariance matrices and the recursion for dependent variables with simulation, and the change of an orthant probability along closed paths with a numerical continuation. Computes the table of variances. |
 | [`binomial_form.py`](verification/binomial_form.py) | Computes the constants *κ<sub>k</sub>* and checks the binomial form for every *n* ≤ 25 and the one-term form for *n* ≤ 5. |
-| [`make_figure.py`](verification/make_figure.py) | Computes the curves of Figure 3 and prints their TikZ code. |
+| [`make_figure.py`](verification/make_figure.py) | Computes the curves of Figure 4 and prints their TikZ code. |
 | [`concept_figures.py`](verification/concept_figures.py) | Draws the two figures of the octagon on this page. |
 
 ```sh
