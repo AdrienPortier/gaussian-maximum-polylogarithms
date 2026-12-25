@@ -5,7 +5,7 @@
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/gaussian-maximum-polylogarithms.pdf)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-For three independent standard Gaussian variables, $\mathrm{E}[\max(G_1,G_2,G_3)]=3/(2\sqrt\pi)$. Elementary expressions of this kind exist up to five variables, and none is known from six variables on. The [manuscript](paper/gaussian-maximum-polylogarithms.pdf) gives a closed form for every $n$, for independent and for correlated variables. The expected maximum is a finite combination of multiple polylogarithms of weight at most $\lfloor n/2\rfloor-1$, and the terms are indexed by the quadrangulations of a polygon. This repository contains the [LaTeX source](paper/gaussian-maximum-polylogarithms.tex) and the scripts that compare the formulas with quadrature and simulation.
+For three independent standard Gaussian variables, $\mathrm{E}[\max(G_1,G_2,G_3)]=3/(2\sqrt\pi)$. Elementary expressions of this kind exist up to five variables, and none is known from six variables on. The [manuscript](paper/gaussian-maximum-polylogarithms.pdf) gives a closed form for every $n$, for independent and for correlated variables with any covariance matrix, and for all moments of all order statistics. The expected maximum is a finite combination of multiple polylogarithms of weight at most $\lfloor n/2\rfloor-1$, and the terms are indexed by the quadrangulations of a polygon. This repository contains the [LaTeX source](paper/gaussian-maximum-polylogarithms.tex) and the scripts that compare the formulas with quadrature and simulation.
 
 ## Results
 
@@ -65,9 +65,27 @@ The probability on the right is an orthant probability in dimension $n-2$, which
 
 > Made for this page. The 12 quadrangulations of the octagon, each with its tree (arrows from parent to child). The root is the dark quadrilateral with the thick side $\\{0,7\\}$, odd quadrilaterals are hatched, and the title of each panel lists its quadrilaterals. The formula for $U_3$ adds the contributions of these 12 quadrangulations.
 
-**Correlated variables (Theorem 1.3).** For a centered Gaussian vector with a nonsingular covariance of the differences, the expected maximum is a finite combination of the numbers $\sqrt{\mathrm{Var}(X_i-X_j)}$. The coefficients are polynomials in multiple polylogarithms of total weight at most $\lfloor n/2\rfloor-1$, evaluated at algebraic functions of the covariances. Proposition 1.4 gives a series with positive terms for numerical evaluation.
+**Correlated variables (Theorem 1.3).** For any centered Gaussian vector, with a singular or nonsingular covariance matrix, the expected maximum is a finite combination of the numbers $\sqrt{\mathrm{Var}(X_i-X_j)}$. Let $r\le n-1$ be the rank of the covariance matrix of the differences. The coefficients are polynomials in multiple polylogarithms of total weight at most $`\lfloor (r-1)/2\rfloor`$, evaluated at algebraic functions of the covariances. Proposition 1.4 gives a series with positive terms for numerical evaluation.
 
-![Structure of the proofs (Figure 3 of the manuscript)](assets/proof-structure.png)
+![Edges and normal cones for two singular examples](assets/edges-and-normal-cones.png)
+
+> Figure 2 of the manuscript. The variables are $X_i=a_i\cdot G$ for points $a_i$ and a standard Gaussian vector $G$, and only the edges of the convex hull of the points contribute. Left: six points in the plane. Five edges contribute, the normal cone of each edge is a half-line (arrow), and the point inside contributes nothing. Right: the variables $\pm G_1,\pm G_2,\pm G_3$. The normal cone of the thick edge is the shaded sector.
+
+**Moments of the order statistics (Theorem 1.5, Proposition 1.6).** All moments and product moments of the order statistics have formulas of the same type, with weight at most $`\lfloor r/2\rfloor`$ for an even order and $`\lfloor (r-1)/2\rfloor`$ for an odd order. This gives the variance of the maximum. For independent variables:
+
+| *n* | E[max] | E[max<sup>2</sup>] | Var[max] |
+| ---: | ---: | ---: | ---: |
+| 2 | 0.564190 | 1.000000 | 0.681690 |
+| 3 | 0.846284 | 1.275664 | 0.559467 |
+| 4 | 1.029375 | 1.551329 | 0.491715 |
+| 5 | 1.162964 | 1.800020 | 0.447534 |
+| 6 | 1.267206 | 2.021739 | 0.415927 |
+| 7 | 1.352178 | 2.220304 | 0.391918 |
+| 8 | 1.423600 | 2.399535 | 0.372897 |
+
+**The weight cannot be reduced (Theorem 1.7).** For $r=n-1$, the moments of the order statistics, as functions of the covariance matrix, cannot be written with polylogarithms of a smaller weight on any open set, except the moments that vanish by symmetry. In particular, the expected maximum of six correlated variables is not a combination of logarithms and arctangents of algebraic functions with algebraic coefficients. The theorem concerns functions of the covariances. It does not say that the numbers obtained for independent variables cannot be simplified.
+
+![Structure of the proofs (Figure 4 of the manuscript)](assets/proof-structure.png)
 
 The probability of every order of independent centered Gaussian variables is a polynomial in the numbers $U$. If only the first point $x_0$ moves, the derivative of $U$ is a number of the same type with two points less, and the quadrangulation formula has the same derivative: differentiation removes a factor $1/k_v$, a geometric sum over $k_v$ remains, and its boundary terms cancel in the sum over all quadrangulations. For the expected maximum, the formula of Afonja (1972) is combined with a dissection of the orthant into orthoschemes.
 
@@ -77,21 +95,23 @@ This figure complements the manuscript. It shows computed values and is not used
 
 ![Expected maximum of n standard Gaussian variables for several correlations](assets/expected-maximum.png)
 
-> Figure 2 of the manuscript, for $2\le n\le100\\,000$ on a logarithmic scale. The bound $\sqrt{2\log n}$ holds for every dependence, but it is still $9\\%$ above the value for independent variables at $n=100\\,000$ ($4.798$ against $4.384$). A correlation that decays geometrically with the distance delays the growth, and the curve then catches up with the independent one: for the correlation $0.9^{|i-j|}$ the difference is $0.76$ at $n=10$ and $0.10$ at $n=100\\,000$. If all pairs have the correlation $1/2$, the expected maximum is the independent one divided by $\sqrt2$, and the gap grows without bound.
+> Figure 3 of the manuscript, for $2\le n\le100\\,000$ on a logarithmic scale. The bound $\sqrt{2\log n}$ holds for every dependence, but it is still $9\\%$ above the value for independent variables at $n=100\\,000$ ($4.798$ against $4.384$). A correlation that decays geometrically with the distance delays the growth, and the curve then catches up with the independent one: for the correlation $0.9^{|i-j|}$ the difference is $0.76$ at $n=10$ and $0.10$ at $n=100\\,000$. If all pairs have the correlation $1/2$, the expected maximum is the independent one divided by $\sqrt2$, and the gap grows without bound.
 
 ## Reproduce the checks
 
 | Script | What it does |
 | :--- | :--- |
 | [`check_polylog.py`](verification/check_polylog.py) | Compares the quadrangulation formula for *q* ≤ 4, the expected maximum for *n* ≤ 9, the formula for correlated variables, and the positive series with quadrature, elementary cases, and simulation. |
+| [`check_moments.py`](verification/check_moments.py) | Compares the formulas for the moments with quadrature, the formulas for singular covariance matrices and the recursion for dependent variables with simulation, and the change of an orthant probability along closed paths with a numerical continuation. Computes the table of variances. |
 | [`binomial_form.py`](verification/binomial_form.py) | Computes the constants *κ<sub>k</sub>* and checks the binomial form for every *n* ≤ 25 and the one-term form for *n* ≤ 5. |
-| [`make_figure.py`](verification/make_figure.py) | Computes the curves of Figure 2 and prints their TikZ code. |
+| [`make_figure.py`](verification/make_figure.py) | Computes the curves of Figure 3 and prints their TikZ code. |
 | [`concept_figures.py`](verification/concept_figures.py) | Draws the two figures of the octagon on this page. |
 
 ```sh
 cd verification
 python -m pip install -r requirements.txt
 python check_polylog.py
+python check_moments.py
 python binomial_form.py
 python make_figure.py
 python concept_figures.py

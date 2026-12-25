@@ -4,7 +4,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[english]{babel}
 \usepackage{lmodern,microtype}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{xcolor,framed}
 \usepackage{tikz}
@@ -73,10 +73,10 @@
 \maketitle
 
 \begin{abstract}
-We express the expected maximum of $n$ centered, jointly Gaussian variables whose differences have nonsingular covariance matrix, for every $n\ge2$, in terms of finitely many multiple polylogarithms of weight at most $\lfloor n/2\rfloor-1$ evaluated at explicit algebraic arguments. For independent standard Gaussian variables the arguments are square roots of positive rational numbers up to factors $\pm1$ and $\pm\ii$. The main ingredient is a quadrangulation formula for the signed expectation $\EE[\prod_{i=1}^{2q}\sgn(N_i-N_{i+1})]$ of independent centered Gaussian variables with arbitrary variances, from which the ordering probability $\PP(N_1>\dots>N_m>0)$ follows directly: it is a sum over dissections of a convex $(2q+2)$-gon into quadrilaterals, with arguments given by square roots of cross-ratios of the partial sums of the inverse variances. An analogous formula for volumes of hyperbolic orthoschemes is due to Rudenko (2023). Here we give an elementary, self-contained proof in the spherical setting, using Plackett's identity (the Gaussian counterpart of Schl\"afli's differential formula) and an exact cancellation of rational functions; this also yields an explicit domain of absolute convergence and controls the analytic continuation branches. Finally, we derive a positive-term series for $\PP(N_1>\dots>N_m>0)$ that converges unconditionally for all variances.
+We express the expected maximum of $n$ centered, jointly Gaussian variables, with an arbitrary covariance matrix, in terms of finitely many multiple polylogarithms evaluated at explicit algebraic arguments. Their weight is at most $\lfloor(r-1)/2\rfloor$, where $r\le n-1$ is the rank of the covariance matrix of the differences. The same method gives all moments of all order statistics, with weight at most $\lfloor r/2\rfloor$ for the moments of even order, and hence the variance of the maximum. For $r=n-1$ these weights are optimal: as functions of the covariances, the moments of the order statistics cannot be written with a smaller weight on any open set, except those that vanish by symmetry. For independent standard Gaussian variables the arguments are square roots of positive rational numbers up to factors $\pm1$ and $\pm\ii$. The main ingredient is a quadrangulation formula for the signed expectation $\EE[\prod_{i=1}^{2q}\sgn(N_i-N_{i+1})]$ of independent centered Gaussian variables with arbitrary variances, from which the ordering probability $\PP(N_1>\dots>N_m>0)$ follows directly: it is a sum over dissections of a convex $(2q+2)$-gon into quadrilaterals, with arguments given by square roots of cross-ratios of the partial sums of the inverse variances. An analogous formula for volumes of hyperbolic orthoschemes is due to Rudenko (2023). Here we give an elementary, self-contained proof in the spherical setting, using Plackett's identity (the Gaussian counterpart of Schl\"afli's differential formula) and an exact cancellation of rational functions; this also yields an explicit domain of absolute convergence and controls the analytic continuation branches. Finally, we derive a positive-term series for $\PP(N_1>\dots>N_m>0)$ that converges for all variances.
 \end{abstract}
 
-\noindent\textbf{Keywords.} Expected maximum, Gaussian vector, order statistics, orthant probability, multiple polylogarithm, orthoscheme, Schl\"afli function, cross-ratio.
+\noindent\textbf{Keywords.} Expected maximum, Gaussian vector, order statistics, variance of the maximum, orthant probability, multiple polylogarithm, orthoscheme, Schl\"afli function, cross-ratio.
 
 \noindent\textbf{MSC 2020.} 60G15; 62G30; 33B30; 11G55; 51M25.
 
@@ -95,7 +95,9 @@ More generally, Afonja~\cite{Afonja1972} reduced the expected maximum of any cen
 
 At $n=6$, however, one enters dimension $m=4$ and encounters three-dimensional spherical orthoschemes in $S^3$. As a function of its dihedral angles, the normalized volume of a spherical orthoscheme is the Schl\"afli function. Coxeter~\cite{Coxeter1935} showed in dimension three that it requires non-elementary dilogarithmic (Lobachevsky) functions of weight~$2$, and Aomoto~\cite{Aomoto1977} later represented the Schl\"afli function in all dimensions as an iterated integral. The deep connection between volumes of non-Euclidean simplices and multiple polylogarithms was developed by Goncharov~\cite{Goncharov1999}. Recently, Rudenko~\cite{Rudenko2023} established a formula expressing the volume of any hyperbolic orthoscheme as a sum over quadrangulations of a convex polygon, evaluated at square roots of cross-ratios, together with an underlying identity of framed mixed Hodge--Tate structures. On the probabilistic side, the interplay between expected maxima of correlated Gaussian vectors and the geometry of regular spherical simplices has been studied by Kabluchko, Litvak, and Zaporozhets~\cite{KLZ2017} and Kabluchko and Zaporozhets~\cite{KabluchkoZaporozhets2020}.
 
-The purpose of this paper is to identify the exact class of special functions needed for $\EE[\max(X_1,\dots,X_n)]$ for every $n\ge2$ and to give explicit formulas. We first prove a spherical quadrangulation formula (Theorem~\ref{thm:main}) for the signed orthant expectation $U(x_0,\dots,x_{2q+1})$ of independent centered Gaussian variables with arbitrary variances. Our proof does not rely on the results of~\cite{Rudenko2023}: it is entirely elementary, combining Plackett's differential identity~\cite{Plackett1954} (the Gaussian counterpart of Schl\"afli's differential formula) with a rational-function cancellation across polygon dissections, and it directly yields an explicit domain of convergence together with control of the analytic continuation branches. From this we deduce finite multiple-polylogarithm formulas of weight at most $\lfloor n/2\rfloor-1$ for independent standard Gaussian variables (Theorem~\ref{thm:iid}) and for arbitrary centered Gaussian vectors with nonsingular difference covariance (Theorem~\ref{thm:general}), together with an unconditionally convergent positive-term series for the ordering probability $\PP(N_1>\dots>N_m>0)$ (Proposition~\ref{prop:series}).
+Higher moments of the order statistics of independent standard Gaussian variables have also been studied for small samples. Jones~\cite{Jones1948} gave the exact second moments and product moments for $n\le4$, Godwin~\cite{Godwin1949} studied the low moments, and Bose and Gupta~\cite{BoseGupta1959} studied the moments of any order.
+
+The purpose of this paper is to identify the exact class of special functions needed for $\EE[\max(X_1,\dots,X_n)]$ and for the moments of the order statistics, for every $n\ge2$, and to give explicit formulas. We first prove a spherical quadrangulation formula (Theorem~\ref{thm:main}) for the signed orthant expectation $U(x_0,\dots,x_{2q+1})$ of independent centered Gaussian variables with arbitrary variances. Our proof does not rely on the results of~\cite{Rudenko2023}: it is entirely elementary, combining Plackett's differential identity~\cite{Plackett1954} (the Gaussian counterpart of Schl\"afli's differential formula) with a rational-function cancellation across polygon dissections, and it directly yields an explicit domain of convergence together with control of the analytic continuation branches. From this we deduce finite multiple-polylogarithm formulas of weight at most $\lfloor n/2\rfloor-1$ for independent standard Gaussian variables (Theorem~\ref{thm:iid}) and for centered Gaussian vectors with an arbitrary covariance matrix (Theorem~\ref{thm:general}), together with a positive-term series for the ordering probability $\PP(N_1>\dots>N_m>0)$ that converges for all variances (Proposition~\ref{prop:series}). Theorem~\ref{thm:moments} extends the formulas to all moments and product moments of the order statistics, and therefore to the variance of the maximum. Theorem~\ref{thm:optimal} shows that the weights in these formulas cannot be reduced: the expected maximum of $n$ Gaussian variables, as a function of their covariances, requires the weight $\lfloor n/2\rfloor-1$, and the second moment of the maximum requires the weight $\lfloor(n-1)/2\rfloor$.
 
 \subsection{Quadrangulations and ordered Gaussian variables}
 
@@ -245,28 +247,77 @@ where $k$ and $l$ range over the odd positive integers. The configuration $(0,1,
 \end{align*}
 \end{example}
 
-We now turn to dependent Gaussian variables. Let $(X_1,\dots,X_n)$ be a centered jointly Gaussian vector. For each pair $1\le i<j\le n$, set $D_{ij}\defeq\Var(X_i-X_j)$, and let $\mathbf Y=(Y_k)_{k\ne i,j}$ be a centered Gaussian vector whose covariance matrix is the conditional covariance matrix of $(X_i-X_k)_{k\ne i,j}$ given $X_i=X_j$. Put $m\defeq n-2$, and let $\sigma=(\sigma_1,\dots,\sigma_m)$ be an ordering of the index set $\{1,\dots,n\}\setminus\{i,j\}$. For any fixed positive weights $\lambda_k>0$ and $Z\defeq\sum_{k\ne i,j}\lambda_k Y_k$, define
+We now turn to dependent Gaussian variables. Let $n\ge2$, and let $(X_1,\dots,X_n)$ be a centered jointly Gaussian vector with an arbitrary covariance matrix. Two variables that are almost surely equal can be replaced by one of them without changing the maximum. We therefore assume that $D_{ij}\defeq\Var(X_i-X_j)>0$ for all $i\ne j$. Let $r$ denote the rank of the covariance matrix of $(X_1-X_n,\dots,X_{n-1}-X_n)$, so that $1\le r\le n-1$, and put $m\defeq r-1$.
+
+Let $\mathcal E$ be the set of all pairs $i<j$ such that no variable $X_k$ is almost surely equal to $X_i+t(X_j-X_i)$ with $t<0$ or $t>1$. For $(i,j)\in\mathcal E$, let $B_{ij}$ be the set of all indices $k$ such that $X_i-X_k$ is not almost surely proportional to $X_i-X_j$, and let $\mathbf Y=(Y_k)_{k\in B_{ij}}$ be a centered Gaussian vector whose covariance matrix is the conditional covariance matrix of $(X_i-X_k)_{k\in B_{ij}}$ given $X_i=X_j$. This matrix has rank $m$. For any fixed positive weights $\lambda_k>0$, put $Z\defeq\sum_{k\in B_{ij}}\lambda_kY_k$, and for a sequence $\sigma=(\sigma_1,\dots,\sigma_m)$ of elements of $B_{ij}$ define
 \begin{equation}\label{eq:S}
 S_l\defeq\Var(Z\mid Y_{\sigma_1},\dots,Y_{\sigma_l}),\qquad
 \eps(\sigma)\defeq\prod_{l=1}^m\sgn\Cov(Y_{\sigma_l},Z\mid Y_{\sigma_1},\dots,Y_{\sigma_{l-1}}).
 \end{equation}
-Here $S_0=\Var Z$ and $S_m=0$; all quantities in~\eqref{eq:S} are explicit rational functions of the covariances of $(X_1,\dots,X_n)$.
+We say that $\sigma$ is \emph{reduced} if the following holds for every $1\le l\le m$: the conditional variance of $Y_{\sigma_l}$ given $Y_{\sigma_1},\dots,Y_{\sigma_{l-1}}$ is positive, and no $Y_k$ with $k<\sigma_l$ and positive conditional variance has conditional correlation $1$ with $Y_{\sigma_l}$. Let $\mathcal S_{ij}$ be the set of all reduced sequences. If $\sigma$ is reduced, then $S_m=0$. All quantities in~\eqref{eq:S} are explicit rational functions of the covariances of $(X_1,\dots,X_n)$.
+
+If the covariance matrix of $(X_1-X_n,\dots,X_{n-1}-X_n)$ is nonsingular, then $r=n-1$, the set $\mathcal E$ contains all pairs $i<j$, and $\mathcal S_{ij}$ is the set of all $(n-2)!$ orderings of $\{1,\dots,n\}\setminus\{i,j\}$.
 
 \begin{mainresult}
 \begin{theorem}[Dependent variables]\label{thm:general}
-Suppose that the covariance matrix of $(X_1-X_n,\dots,X_{n-1}-X_n)$ is nonsingular. Then for every choice of positive weights $\lambda_k>0$ (which may depend on $i$ and $j$),
+For every choice of positive weights $\lambda_k>0$ (which may depend on $i$ and $j$),
 \begin{equation}\label{eq:general}
-\EE[\max(X_1,\dots,X_n)]=\sum_{1\le i<j\le n}\sqrt{\frac{D_{ij}}{2\pi}}\ \sum_{\sigma:\ \eps(\sigma)\ne0}\eps(\sigma)\,V(0,S_{m-1},S_{m-2},\dots,S_0),
+\EE[\max(X_1,\dots,X_n)]=\sum_{(i,j)\in\mathcal E}\sqrt{\frac{D_{ij}}{2\pi}}\ \sum_{\sigma\in\mathcal S_{ij}:\ \eps(\sigma)\ne0}\eps(\sigma)\,V(0,S_{m-1},S_{m-2},\dots,S_0),
 \end{equation}
-where for $x_0<\dots<x_m$ and $x_{m+1}\defeq\infty$,
+where the inner sum equals $1$ if $m=0$, and where for $x_0<\dots<x_m$ and $x_{m+1}\defeq\infty$,
 \begin{equation}\label{eq:V}
 V(x_0,\dots,x_m)\defeq2^{-m}\sum_{\mathcal I}\ \prod_{\{a+1,\dots,a+2q\}\in\mathcal I}U(x_a,x_{a+1},\dots,x_{a+2q+1}),
 \end{equation}
-and $\mathcal I$ runs over all collections of pairwise disjoint, non-adjacent intervals of even length in $\{1,\dots,m\}$. Consequently, $\EE[\max(X_1,\dots,X_n)]$ is a finite linear combination of the numbers $\sqrt{D_{ij}}$ whose coefficients are polynomials in multiple polylogarithms of total weight at most $\lfloor n/2\rfloor-1$, evaluated at algebraic functions of the covariances and divided by powers of $\pi$.
+and $\mathcal I$ runs over all collections of pairwise disjoint, non-adjacent intervals of even length in $\{1,\dots,m\}$. Consequently, $\EE[\max(X_1,\dots,X_n)]$ is a finite linear combination of the numbers $\sqrt{D_{ij}}$ whose coefficients are polynomials in multiple polylogarithms of total weight at most $\lfloor(r-1)/2\rfloor\le\lfloor n/2\rfloor-1$, evaluated at algebraic functions of the covariances and divided by powers of $\pi$.
 \end{theorem}
 \end{mainresult}
 
-In~\eqref{eq:V}, the empty collection $\mathcal I=\emptyset$ contributes $1$, and by Lemma~\ref{lem:blocks} the quantity $V(x_0,\dots,x_m)$ equals the ordering probability $\PP(N_1>\dots>N_m>0)$ for independent centered Gaussian variables with variances $1/(x_i-x_{i-1})$. For direct numerical evaluation, the following positive-term expansion avoids both analytic continuation and alternating cancellations, converging for every $x_0<\dots<x_m$. We use the convention $(-1)!!\defeq0!!\defeq1$.
+The formula has a geometric meaning. Write $X_i-X_n=\langle\mathbf a_i,\mathbf G\rangle$ with $\mathbf a_i\in\R^r$ and a standard Gaussian vector $\mathbf G$ in $\R^r$. The pairs in $\mathcal E$ whose inner sum in~\eqref{eq:general} is positive are the edges of the polytope with vertices among $\mathbf a_1,\dots,\mathbf a_n$, the number $\sqrt{D_{ij}}$ is the length of the edge, and the inner sum is the fraction of the hyperplane orthogonal to the edge that is occupied by the normal cone of the edge (Figure~\ref{fig:edges}). The rank $r$, and not the number $n$ of variables, determines the weight.
+
+\begin{example}[Rank two and rank three]\label{ex:rank}
+For $r=2$, the normal cone of an edge is a half-line, so that the inner sum equals $\frac12$ and
+\[
+\EE[\max(X_1,\dots,X_n)]=\frac{L}{2\sqrt{2\pi}},
+\]
+where $L$ is the perimeter of the convex hull of $\mathbf a_1,\dots,\mathbf a_n$. For $r=3$, the inner sum is the angle of the normal cone divided by $2\pi$. For instance, the six variables $\pm G_1,\pm G_2,\pm G_3$ correspond to the vertices of an octahedron, which has $12$ edges of length $\sqrt2$ whose normal cones have the angle $\arccos\frac13$. Hence
+\[
+\EE[\max(|G_1|,|G_2|,|G_3|)]=12\cdot\frac{\sqrt2}{\sqrt{2\pi}}\cdot\frac{\arccos\frac13}{2\pi}=\frac{6}{\pi^{3/2}}\arccos\frac13\approx1.32639.
+\]
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}
+\coordinate (a) at (0,0); \coordinate (b) at (2.5,-0.35); \coordinate (c) at (3.4,1.5); \coordinate (d) at (1.7,2.7); \coordinate (e) at (-0.3,1.75);
+\filldraw[fill=black!5, draw=seriesone, line width=1.2pt, line join=round] (a)--(b)--(c)--(d)--(e)--cycle;
+\foreach \p/\q in {a/b,b/c,c/d,d/e,e/a} \draw[-{Stealth[length=2mm]}, seriestwo!90!black, line width=.9pt] ($(\p)!.5!(\q)$) -- ($(\p)!.5!(\q)!7.5mm!-90:(\q)$);
+\foreach \p in {a,b,c,d,e} \fill (\p) circle (1.7pt);
+\fill (1.35,1.15) circle (1.7pt);
+\node[below left=-1pt] at (a) {$\mathbf a_1$}; \node[below right=-1pt] at (b) {$\mathbf a_2$}; \node[right=1pt] at (c) {$\mathbf a_3$};
+\node[above=1pt] at (d) {$\mathbf a_4$}; \node[left=1pt] at (e) {$\mathbf a_5$}; \node[right=1pt] at (1.35,1.15) {$\mathbf a_6$};
+\node at (1.55,-1.75) {rank $r=2$};
+\end{scope}
+\begin{scope}[xshift=8.2cm, yshift=1.05cm, x={(-1.3cm,-0.38cm)}, y={(1.15cm,-0.42cm)}, z={(0cm,1.6cm)}]
+\coordinate (p1) at (1,0,0); \coordinate (m1) at (-1,0,0); \coordinate (p2) at (0,1,0); \coordinate (m2) at (0,-1,0); \coordinate (p3) at (0,0,1); \coordinate (m3) at (0,0,-1);
+\draw[dashed, black!55] (m1)--(m2) (m2)--(m3) (m1)--(m3);
+\draw[line width=.8pt] (p1)--(m2) (p1)--(p2) (p1)--(p3) (p1)--(m3) (p2)--(m3) (m2)--(p3) (m1)--(p2) (m1)--(p3);
+\coordinate (mid) at (0,.5,.5); \coordinate (s1) at (.62,1.12,1.12); \coordinate (s2) at (-.62,1.12,1.12);
+\fill[seriestwo!35] (mid) -- (s1) -- (s2) -- cycle;
+\draw[seriestwo!90!black, line width=.9pt] (s1) -- (mid) -- (s2);
+\draw[seriesone, line width=1.8pt] (p2)--(p3);
+\foreach \p in {p1,m1,p2,m2,p3,m3} \fill (\p) circle (1.7pt);
+\node[above=1pt] at (p3) {$\mathbf e_3$}; \node[below=1pt] at (m3) {$-\mathbf e_3$}; \node[right=1pt] at (p2) {$\mathbf e_2$}; \node[left=1pt] at (m2) {$-\mathbf e_2$};
+\node[below left=-2pt] at (p1) {$\mathbf e_1$}; \node[right=1pt, black!65] at (m1) {$-\mathbf e_1$};
+\end{scope}
+\node at (8.2,-1.75) {rank $r=3$};
+\end{tikzpicture}
+\caption{The edges and normal cones in Theorem~\ref{thm:general}. Left: six variables whose differences have rank $2$. Only the five edges of the convex hull contribute, and the normal cone of an edge is a half-line (arrow). The point $\mathbf a_6$ does not contribute. Right: the variables $\pm G_1,\pm G_2,\pm G_3$. The normal cone of the thick edge between $\mathbf e_2$ and $\mathbf e_3$ is the shaded sector, with angle $\arccos\frac13$.}\label{fig:edges}
+\end{figure}
+
+If the vector $(X_1,\dots,X_n)$ has rank $r_0\ge1$, then the differences of the $2n$ variables $\pm X_1,\dots,\pm X_n$ also have rank $r_0$, because $X_i-(-X_i)=2X_i$. Theorem~\ref{thm:general} therefore gives $\EE[\max(|X_1|,\dots,|X_n|)]$ with polylogarithms of weight at most $\lfloor(r_0-1)/2\rfloor$.
+
+In~\eqref{eq:V}, the empty collection $\mathcal I=\emptyset$ contributes $1$, and by Lemma~\ref{lem:blocks} the quantity $V(x_0,\dots,x_m)$ equals the ordering probability $\PP(N_1>\dots>N_m>0)$ for independent centered Gaussian variables with variances $1/(x_i-x_{i-1})$. For direct numerical evaluation, the following positive-term expansion avoids both analytic continuation and alternating cancellations, and it converges for every $x_0<\dots<x_m$. We use the convention $(-1)!!\defeq0!!\defeq1$.
 
 \begin{proposition}[Positive series]\label{prop:series}
 Let $m\ge1$, set $r_i\defeq(x_m-x_{m-i})/(x_m-x_{m-i-1})\in\oointerval01$ for $1\le i\le m-1$, and put $\kappa_m\defeq(2\pi)^{-m/2}$ if $m$ is even and $\kappa_m\defeq\frac12(2\pi)^{-(m-1)/2}$ if $m$ is odd. Then
@@ -279,13 +330,106 @@ r_i=\frac{i(i+3)}{(i+1)(i+2)}.
 \]
 \end{proposition}
 
-\begin{remark}[Nonsingularity and numerical behavior outside $\mathcal D$]\label{rem:singular-domain}
-Two structural features of Theorems~\ref{thm:iid}--\ref{thm:general} and Proposition~\ref{prop:series} merit comment.
-\begin{enumerate}
-\item The nonsingularity hypothesis on $\Cov(X_1-X_n,\dots,X_{n-1}-X_n)$ in Theorem~\ref{thm:general} ensures simultaneously that $D_{ij}>0$ for all $i<j$ (needed for the density $(2\pi D_{ij})^{-1/2}$ in Afonja's formula~\eqref{eq:afonja}) and that each conditional vector $\mathbf Y$ has nonsingular covariance matrix (allowing it to be represented by a basis in Lemma~\ref{lem:cone}). If $D_{ij}=0$ for some pair $i\ne j$, then $X_i=X_j$ almost surely and one duplicate variable can be discarded without changing the maximum. More generally, when the difference covariance drops rank, the orthant normals are linearly dependent; one can still recover $\EE[\max_i X_i]$ as the limit of~\eqref{eq:general} under a vanishing independent perturbation $\mathbf X+\delta\mathbf G$ ($\delta\downarrow0$), since $|\EE[\max_i(X_i+\delta G_i)]-\EE[\max_i X_i]|\le\delta\,\EE[\max_i|G_i|]$.
-\item For independent standard Gaussian variables, the configuration $(0,1,\dots,2q,2q+2)$ lies strictly inside $\mathcal D$ for $q=1$ ($n=4,5$), on the boundary $\partial\mathcal D$ for $q=2$ ($n=6,7$), and strictly outside $\overline{\mathcal D}$ for every $q\ge3$ (i.e., $n\ge8$; already at $q=3$ one has $C(0,3,4,7)=\frac{3\cdot4}{1\cdot8}=\frac32>1$). Thus, for $n\ge8$, the quadrangulation series~\eqref{eq:main} diverges and requires analytic continuation (and the number of quadrangulations $\frac1{2q+1}\binom{3q}q$ also grows rapidly). By contrast, Proposition~\ref{prop:series} expresses $V(x_0,\dots,x_m)$ as an unconditionally convergent series of positive terms for all $x_0<\dots<x_m$, making it far simpler for direct numerical evaluation outside $\mathcal D$.
-\end{enumerate}
+\begin{remark}[Numerical behavior outside $\mathcal D$]\label{rem:singular-domain}
+For independent standard Gaussian variables, the configuration $(0,1,\dots,2q,2q+2)$ lies strictly inside $\mathcal D$ for $q=1$ ($n=4,5$), on the boundary $\partial\mathcal D$ for $q=2$ ($n=6,7$), and strictly outside $\overline{\mathcal D}$ for every $q\ge3$ (i.e., $n\ge8$; already at $q=3$ one has $C(0,3,4,7)=\frac{3\cdot4}{1\cdot8}=\frac32>1$). Thus, for $n\ge8$, the quadrangulation series~\eqref{eq:main} diverges and requires analytic continuation. The number of quadrangulations $\frac1{2q+1}\binom{3q}q$ also grows rapidly. By contrast, Proposition~\ref{prop:series} expresses $V(x_0,\dots,x_m)$ as a convergent series of positive terms for all $x_0<\dots<x_m$, which makes it simpler for direct numerical evaluation outside $\mathcal D$.
 \end{remark}
+
+\subsection{Order statistics and higher moments}
+
+Let $X_{(1)}\le\dots\le X_{(n)}$ denote the order statistics of $(X_1,\dots,X_n)$. Their product moments follow from the same orthant probabilities, by means of a reduction formula. For jointly Gaussian centered variables $W_1,\dots,W_p$ and $(Y_k)_{k\in B}$, where $B$ is a finite set and $\Var Y_k>0$ for all $k\in B$, write
+\begin{equation}\label{eq:M}
+M(W_1,\dots,W_p\,;(Y_k)_{k\in B})\defeq\EE\Bigl[W_1\cdots W_p\,\ind{\{Y_k>0\text{ for all }k\in B\}}\Bigr].
+\end{equation}
+
+\begin{mainresult}
+\begin{theorem}[Moments of order statistics]\label{thm:moments}
+Let $(X_1,\dots,X_n)$ be a centered Gaussian vector with $D_{ij}>0$ for all $i\ne j$, let $r$ be the rank of the covariance matrix of $(X_1-X_n,\dots,X_{n-1}-X_n)$, and let $p\ge1$ and $k_1,\dots,k_p\in\{1,\dots,n\}$. Then
+\begin{equation}\label{eq:perm}
+\EE[X_{(k_1)}\cdots X_{(k_p)}]=\sum_\tau M\bigl(X_{\tau(k_1)},\dots,X_{\tau(k_p)}\,;(X_{\tau(i+1)}-X_{\tau(i)})_{1\le i\le n-1}\bigr),
+\end{equation}
+where $\tau$ runs over all permutations of $\{1,\dots,n\}$, and each term is computed by at most $p$ successive applications of the reduction formula
+\begin{align}\label{eq:reduction}
+M(W_1,\dots,W_p\,;(Y_k)_{k\in B})={}&\sum_{i=2}^p\Cov(W_1,W_i)\,M\bigl((W_j)_{j\ne1,i}\,;(Y_k)_{k\in B}\bigr)\notag\\
+&+\sum_{k\in B'}\frac{\Cov(W_1,Y_k)}{\sqrt{2\pi\Var Y_k}}\,M\bigl(W_2^k,\dots,W_p^k\,;(Y_l^k)_{l\in B_k}\bigr).
+\end{align}
+Here $B'\subseteq B$ contains exactly one index from each class of variables $Y_k$ that are positive multiples of each other, $W^k\defeq W-\EE[W\mid Y_k]$ and $Y_l^k\defeq Y_l-\EE[Y_l\mid Y_k]$ denote the residuals after conditioning on $Y_k$, and $B_k$ is the set of all $l\in B$ with $\Var Y_l^k>0$. Consequently, $\EE[X_{(k_1)}\cdots X_{(k_p)}]$ is a finite linear combination of polynomials in multiple polylogarithms divided by powers of $\pi$. The coefficients and the arguments are algebraic functions of the covariances, and the total weight is at most
+\[
+\Bigl\lfloor\frac r2\Bigr\rfloor\ \text{ if $p$ is even},\qquad \Bigl\lfloor\frac{r-1}2\Bigr\rfloor\ \text{ if $p$ is odd}.
+\]
+\end{theorem}
+\end{mainresult}
+
+The formula for the variance of the maximum follows from $p=1$ and $p=2$. For the maximum, the sum~\eqref{eq:perm} can be replaced by the sum of the $n$ terms $M(X_i,\dots,X_i\,;(X_i-X_k)_{k\ne i})$. If some of the variables coincide almost surely, then the order statistics are determined by the order of the distinct variables, and~\eqref{eq:perm} holds with permutations of the distinct variables.
+
+For independent standard Gaussian variables, every conditioning step leads to an integral of the same form, and the arguments are again square roots of rational numbers. For integers $s\ge1$ and $N\ge0$, put
+\begin{equation}\label{eq:K}
+K(s,N)\defeq\frac{N!}{2^N\sqrt s\,(2\pi)^{(s-1)/2}}\sum_{q=0}^{\lfloor N/2\rfloor}w_{N-2q}\,U(0,1,\dots,2q,2q+s),
+\end{equation}
+where the function $U$ of two points equals $1$, and define $M_p(s,N)$ for $p\ge0$ by $M_0\defeq K$ and
+\begin{equation}\label{eq:iidrec}
+M_p(s,N)\defeq\frac1s\bigl((p-1)\,M_{p-2}(s,N)+N\,M_{p-1}(s+1,N-1)\bigr)\qquad(p\ge1),
+\end{equation}
+where the first term is omitted if $p=1$ and the second term is omitted if $N=0$.
+
+\begin{proposition}[Moments for independent variables]\label{prop:iidmoments}
+Let $G_{(1)}\le\dots\le G_{(n)}$ be the order statistics of $n$ independent standard Gaussian variables. For all $1\le k\le n$ and $p\ge1$,
+\begin{equation}\label{eq:iidmoments}
+\EE[G_{(k)}^p]=n\binom{n-1}{k-1}\sum_{j=0}^{n-k}(-1)^j\binom{n-k}j\,M_p(1,k-1+j).
+\end{equation}
+In particular, for every $n\ge3$,
+\begin{equation}\label{eq:secondmoment}
+\EE[\max(G_1,\dots,G_n)^2]=1+\frac{n!}{2^{n-1}\sqrt3\,\pi}\sum_{q=0}^{\lfloor(n-3)/2\rfloor}w_{n-3-2q}\,U(0,1,\dots,2q,2q+3).
+\end{equation}
+\end{proposition}
+
+\begin{example}[Second moment and variance of the maximum]\label{ex:variance}
+By~\eqref{eq:q1}, $U(0,1,2,5)=-\frac2\pi\arctan\sqrt{\frac35}$. Formula~\eqref{eq:secondmoment} is therefore elementary for $n\le6$:
+\begin{align*}
+\EE[\max(G_1,G_2,G_3)^2]&=1+\frac{\sqrt3}{2\pi},&
+\EE[\max(G_1,\dots,G_5)^2]&=1+\frac{5\sqrt3}{2\pi}\Bigl(1-\frac2\pi\arctan\sqrt{\tfrac35}\Bigr),\\
+\EE[\max(G_1,\dots,G_4)^2]&=1+\frac{\sqrt3}\pi,&
+\EE[\max(G_1,\dots,G_6)^2]&=1+\frac{5\sqrt3}{\pi}\Bigl(1-\frac3\pi\arctan\sqrt{\tfrac35}\Bigr).
+\end{align*}
+The first term of weight $2$ in the second moment is $U(0,1,2,3,4,7)$, at $n=7$. For the expected maximum, the first such term is $U_2$, at $n=6$. The variance of the maximum is therefore elementary for $n\le5$. Table~\ref{tab:variance} gives the numerical values.
+\end{example}
+
+\begin{table}[ht]
+\centering
+\caption{Mean, second moment, and variance of the maximum of $n$ independent standard Gaussian variables, computed from~\eqref{eq:iid} and~\eqref{eq:secondmoment}. The last two columns give the largest weight in the formulas for the first two moments.}\label{tab:variance}
+\smallskip
+
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$n$ & $\EE[\max]$ & $\EE[\max^2]$ & $\Var[\max]$ & weight, first moment & weight, second moment\\
+\midrule
+$2$ & $0.564190$ & $1.000000$ & $0.681690$ & $0$ & $0$\\
+$3$ & $0.846284$ & $1.275664$ & $0.559467$ & $0$ & $0$\\
+$4$ & $1.029375$ & $1.551329$ & $0.491715$ & $1$ & $0$\\
+$5$ & $1.162964$ & $1.800020$ & $0.447534$ & $1$ & $1$\\
+$6$ & $1.267206$ & $2.021739$ & $0.415927$ & $2$ & $1$\\
+$7$ & $1.352178$ & $2.220304$ & $0.391918$ & $2$ & $2$\\
+$8$ & $1.423600$ & $2.399535$ & $0.372897$ & $3$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Optimality of the weight}
+
+The bounds on the weight in Theorems~\ref{thm:general} and~\ref{thm:moments} cannot be improved when the moments are regarded as functions of the covariances. We state this for the class of iterated integrals of algebraic one-forms, which contains the multiple polylogarithms.
+
+\begin{definition}[Functions of bounded weight]\label{def:weight}
+Consider functions of the entries $\Sigma_{ij}$, $i\le j$, of a symmetric matrix. On a connected open set, an \emph{algebraic function} is an analytic function that is algebraic over the field of rational functions of the entries, and an \emph{algebraic one-form} is a combination $\sum_{i\le j}a_{ij}\,d\Sigma_{ij}$ with algebraic functions $a_{ij}$. Let $\mathcal F_0$ be the set of constant functions. For $w\ge1$, let $\mathcal F_w$ be the set of all analytic functions $f$ such that $df=\sum_\nu g_\nu\,\eta_\nu$ for finitely many functions $g_\nu\in\mathcal F_{w-1}$ and algebraic one-forms $\eta_\nu$.
+\end{definition}
+
+The total differential of a multiple polylogarithm of weight $w$ is a linear combination of multiple polylogarithms of weight $w-1$, whose coefficients are rational one-forms. For instance, $d\Li_2(z)=-\log(1-z)\,dz/z$. Therefore a product of multiple polylogarithms of total weight $w$, evaluated at algebraic functions $\zeta_1,\dots,\zeta_d$ such that no product $\zeta_a\zeta_{a+1}\cdots\zeta_b$ with $a\le b$ is identically equal to $1$, belongs to $\mathcal F_w$.
+
+\begin{mainresult}
+\begin{theorem}[Optimal weight]\label{thm:optimal}
+Let $1\le k\le n$ and $p\ge1$, and put $w\defeq\lfloor(n-1)/2\rfloor$ if $p$ is even and $w\defeq\lfloor n/2\rfloor-1$ if $p$ is odd. Assume that $w\ge1$, and that $n\ne2k-1$ if $p$ is odd. Then $\EE[X_{(k)}^p]$, as a function of the covariance matrix of $(X_1,\dots,X_n)$, does not coincide on any nonempty open set of positive definite matrices with a finite sum $\sum_\nu a_\nu f_\nu$ of algebraic functions $a_\nu$ and functions $f_\nu\in\mathcal F_{w-1}$.
+\end{theorem}
+\end{mainresult}
+
+In particular, on no open set is $\EE[X_{(k)}^p]$ a combination, with algebraic functions as coefficients, of products of multiple polylogarithms of total weight at most $w-1$ as above. Since Theorem~\ref{thm:moments} gives such a combination with total weight at most $w$, the weight $w$ is optimal. In the excluded case, $X_{(k)}$ is the median of an odd number of variables, and $\EE[X_{(k)}^p]=0$ for every odd $p$ by symmetry. For $p=1$ and $k=n$, the theorem states that the weight $\lfloor n/2\rfloor-1$ is necessary for the expected maximum of $n\ge4$ variables. The theorem concerns functions of the covariances. It gives no information on a single value such as $U_2$.
 
 \subsection{Numerical behavior and proof strategy}
 
@@ -308,7 +452,7 @@ Figure~\ref{fig:example} displays the expected maximum of $n$ standard Gaussian 
 \caption{Expected maximum of $n$ standard Gaussian variables as a function of $n$ for different correlations.}\label{fig:example}
 \end{figure}
 
-The remainder of the paper is organized into two sections, whose logical dependencies are summarized in Figure~\ref{fig:scheme}. In Section~\ref{sec:quadrangulation}, we prove Theorem~\ref{thm:main} by differentiating with respect to the single variable $x_0$: on the probabilistic side, only $\operatorname{Corr}(N_1-N_2,N_2-N_3)$ varies, reducing $\partial U/\partial x_0$ to a lower-order function via Plackett's identity (Lemma~\ref{lem:dU}); on the combinatorial side, differentiating eliminates $1/k_v$ and produces geometric sums whose boundary contributions cancel identically across quadrangulations (Lemmas~\ref{lem:convergence} and~\ref{lem:cancel}), while both sides vanish as $x_0\uparrow x_1$. In Section~\ref{sec:maximum}, we factor ordering probabilities into even-length blocks of $U$ (Lemma~\ref{lem:blocks}), combine this with Afonja's reduction and an inductive orthant dissection into orthoschemes (Lemma~\ref{lem:cone}) to prove Theorems~\ref{thm:iid} and~\ref{thm:general}, and finally establish Proposition~\ref{prop:series} by iterated one-dimensional integration.
+The remainder of the paper is organized into four sections, whose logical dependencies are summarized in Figure~\ref{fig:scheme}. In Section~\ref{sec:quadrangulation}, we prove Theorem~\ref{thm:main} by differentiating with respect to the single variable $x_0$: on the probabilistic side, only $\operatorname{Corr}(N_1-N_2,N_2-N_3)$ varies, reducing $\partial U/\partial x_0$ to a lower-order function via Plackett's identity (Lemma~\ref{lem:dU}); on the combinatorial side, differentiating eliminates $1/k_v$ and produces geometric sums whose boundary contributions cancel identically across quadrangulations (Lemmas~\ref{lem:convergence} and~\ref{lem:cancel}), while both sides vanish as $x_0\uparrow x_1$. In Section~\ref{sec:maximum}, we factor ordering probabilities into even-length blocks of $U$ (Lemma~\ref{lem:blocks}), combine this with Afonja's reduction (Lemma~\ref{lem:afonja}) and an inductive orthant dissection into orthoschemes (Lemma~\ref{lem:cone}) to prove Theorems~\ref{thm:iid} and~\ref{thm:general}, and finally establish Proposition~\ref{prop:series} by iterated one-dimensional integration. In Section~\ref{sec:moments}, we prove Theorem~\ref{thm:moments} and Proposition~\ref{prop:iidmoments} by Gaussian integration by parts on cones. In Section~\ref{sec:optimal}, we prove Theorem~\ref{thm:optimal}. The proof follows the moments along closed paths in the space of complex covariance matrices. Each closed path lowers the weight by one, and $w$ well-chosen paths change the moment of order $p$ by a nonzero algebraic function.
 
 \begin{figure}[htbp]
 \centering
@@ -330,12 +474,12 @@ The remainder of the paper is organized into two sections, whose logical depende
 % Generated by maps.py; edit the specification there.
 
 \node[heading] at (0.0,1.00) {Literature};
-\node[heading] at (4.8,1.00) {Formula for $U$ (Sec.~\ref*{sec:quadrangulation})};
-\node[heading] at (9.6,1.00) {Maximum (Sec.~\ref*{sec:maximum})};
+\node[heading] at (4.8,1.00) {Orthant probabilities};
+\node[heading] at (9.6,1.00) {Moments};
 \node[heading] at (14.4,1.00) {Results};
 \node[literature] (plackett) at (0.00,0.00) {\textbf{Plackett's identity}\\
   Derivative of an orthant\\ probability in a correlation};
-\node[literature] (afonja) at (0.00,-3.34) {\textbf{Afonja's reduction}\\
+\node[literature] (afonja) at (0.00,-4.05) {\textbf{Afonja's reduction}\\
   Maximum as a sum of\\ orthant probabilities};
 \node[analytic] (dU) at (4.80,0.00) {\textbf{Derivative in $x_0$}\\
   Two variables fewer\\
@@ -343,6 +487,9 @@ The remainder of the paper is organized into two sections, whose logical depende
 \node[analytic] (cancel) at (4.80,-1.55) {\textbf{Cancellation}\\
   Boundary terms cancel\\
   Lemmas~\ref*{lem:convergence} and~\ref*{lem:cancel}};
+\node[analytic] (paths) at (4.80,-8.77) {\textbf{Closed paths}\\
+  Each path lowers the weight\\
+  Lemmas~\ref*{lem:unipotent} and~\ref*{lem:variation}};
 \node[analytic] (blocks) at (9.60,-2.57) {\textbf{Even blocks}\\
   Products of functions $U$\\
   Lemma~\ref*{lem:blocks}};
@@ -352,6 +499,9 @@ The remainder of the paper is organized into two sections, whose logical depende
 \node[analytic] (integ) at (9.60,-5.67) {\textbf{Iterated integration}\\
   One variable at a time\\
   Section~\ref*{sec:maximum}};
+\node[analytic] (parts) at (9.60,-7.22) {\textbf{Integration by parts}\\
+  Moments on a cone\\
+  Lemma~\ref*{lem:reduction}};
 \node[result] (main) at (14.40,-0.78) {\textbf{Quadrangulation formula}\\
   $U$ by multiple polylogarithms\\
   Theorem~\ref*{thm:main}};
@@ -359,26 +509,37 @@ The remainder of the paper is organized into two sections, whose logical depende
   $\EE[\max(G_1,\dots,G_n)]$, $n\ge2$\\
   Theorem~\ref*{thm:iid}};
 \node[result] (general) at (14.40,-4.12) {\textbf{Dependent variables}\\
-  Nonsingular covariance\\
+  Any covariance matrix\\
   Theorem~\ref*{thm:general}};
 \node[result] (series) at (14.40,-5.67) {\textbf{Positive series}\\
   Series of positive terms\\
   Proposition~\ref*{prop:series}};
+\node[result] (moments) at (14.40,-7.22) {\textbf{Order statistics}\\
+  All moments, variance\\
+  Theorem~\ref*{thm:moments}};
+\node[result] (optimal) at (14.40,-8.77) {\textbf{Optimal weight}\\
+  No formula of smaller weight\\
+  Theorem~\ref*{thm:optimal}};
 \coordinate (panel0) at ($(main.east)+(0.5,0)$);
 \begin{scope}[on background layer]
-  \node[panel, fit=(main)(iid)(general)(series)(panel0)] {};
+  \node[panel, fit=(main)(iid)(general)(series)(moments)(optimal)(panel0)] {};
   \draw[dependency] (plackett) -- (dU);
   \draw[dependency] (dU.east) -- ++(0.4,0) |- (main.west);
   \draw[dependency] (cancel.east) -- ++(0.4,0) |- (main.west);
-  \draw[dependency] (afonja.east) -- ++(0.4,0) |- (blocks.west);
-  \draw[dependency] (afonja.east) -- ++(0.4,0) |- (cone.west);
+  \draw[dependency] (afonja.east) -- ++(4.9,0) |- (blocks.west);
+  \draw[dependency] (afonja.east) -- ++(4.9,0) |- (cone.west);
+  \draw[dependency] (plackett.west) -- ++(-0.35,0) |- (paths.west);
   \draw[dependency] (blocks) -- (iid);
   \draw[dependency] (cone) -- (general);
   \draw[dependency] (integ) -- (series);
+  \draw[dependency] (parts) -- (moments);
+  \draw[dependency] (paths) -- (optimal);
   \draw[dependency] (main.east) -- ++(0.42,0) |- (iid.east);
   \draw[dependency] (main.east) -- ++(0.42,0) |- (general.east);
+  \draw[dependency] (main.east) -- ++(0.42,0) |- (moments.east);
+  \draw[dependency] (moments) -- (optimal);
 \end{scope}
-\begin{scope}[shift={(-1.90,-6.47)}, every node/.style={font=\fontsize{8}{9.5}\selectfont, anchor=west}]
+\begin{scope}[shift={(-1.90,-8.00)}, every node/.style={font=\fontsize{8}{9.5}\selectfont, anchor=west}]
   \draw[draw=black, very thick, fill=green!7!white, rounded corners=1pt] (0,1.57) rectangle ++(0.28,0.24);
   \node at (0.4,1.69) {Result of the paper};
   \draw[draw=black!50, fill=green!12!white, rounded corners=1pt] (0,1.15) rectangle ++(0.28,0.24);
@@ -507,7 +668,7 @@ To justify the analytic continuation statement, observe first that $\mathcal D$ 
 
 \section{The expected maximum}\label{sec:maximum}
 
-We now connect the quadrangulation formula of Section~\ref{sec:quadrangulation} to expected maxima of Gaussian vectors in three steps. First, Lemma~\ref{lem:blocks} expands the ordering probability $\PP(N_1>\dots>N_{m+1})$ into products of the signed expectations $U$ over non-adjacent intervals of even length, using the independence of non-adjacent differences $Z_i=N_i-N_{i+1}$ and symmetry of odd-length blocks. Second, Afonja's reduction~\eqref{eq:afonja} expresses $\EE[\max(X_1,\dots,X_n)]$ in terms of $(n-2)$-dimensional Gaussian orthant probabilities; in the i.i.d.\ case, exchangeability immediately reduces these probabilities to a single ordering probability, proving Theorem~\ref{thm:iid}. Third, for general dependent Gaussian vectors, Lemma~\ref{lem:cone} dissects an arbitrary simplicial cone into signed orthoscheme cones by successively projecting an interior ray onto the facet hyperplanes; interpreting the squared lengths of the projected vectors as conditional variances yields Theorem~\ref{thm:general}. Finally, iterating an elementary one-dimensional Gaussian tail expansion yields the unconditionally convergent positive series of Proposition~\ref{prop:series}.
+We now connect the quadrangulation formula of Section~\ref{sec:quadrangulation} to expected maxima of Gaussian vectors in three steps. First, Lemma~\ref{lem:blocks} expands the ordering probability $\PP(N_1>\dots>N_{m+1})$ into products of the signed expectations $U$ over non-adjacent intervals of even length, using the independence of non-adjacent differences $Z_i=N_i-N_{i+1}$ and symmetry of odd-length blocks. Second, Afonja's reduction~\eqref{eq:afonja}, which we extend to arbitrary covariance matrices, expresses $\EE[\max(X_1,\dots,X_n)]$ in terms of Gaussian orthant probabilities of rank $r-1$; in the i.i.d.\ case, exchangeability immediately reduces these probabilities to a single ordering probability, proving Theorem~\ref{thm:iid}. Third, for general dependent Gaussian vectors, Lemma~\ref{lem:cone} dissects an arbitrary polyhedral cone into signed orthoscheme cones by successively projecting a vector onto the facet hyperplanes; interpreting the squared lengths of the projected vectors as conditional variances yields Theorem~\ref{thm:general}. Finally, iterating an elementary one-dimensional Gaussian tail expansion yields the positive series of Proposition~\ref{prop:series}.
 
 \begin{lemma}\label{lem:blocks}
 Let $m\ge1$ and $x_0<\dots<x_m<x_{m+1}\le\infty$, and let $N_1,\dots,N_{m+1}$ be as in~\eqref{eq:U}. Then $\PP(N_1>N_2>\dots>N_{m+1})$ equals the right-hand side of~\eqref{eq:V}.
@@ -521,18 +682,37 @@ Writing $Z_i\defeq N_i-N_{i+1}$, we have
 Decompose $I$ into its maximal contiguous intervals $I_1,\dots,I_s$, which are pairwise disjoint and non-adjacent. Because $Z_i$ and $Z_j$ share no underlying variable when $|i-j|\ge2$, the block products $\prod_{i\in I_r}\sgn Z_i$ are mutually independent. If $|I_r|$ is odd, negating $(N_1,\dots,N_{m+1})$ reverses the sign of $\prod_{i\in I_r}\sgn Z_i$ without altering its distribution, so its expectation vanishes. If $I_r=\{a+1,\dots,a+2q\}$ has even length, then $\EE[\prod_{i\in I_r}\sgn Z_i]=U(x_a,\dots,x_{a+2q+1})$, since the product involves $N_{a+1},\dots,N_{a+2q+1}$.
 \end{proof}
 
-We recall Afonja's formula~\cite{Afonja1972}: if $(X_1,\dots,X_n)$ is a centered Gaussian vector whose differences $(X_1-X_n,\dots,X_{n-1}-X_n)$ have nonsingular covariance matrix, then
+Afonja~\cite{Afonja1972} expressed the expected maximum by orthant probabilities when the differences have a nonsingular covariance matrix. The following lemma holds for every covariance matrix. We use the notation $D_{ij}$, $r$, $\mathcal E$, and $B_{ij}$ introduced before Theorem~\ref{thm:general}.
+
+\begin{lemma}\label{lem:afonja}
+Let $(X_1,\dots,X_n)$ be a centered Gaussian vector with $D_{ij}>0$ for all $i\ne j$. For $(i,j)\in\mathcal E$, let $\mathbf Y=(Y_k)_{k\in B_{ij}}$ have the conditional distribution of $(X_i-X_k)_{k\in B_{ij}}$ given $X_i=X_j$. Then
 \begin{equation}\label{eq:afonja}
-\EE[\max(X_1,\dots,X_n)]=\sum_{1\le i<j\le n}\sqrt{\frac{D_{ij}}{2\pi}}\;\PP(Y_k>0\text{ for all }k\ne i,j),
+\EE[\max(X_1,\dots,X_n)]=\sum_{(i,j)\in\mathcal E}\sqrt{\frac{D_{ij}}{2\pi}}\;\PP(Y_k>0\text{ for all }k\in B_{ij}).
 \end{equation}
-where $D_{ij}=\Var(X_i-X_j)$ and $\mathbf Y=(Y_k)_{k\ne i,j}$ has the conditional distribution of $(X_i-X_k)_{k\ne i,j}$ given $X_i=X_j$. For completeness we include the brief proof: applying Gaussian integration by parts to a smooth approximation $M_\eps(\mathbf x)$ of $\max_i x_i$ (such as $\eps\log\sum_{i=1}^n e^{x_i/\eps}$, which satisfies $\sum_j\partial_i\partial_j M_\eps=0$) yields
+\end{lemma}
+
+\begin{proof}
+Write $X_i-X_n=\langle\mathbf a_i,\mathbf G\rangle$, where $\mathbf G$ is a standard Gaussian vector in $\R^r$ with density $\varphi$, and $\mathbf a_1,\dots,\mathbf a_n$ span $\R^r$, with $\mathbf a_n=\mathbf0$. The points $\mathbf a_i$ are distinct, and $\|\mathbf a_i-\mathbf a_j\|^2=D_{ij}$. Since $\EE[X_n]=0$, the left-hand side of~\eqref{eq:afonja} equals $\EE[\max_i\langle\mathbf a_i,\mathbf G\rangle]=\sum_i\EE[\langle\mathbf a_i,\mathbf G\rangle\ind{\{\mathbf G\in C_i\}}]$, where
 \[
-\EE\Bigl[\sum_{i=1}^n X_i\,\partial_i M_\eps(\mathbf X)\Bigr]=\sum_{1\le i<j\le n}D_{ij}\,\EE[-\partial_i\partial_j M_\eps(\mathbf X)].
+C_i\defeq\{\mathbf x\in\R^r:\langle\mathbf a_i-\mathbf a_k,\mathbf x\rangle\ge0\text{ for all }k\},
 \]
-Passing to the limit $\eps\downarrow0$ gives $\EE[\max_i X_i]=\sum_{i<j}D_{ij}\delta_{ij}$, where $\delta_{ij}$ is the density of $X_i-X_j$ at $0$, namely $(2\pi D_{ij})^{-1/2}$, multiplied by the conditional probability $\PP(X_i>X_k\text{ for all }k\ne i,j\mid X_i=X_j)$.
+because the cones $C_i$ cover $\R^r$ and the intersection of any two of them is contained in a hyperplane. Since $\nabla\varphi(\mathbf x)=-\varphi(\mathbf x)\,\mathbf x$, the divergence theorem gives
+\begin{equation}\label{eq:divergence}
+\EE\bigl[\langle\mathbf a_i,\mathbf G\rangle\ind{\{\mathbf G\in C_i\}}\bigr]=\sum_F\int_F\langle\mathbf a_i,\boldsymbol\nu_F\rangle\,\varphi\,dS,
+\end{equation}
+where $F$ runs over the facets of $C_i$ if $C_i$ has nonempty interior, $\boldsymbol\nu_F$ is the unit normal of $F$ that points into $C_i$, and $dS$ is the surface measure. If $C_i$ has empty interior, the left-hand side is $0$.
+
+We claim that the pairs $(C_i,F)$, where $F$ is a facet of $C_i$, correspond to the ordered pairs $(i,j)$ such that $(\min(i,j),\max(i,j))\in\mathcal E$ and $C_i\cap C_j$ has dimension $r-1$, with $F=C_i\cap C_j$ and $\boldsymbol\nu_F=(\mathbf a_i-\mathbf a_j)/\|\mathbf a_i-\mathbf a_j\|$. Let $F$ be a facet of $C_i$, and let $\mathbf x$ be a point of $F$ that satisfies $\langle\mathbf a_i-\mathbf a_k,\mathbf x\rangle=0$ only for the indices $k$ for which $\mathbf a_i-\mathbf a_k$ is normal to $F$. For these $k\ne i$, the vector $\mathbf a_i-\mathbf a_k$ is a positive multiple of $\boldsymbol\nu_F$. Let $j$ be the index for which this multiple is the largest. Then every $\mathbf a_k$ on the line through $\mathbf a_i$ and $\mathbf a_j$ belongs to the segment between them, and $F=C_i\cap C_j$. Conversely, let $(i,j)$ be such that every $\mathbf a_k$ on the line through $\mathbf a_i$ and $\mathbf a_j$ belongs to the segment between them, and suppose that $C_i\cap C_j$ has dimension $r-1$. Choose $\mathbf x$ in $C_i\cap C_j$ with $\langle\mathbf a_i-\mathbf a_k,\mathbf x\rangle>0$ for all $\mathbf a_k$ outside this line. For small $\delta>0$, the point $\mathbf x+\delta(\mathbf a_i-\mathbf a_j)$ satisfies all inequalities that define $C_i$ strictly. Hence $C_i$ has nonempty interior, and $C_i\cap C_j$ is one of its facets, with the stated normal. This proves the claim.
+
+Summing~\eqref{eq:divergence} over $i$ and combining the terms of $(i,j)$ and $(j,i)$ gives
+\[
+\EE[\max(X_1,\dots,X_n)]=\sum_{(i,j)\in\mathcal E}\frac{\langle\mathbf a_i-\mathbf a_j,\mathbf a_i-\mathbf a_j\rangle}{\|\mathbf a_i-\mathbf a_j\|}\int_{C_i\cap C_j}\varphi\,dS.
+\]
+On the hyperplane $H$ orthogonal to $\mathbf a_i-\mathbf a_j$, the density $\varphi$ equals $(2\pi)^{-1/2}$ times the standard Gaussian density of $H$. The orthogonal projection of $\mathbf G$ onto $H$ has the conditional distribution of $\mathbf G$ given $X_i=X_j$, and it belongs to $C_i\cap C_j$ if and only if $Y_k\ge0$ for all $k\in B_{ij}$, since the other inequalities are equalities on $H$. As $\Var Y_k>0$ for $k\in B_{ij}$, this proves~\eqref{eq:afonja}.
+\end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:iid}]
-For $n=2$, $\EE[\max(G_1,G_2)]=1/\sqrt\pi$, which agrees with~\eqref{eq:iid}. Assume now that $n\ge3$ and set $m\defeq n-2\ge1$. For independent standard Gaussian variables we have $D_{ij}=2$ for all $i<j$, and conditioned on $G_i=G_j$, the common value $\Gamma$ is a centered Gaussian variable of variance $\frac12$, independent of the remaining $m$ variables. By exchangeability and~\eqref{eq:afonja},
+For $n=2$, $\EE[\max(G_1,G_2)]=1/\sqrt\pi$, which agrees with~\eqref{eq:iid}. Assume now that $n\ge3$ and set $m\defeq n-2\ge1$. For independent standard Gaussian variables we have $D_{ij}=2$ for all $i<j$, and conditioned on $G_i=G_j$, the common value $\Gamma$ is a centered Gaussian variable of variance $\frac12$, independent of the remaining $m$ variables. The set $\mathcal E$ contains all pairs $i<j$. By exchangeability and~\eqref{eq:afonja},
 \[
 \EE[\max(G_1,\dots,G_n)]=\frac{n(n-1)}{2\sqrt\pi}\,m!\,\PP(G_1<\dots<G_m<\Gamma).
 \]
@@ -543,25 +723,34 @@ Apply Lemma~\ref{lem:blocks} and group the collections $\mathcal I$ according to
 To justify~\eqref{eq:U2} for $q=2$, note that $(0,1,2,3,4,6)$ lies on $\partial\mathcal D$ because $C(0,3,4,5)=c_{0345}=1$, whereas every other alternating product $C$ is strictly smaller than $1$. Replacing $x_0=0$ by $x_0\in\oointerval01$ places $(x_0,1,2,3,4,6)$ inside $\mathcal D$ by the monotonicity in Lemma~\ref{lem:convergence}. As $x_0\downarrow0$, the second and third quadrangulations in Figure~\ref{fig:hexagon} converge absolutely and uniformly (their polygon products stay bounded strictly below $1$). In the first quadrangulation (root $0345$, child $0123$), the contribution to $F$ over odd $l=2r+1$ takes the form $\sqrt{c_{0345}}\sum_{r=0}^\infty\frac{(-c_{0345})^r}{2r+1}\,b_{2r+1}(x_0)$, where $b_l(x_0)\defeq\sum_{k\le l\text{ odd}}\frac{(-1)^{(k-1)/2}}{k}c_{0123}^{k/2}$ approaches $b_\infty(x_0)=\arctan\sqrt{c_{0123}}$ with error $O(3^{-l/2})$ uniformly in $x_0\in\cointerval01$. Passing to the limit $x_0\downarrow0$ (so $c_{0345}\uparrow1$) in the uniformly convergent remainder and applying Abel's theorem to the main alternating series yields~\eqref{eq:U2}.
 \end{proof}
 
+The next lemma dissects a polyhedral cone. For a finite family $(\mathbf n_k)_{k\in B}$ of nonzero vectors, indexed by integers, that spans an $m$-dimensional Euclidean space $E$, and for a sequence $\sigma=(\sigma_1,\dots,\sigma_m)$ in $B$, let $\mathbf n_k^{(l)}$ be the orthogonal projection of $\mathbf n_k$ onto the orthogonal complement of $\mathbf n_{\sigma_1},\dots,\mathbf n_{\sigma_l}$. We call $\sigma$ \emph{reduced} if for every $1\le l\le m$ the vector $\mathbf n_{\sigma_l}^{(l-1)}$ is nonzero and is not a positive multiple of $\mathbf n_k^{(l-1)}$ for any $k<\sigma_l$. If $(\mathbf n_k)_{k\in B}$ is a basis, then the reduced sequences are the orderings of $B$.
+
 \begin{lemma}\label{lem:cone}
-Let $(\mathbf n_k)_{k\in B}$ be a basis of an $m$-dimensional Euclidean space $E$ ($m\ge1$), let $\mathbf o=\sum_{k\in B}\lambda_k\mathbf n_k$ with $\lambda_k>0$, and let $K\defeq\{\mathbf y\in E:\langle\mathbf n_k,\mathbf y\rangle\ge0\text{ for all }k\in B\}$. For an ordering $\sigma=(\sigma_1,\dots,\sigma_m)$ of $B$, let $\mathbf o_l$ be the orthogonal projection of $\mathbf o$ onto the orthogonal complement of $\mathbf n_{\sigma_1},\dots,\mathbf n_{\sigma_l}$ (with $\mathbf o_0\defeq\mathbf o$), and set $\eps(\sigma)\defeq\prod_{l=1}^m\sgn\langle\mathbf n_{\sigma_l},\mathbf o_{l-1}\rangle$. Then, outside a set of measure zero,
+Let $(\mathbf n_k)_{k\in B}$ be a finite family of nonzero vectors that spans an $m$-dimensional Euclidean space $E$ ($m\ge1$), let $\mathbf o=\sum_{k\in B}\lambda_k\mathbf n_k$ with $\lambda_k>0$, and let $K\defeq\{\mathbf y\in E:\langle\mathbf n_k,\mathbf y\rangle\ge0\text{ for all }k\in B\}$. For a reduced sequence $\sigma$, let $\mathbf o_l$ be the orthogonal projection of $\mathbf o$ onto the orthogonal complement of $\mathbf n_{\sigma_1},\dots,\mathbf n_{\sigma_l}$ (with $\mathbf o_0\defeq\mathbf o$), and set $\eps(\sigma)\defeq\prod_{l=1}^m\sgn\langle\mathbf n_{\sigma_l},\mathbf o_{l-1}\rangle$. Then, outside a set of measure zero,
 \[
-\ind K=\sum_{\sigma:\,\eps(\sigma)\ne0}\eps(\sigma)\,\ind{\operatorname{cone}(\mathbf o_0,\mathbf o_1,\dots,\mathbf o_{m-1})}.
+\ind K=\sum_{\sigma:\,\eps(\sigma)\ne0}\eps(\sigma)\,\ind{\operatorname{cone}(\mathbf o_0,\mathbf o_1,\dots,\mathbf o_{m-1})},
 \]
+where $\sigma$ runs over all reduced sequences.
 \end{lemma}
 
 \begin{proof}
-We argue by induction on $m$. For $m=1$, $K=\R_+\mathbf n_1=\R_+\mathbf o$ and $\langle\mathbf n_1,\mathbf o\rangle=\lambda_1\|\mathbf n_1\|^2>0$, so the identity holds immediately. Assume now that $m\ge2$. First, $-\mathbf o\notin K$, since otherwise $-\|\mathbf o\|^2=\sum_k\lambda_k\langle\mathbf n_k,-\mathbf o\rangle\ge0$, contradicting $\mathbf o\ne\mathbf0$. Moreover, for any $\mathbf y\in E$, the half-line $L_{\mathbf y}\defeq\{\mathbf y-t\mathbf o:t\ge0\}$ intersects $K$ in a bounded (possibly empty) interval: whenever $\mathbf y-t\mathbf o\in K$, taking the linear combination with weights $\lambda_k>0$ gives $\langle\mathbf o,\mathbf y\rangle-t\|\mathbf o\|^2\ge0$, i.e., $t\le\langle\mathbf o,\mathbf y\rangle/\|\mathbf o\|^2$.
+We argue by induction on $m$, with the convention that both sides equal $1$ for $m=0$. If $\mathbf o=\mathbf0$, then every $\eps(\sigma)$ vanishes. In this case, every $\mathbf y\in K$ satisfies $\sum_k\lambda_k\langle\mathbf n_k,\mathbf y\rangle=0$ with nonnegative terms, so that $\mathbf y$ is orthogonal to all $\mathbf n_k$ and $\mathbf y=\mathbf0$. Both sides therefore vanish almost everywhere. Assume now that $\mathbf o\ne\mathbf0$. For $\mathbf y\in E$, the half-line $L_{\mathbf y}\defeq\{\mathbf y-t\mathbf o:t\ge0\}$ intersects $K$ in a bounded (possibly empty) interval: whenever $\mathbf y-t\mathbf o\in K$, taking the linear combination with weights $\lambda_k>0$ gives $\langle\mathbf o,\mathbf y\rangle-t\|\mathbf o\|^2\ge0$, i.e., $t\le\langle\mathbf o,\mathbf y\rangle/\|\mathbf o\|^2$.
 
-For almost every $\mathbf y\in E$, the half-line $L_{\mathbf y}$ avoids all faces of $K$ of codimension at least $2$ and is not parallel to any facet $K_k\defeq K\cap\mathbf n_k^\perp$ that it meets. As $t$ increases from $0$ to $\infty$, $L_{\mathbf y}$ leaves $K$ through a facet $K_k$ with $\langle\mathbf n_k,\mathbf o\rangle>0$ and enters $K$ through a facet $K_k$ with $\langle\mathbf n_k,\mathbf o\rangle<0$. If $\mathbf y\in K$, it exits once (total sign $+1$); if $\mathbf y\notin K$, it either misses $K$ or enters once and exits once (total sign $0$). Since $L_{\mathbf y}$ meets $K_k$ if and only if $\mathbf y\in K_k+\R_+\mathbf o$, we obtain
-\[
-\ind K(\mathbf y)=\sum_{k\in B}\sgn\langle\mathbf n_k,\mathbf o\rangle\,\ind{K_k+\R_+\mathbf o}(\mathbf y)
-\]
-for almost every $\mathbf y\in E$. Inside the hyperplane $\mathbf n_k^\perp$, the orthogonal projections $(\mathbf n_j')_{j\ne k}$ of the remaining basis vectors form a basis defining $K_k=\{\mathbf z\in\mathbf n_k^\perp:\langle\mathbf n_j',\mathbf z\rangle\ge0\text{ for all }j\ne k\}$, and the projection of $\mathbf o$ is $\mathbf o_1=\sum_{j\ne k}\lambda_j\mathbf n_j'$. Applying the induction hypothesis to $K_k$ and $\mathbf o_1$ yields the claim, since $\langle\mathbf n_j',\mathbf o_1\rangle=\langle\mathbf n_j,\mathbf o_1\rangle$ and the successive projections of $\mathbf o_1$ are $\mathbf o_2,\dots,\mathbf o_{m-1}$.
+Let $B'\subseteq B$ consist of the smallest index of each class of vectors $\mathbf n_k$ that are positive multiples of each other, and put $K_k\defeq K\cap\mathbf n_k^\perp$ for $k\in B'$. We claim that
+\begin{equation}\label{eq:sweep}
+\ind K(\mathbf y)=\sum_{k\in B'}\sgn\langle\mathbf n_k,\mathbf o\rangle\,\ind{K_k+\R_+\mathbf o}(\mathbf y)
+\end{equation}
+for almost every $\mathbf y\in E$. Note that $L_{\mathbf y}$ meets $K_k$ if and only if $\mathbf y\in K_k+\R_+\mathbf o$. A set $K_k$ of dimension at most $m-2$ contributes only on a set of measure zero, and so does an index $k$ with $\langle\mathbf n_k,\mathbf o\rangle=0$.
+
+Suppose first that $K$ has nonempty interior. For almost every $\mathbf y$, the half-line $L_{\mathbf y}$ avoids all faces of $K$ of codimension at least $2$ and is not parallel to any facet that it meets. As $t$ increases from $0$ to $\infty$, $L_{\mathbf y}$ leaves $K$ through a facet $K_k$ with $\langle\mathbf n_k,\mathbf o\rangle>0$ and enters $K$ through a facet $K_k$ with $\langle\mathbf n_k,\mathbf o\rangle<0$, and each facet corresponds to exactly one $k\in B'$. If $\mathbf y\in K$, it exits once (total sign $+1$). If $\mathbf y\notin K$, it either misses $K$ or enters once and exits once (total sign $0$). This proves~\eqref{eq:sweep}.
+
+Suppose now that $K$ has empty interior. Then the left-hand side of~\eqref{eq:sweep} vanishes almost everywhere. If $K$ has dimension at most $m-2$, so does the right-hand side. If $K$ has dimension $m-1$, let $\mathbf h$ be a normal of the hyperplane spanned by $K$. The sets $K_k$ of dimension $m-1$ are those for which $\mathbf n_k$ is a multiple of $\mathbf h$, and they are equal to $K$. Both signs of the multiple occur, since otherwise $K$ would have nonempty interior. Hence exactly two indices $k\in B'$ contribute to~\eqref{eq:sweep}, with opposite signs, and the right-hand side vanishes almost everywhere.
+
+Inside the hyperplane $\mathbf n_k^\perp$, the nonzero vectors among the orthogonal projections $\mathbf n_j'$ of $\mathbf n_j$, $j\in B$, span $\mathbf n_k^\perp$ and define the cone $K_k=\{\mathbf z\in\mathbf n_k^\perp:\langle\mathbf n_j',\mathbf z\rangle\ge0\text{ for all }j\}$, and the projection of $\mathbf o$ is $\mathbf o_1=\sum_j\lambda_j\mathbf n_j'$. The induction hypothesis applies to $K_k$ and $\mathbf o_1$. The sequences $(\sigma_2,\dots,\sigma_m)$ that are reduced for the projected family are exactly those for which $(k,\sigma_2,\dots,\sigma_m)$ is reduced. Since $\langle\mathbf n_j',\mathbf o_1\rangle=\langle\mathbf n_j,\mathbf o_1\rangle$ and the successive projections of $\mathbf o_1$ are $\mathbf o_2,\dots,\mathbf o_{m-1}$, the claim follows from~\eqref{eq:sweep}, because $\operatorname{cone}(\mathbf o_1,\dots,\mathbf o_{m-1})+\R_+\mathbf o=\operatorname{cone}(\mathbf o_0,\dots,\mathbf o_{m-1})$, and because $\mathcal N+\R_+\mathbf o$ has measure zero in $E$ for every subset $\mathcal N$ of $\mathbf n_k^\perp$ of measure zero.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:general}]
-For $n=2$, both sides equal $\sqrt{D_{12}/(2\pi)}$. Assume $n\ge3$ and set $m\defeq n-2\ge1$. By Afonja's formula~\eqref{eq:afonja}, it suffices to show that for each pair $i<j$, $\PP(Y_k>0\text{ for all }k\ne i,j)$ equals the inner sum in~\eqref{eq:general}. Because the covariance matrix of $(X_1-X_n,\dots,X_{n-1}-X_n)$ is nonsingular, the covariance matrix of $\mathbf Y=(Y_k)_{k\ne i,j}$ is positive definite. Hence we may represent $Y_k=\langle\mathbf n_k,\mathbf G\rangle$, where $(\mathbf n_k)$ is a basis of an $m$-dimensional Euclidean space $E$ and $\mathbf G$ is a standard Gaussian vector in $E$.
+By~\eqref{eq:afonja}, it suffices to show that for each pair $(i,j)\in\mathcal E$, $\PP(Y_k>0\text{ for all }k\in B_{ij})$ equals the inner sum in~\eqref{eq:general}. The differences $X_i-X_k$ span a space of dimension $r$, and conditioning on $X_i-X_j$ lowers the dimension by one. The covariance matrix of $\mathbf Y=(Y_k)_{k\in B_{ij}}$ therefore has rank $m=r-1$. If $m=0$, then $B_{ij}$ is empty and the probability equals $1$. Assume $m\ge1$. We represent $Y_k=\langle\mathbf n_k,\mathbf G\rangle$, where $(\mathbf n_k)$ is a family of nonzero vectors that spans an $m$-dimensional Euclidean space $E$ and $\mathbf G$ is a standard Gaussian vector in $E$. The residual of $Y_k$ after conditioning on $Y_{\sigma_1},\dots,Y_{\sigma_l}$ is $\langle\mathbf n_k^{(l)},\mathbf G\rangle$, so that the two definitions of reduced sequences agree.
 
 Apply Lemma~\ref{lem:cone} with $\mathbf o=\sum_k\lambda_k\mathbf n_k$. Then $Z=\langle\mathbf o,\mathbf G\rangle$, and $\langle\mathbf o_l,\mathbf G\rangle$ is the residual $Z-\EE[Z\mid Y_{\sigma_1},\dots,Y_{\sigma_l}]$. It follows that $\langle\mathbf n_{\sigma_l},\mathbf o_{l-1}\rangle$ equals the conditional covariance $\Cov(Y_{\sigma_l},Z\mid Y_{\sigma_1},\dots,Y_{\sigma_{l-1}})$ in~\eqref{eq:S}, and that $\langle\mathbf o_l,\mathbf o_{l'}\rangle=\|\mathbf o_{l'}\|^2=S_{l'}$ whenever $l\le l'$. If $\eps(\sigma)\ne0$, then $\langle\mathbf n_{\sigma_l},\mathbf o_{l-1}\rangle\ne0$ for every $1\le l\le m$, so $S_{l-1}>S_l$ for all $l$.
 
@@ -569,7 +758,7 @@ With $\mathbf o_m\defeq\mathbf0$, the $m$ vectors $\mathbf o_{m-i}-\mathbf o_{m-
 \[
 \frac{g_1}{\sqrt{\Delta_1}}\ge\frac{g_2}{\sqrt{\Delta_2}}\ge\dots\ge\frac{g_m}{\sqrt{\Delta_m}}\ge0.
 \]
-The quotients $g_i/\sqrt{\Delta_i}$ are independent centered Gaussian variables with variances $1/\Delta_i$, so by Lemma~\ref{lem:blocks} with $x_{m+1}=\infty$ the probability of this event is $V(x_0,\dots,x_m)$. Substituting into Lemma~\ref{lem:cone} gives~\eqref{eq:general}. The final assertion follows from Theorem~\ref{thm:main}, as the sum of the weights $q$ over the disjoint intervals in $\mathcal I$ is at most $\lfloor m/2\rfloor=\lfloor n/2\rfloor-1$.
+The quotients $g_i/\sqrt{\Delta_i}$ are independent centered Gaussian variables with variances $1/\Delta_i$, so by Lemma~\ref{lem:blocks} with $x_{m+1}=\infty$ the probability of this event is $V(x_0,\dots,x_m)$. Substituting into Lemma~\ref{lem:cone} gives~\eqref{eq:general}. The final assertion follows from Theorem~\ref{thm:main}, as the sum of the weights $q$ over the disjoint intervals in $\mathcal I$ is at most $\lfloor m/2\rfloor=\lfloor(r-1)/2\rfloor$, and $r\le n-1$ gives $\lfloor(r-1)/2\rfloor\le\lfloor n/2\rfloor-1$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:series}]
@@ -587,16 +776,148 @@ We integrate successively over $t_m\in\oointerval0{t_{m-1}}$, then $t_{m-1}\in\o
 \]
 where $k=k_{m-1}$ (with $k\defeq0$ if $m=1$), $\beta=1$ when $k$ is odd ($m$ even), and $\beta=\sqrt{\pi/2}$ when $k$ is even ($m$ odd). Collecting the powers of $s_1,\dots,s_m$ yields $\prod_{i=1}^m s_i^{-1/2}\prod_{i=1}^{m-1}r_i^{k_i/2}$; since $\Delta_m=s_1$, $\Delta_{m-i}/s_{i+1}=1-r_i$, and $(2\pi)^{-m/2}\beta=\kappa_m$, formula~\eqref{eq:series} follows.
 
-For $n\ge3$ independent standard Gaussian variables, apply Theorem~\ref{thm:general} with $m=n-2$ and $\lambda_k=1$. Here $D_{ij}=2$, and the conditional vector $\mathbf Y=(Y_k)_{k\ne i,j}$ has covariance matrix $\mathbf I_m+\frac12\mathbf 1_m\mathbf 1_m^\top$. By the Sherman--Morrison formula, conditioning on any $l$ coordinates leaves the remaining $j\defeq m-l$ coordinates with covariance matrix $\mathbf I_j+\frac1{l+2}\mathbf 1_j\mathbf 1_j^\top$. Consequently, all $m!$ orderings $\sigma$ give $\eps(\sigma)=1$ and the same conditional variances
+For $n\ge3$ independent standard Gaussian variables, apply Theorem~\ref{thm:general} with $r=n-1$, $m=n-2$, and $\lambda_k=1$. Here $D_{ij}=2$, and the conditional vector $\mathbf Y=(Y_k)_{k\ne i,j}$ has covariance matrix $\mathbf I_m+\frac12\mathbf 1_m\mathbf 1_m^\top$. By the Sherman--Morrison formula, conditioning on any $l$ coordinates leaves the remaining $j\defeq m-l$ coordinates with covariance matrix $\mathbf I_j+\frac1{l+2}\mathbf 1_j\mathbf 1_j^\top$. Consequently, all $m!$ orderings $\sigma$ give $\eps(\sigma)=1$ and the same conditional variances
 \[
 S_{m-j}=j+\frac{j^2}{n-j}=\frac{nj}{n-j},\qquad x_j=\frac{nj}{n-j}\quad(0\le j\le m),
 \]
 since $l+2=n-j$. Thus $s_i=x_m-x_{m-i}=\frac{n^2i}{2(i+2)}$ and $r_i=s_i/s_{i+1}=\frac{i(i+3)}{(i+1)(i+2)}$. Summing over all $\binom n2$ pairs $(i,j)$ and all $m!$ orderings supplies the prefactor $\frac{n(n-1)}2\cdot\frac1{\sqrt\pi}\cdot m!=\frac{n!}{2\sqrt\pi}$.
 \end{proof}
 
+\section{Moments of the order statistics}\label{sec:moments}
+
+The product moments of the order statistics are integrals of polynomials over polyhedral cones with respect to the Gaussian measure. Integration by parts lowers the degree of the polynomial. Each step either pairs two linear factors or replaces one linear factor by a conditioning on a facet of the cone, which lowers the rank by one.
+
+\begin{lemma}\label{lem:reduction}
+Formula~\eqref{eq:reduction} holds for all jointly Gaussian centered variables $W_1,\dots,W_p$ and $(Y_k)_{k\in B}$ with $\Var Y_k>0$ for all $k\in B$.
+\end{lemma}
+
+\begin{proof}
+Write $W_i=\langle\mathbf w_i,\mathbf G\rangle$ and $Y_k=\langle\mathbf n_k,\mathbf G\rangle$ with a standard Gaussian vector $\mathbf G$ in $\R^d$, whose density is $\varphi$. Let $K$ be the cone of all $\mathbf x$ with $\langle\mathbf n_k,\mathbf x\rangle\ge0$ for all $k\in B$, and put $f(\mathbf x)\defeq\prod_{i=2}^p\langle\mathbf w_i,\mathbf x\rangle$. If $K$ has nonempty interior, then $\nabla\varphi(\mathbf x)=-\varphi(\mathbf x)\,\mathbf x$ and the divergence theorem give
+\[
+\int_K\langle\mathbf w_1,\mathbf x\rangle f\varphi\,d\mathbf x=\int_K\langle\mathbf w_1,\nabla f\rangle\varphi\,d\mathbf x+\sum_{k\in B'}\frac{\langle\mathbf w_1,\mathbf n_k\rangle}{\|\mathbf n_k\|}\int_{K\cap\mathbf n_k^\perp}f\varphi\,dS.
+\]
+Each facet of $K$ occurs for exactly one $k\in B'$, with the inward unit normal $\mathbf n_k/\|\mathbf n_k\|$, and the other indices contribute $0$. If $K$ has empty interior, the formula also holds. Its left-hand side and its first integral on the right vanish. As in the proof of Lemma~\ref{lem:cone}, the sets $K\cap\mathbf n_k^\perp$ of dimension $d-1$, if there are any, are equal and belong to two indices $k\in B'$ with opposite normals, so that their contributions cancel.
+
+The first term on the right is $\sum_{i\ge2}\langle\mathbf w_1,\mathbf w_i\rangle\,\EE[\prod_{j\ne1,i}W_j\,\ind{\{\mathbf G\in K\}}]$. On $\mathbf n_k^\perp$, the density $\varphi$ equals $(2\pi)^{-1/2}$ times the standard Gaussian density of $\mathbf n_k^\perp$, and the projection of $\mathbf G$ onto $\mathbf n_k^\perp$ transforms $W_i$ and $Y_l$ into the residuals $W_i^k$ and $Y_l^k$. The inequalities with $\Var Y_l^k=0$ are equalities on $\mathbf n_k^\perp$. As $\langle\mathbf w_1,\mathbf n_k\rangle/\|\mathbf n_k\|=\Cov(W_1,Y_k)/\sqrt{\Var Y_k}$, this is~\eqref{eq:reduction}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:moments}]
+Since $D_{ij}>0$ for $i\ne j$, the variables $X_1,\dots,X_n$ are almost surely distinct. On the event $\{X_{\tau(1)}<\dots<X_{\tau(n)}\}$, one has $X_{(k)}=X_{\tau(k)}$. These events, for all permutations $\tau$, form a partition up to an event of probability zero, which gives~\eqref{eq:perm}.
+
+The consecutive differences $X_{\tau(i+1)}-X_{\tau(i)}$ span the same space as all differences. Its dimension is $r$. Each application of~\eqref{eq:reduction} removes either two of the variables $W_i$, or one variable $W_i$ and one dimension of the space spanned by the variables $Y_k$. After all variables $W_i$ have been removed, there remain probabilities $\PP(Y_k>0\text{ for all }k\in B)$, where the variables $Y_k$ span a space of dimension $r-l$ and $l\le\min(p,r)$ has the parity of $p$. The coefficients are products of conditional covariances, divided by square roots of conditional variances and by powers of $\sqrt{2\pi}$, and they are algebraic functions of the covariances. By Lemma~\ref{lem:cone} and the proof of Theorem~\ref{thm:general}, such a probability is $\sum_\sigma\eps(\sigma)V(0,S_{r-l-1},\dots,S_0)$, and its weight is at most $\lfloor(r-l)/2\rfloor$. The smallest possible value of $l$ is $0$ if $p$ is even and $1$ if $p$ is odd, which gives the bounds on the weight.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:iidmoments}]
+Let $\Phi$ and $\varphi$ be the distribution function and the density of the standard Gaussian distribution. The density of $G_{(k)}$ is $n\binom{n-1}{k-1}\varphi\,\Phi^{k-1}(1-\Phi)^{n-k}$. Expanding $(1-\Phi)^{n-k}$ gives~\eqref{eq:iidmoments} with
+\[
+M_p(s,N)\defeq\int_{-\infty}^\infty x^p\,\varphi(x)^s\,\Phi(x)^N\,dx.
+\]
+It remains to verify~\eqref{eq:iidrec} and $M_0=K$. Since $\frac d{dx}\varphi^s=-sx\varphi^s$, integration by parts gives~\eqref{eq:iidrec} for $p\ge1$. For $p=0$, we have $\varphi(x)^s=(2\pi)^{-(s-1)/2}s^{-1/2}g_s(x)$, where $g_s$ is the density of a centered Gaussian variable $\Gamma_s$ with variance $1/s$. Hence
+\[
+M_0(s,N)=\frac{\PP(G_1<\Gamma_s,\dots,G_N<\Gamma_s)}{\sqrt s\,(2\pi)^{(s-1)/2}}=\frac{N!\,\PP(G_1<\dots<G_N<\Gamma_s)}{\sqrt s\,(2\pi)^{(s-1)/2}},
+\]
+where $\Gamma_s$ is independent of $G_1,\dots,G_N$. The last probability belongs to the configuration $(0,1,\dots,N,N+s)$. As in the proof of Theorem~\ref{thm:iid}, Lemma~\ref{lem:blocks} shows that it equals $2^{-N}\sum_qw_{N-2q}\,U(N-2q,\dots,N,N+s)$, and $U(N-2q,\dots,N,N+s)=U(0,\dots,2q,2q+s)$ by translation invariance. This is~\eqref{eq:K}.
+
+For the maximum, $k=n$ and $\EE[G_{(n)}^2]=n\,M_2(1,n-1)=n\,M_0(1,n-1)+n(n-1)\,M_1(2,n-2)$. The first term equals $n\int\varphi\,\Phi^{n-1}\,dx=1$, and $M_1(2,n-2)=\frac{n-2}2M_0(3,n-3)$. Hence $\EE[G_{(n)}^2]=1+\frac{n(n-1)(n-2)}2K(3,n-3)$, which is~\eqref{eq:secondmoment}.
+\end{proof}
+
+\section{Optimality of the weight}\label{sec:optimal}
+
+In this section we prove Theorem~\ref{thm:optimal}. An algebraic function has finitely many branches, so that it is not changed by the continuation along a closed path that is traversed sufficiently many times. A function of weight $w$ changes, but its change has the weight $w-1$ at most. We construct $w$ closed paths whose combined effect on $\EE[X_{(k)}^p]$ is a nonzero algebraic function. This excludes a formula of weight $w-1$.
+
+Let $\mathcal V$ be the space of complex symmetric $n\times n$ matrices, and let $\Omega\subset\mathcal V$ be the set of real positive definite matrices. For a closed path $\gamma$ with base point $s$ and an analytic function $f$ near $s$ that can be continued along $\gamma$, we write $\gamma f$ for the function near $s$ that results from the continuation along $\gamma$. The map $f\mapsto\gamma f$ is compatible with sums, products, and differentials.
+
+\begin{lemma}\label{lem:unipotent}
+Let $\mathcal U$ be a connected open subset of $\mathcal V$, and consider finitely many functions on $\mathcal U$, each of which is algebraic or belongs to some class $\mathcal F_w$. There exist an algebraic hypersurface $\mathcal Z\subset\mathcal V$ and an integer $N\ge1$ with the following properties. All these functions can be continued along every path in $\mathcal V\setminus\mathcal Z$ that starts in $\mathcal U\setminus\mathcal Z$. Let $s\in\mathcal V\setminus\mathcal Z$, and replace the functions by continuations near $s$ along a common path. For every closed path $\gamma$ in $\mathcal V\setminus\mathcal Z$ with base point $s$, the operator $\delta_\gamma f\defeq\gamma^Nf-f$ satisfies $\delta_\gamma(af)=a\,\delta_\gamma f$ for each of the algebraic functions $a$. For each of the functions $f\in\mathcal F_w$ and all closed paths $\gamma_1,\dots,\gamma_{w+1}$ in $\mathcal V\setminus\mathcal Z$ with base point $s$, $\delta_{\gamma_1}\cdots\delta_{\gamma_w}f$ is constant and $\delta_{\gamma_1}\cdots\delta_{\gamma_{w+1}}f=0$.
+\end{lemma}
+
+\begin{proof}
+By Definition~\ref{def:weight}, each $f\in\mathcal F_w$ is obtained from constants by at most $w$ successive integrations, which involve finitely many algebraic one-forms and finitely many functions of smaller weight. We add all these functions and the coefficients of all these one-forms to the list. An algebraic function has finitely many branches, and they can be continued along every path that avoids a certain hypersurface. Let $\mathcal Z$ be the union of these hypersurfaces. If $df=\sum_\nu g_\nu\eta_\nu$ and all $g_\nu$ and $\eta_\nu$ can be continued along a path, then so can $f$, by integration. This proves the first property, by induction on the weight. Let $N$ be the factorial of the largest number of branches of the algebraic functions of the list. A closed path permutes the branches of each of them, so that $\gamma^Na=a$, which gives the second property.
+
+We prove the last property by induction on $w$. It is clear for $w=0$. Let $w\ge1$, let $df=\sum_\nu g_\nu\eta_\nu$ with $g_\nu\in\mathcal F_{w-1}$, and put $A\defeq\delta_{\gamma_1}\cdots\delta_{\gamma_w}$. The operator $A$ commutes with the differential and with the multiplication by the coefficients of $\eta_\nu$. Hence $d(Af)=\sum_\nu(Ag_\nu)\,\eta_\nu=0$ by the induction hypothesis. Therefore $Af$ is constant, and every further operator $\delta_\gamma$ maps it to $0$.
+\end{proof}
+
+We next consider orthant probabilities. For a centered Gaussian vector $\mathbf Y=(Y_1,\dots,Y_m)$ with nonsingular covariance matrix $\mathbf C$ and for $I\subseteq\{1,\dots,m\}$, put $\pi_I(\mathbf C)\defeq\EE[\prod_{i\in I}\sgn Y_i]$, with $\pi_\emptyset\defeq1$. By symmetry, $\pi_I=0$ if $|I|$ is odd. For signs $\theta_1,\dots,\theta_m\in\{-1,1\}$,
+\begin{equation}\label{eq:signs}
+\PP(\theta_iY_i>0\text{ for all }i)=2^{-m}\sum_{I}\Bigl(\prod_{i\in I}\theta_i\Bigr)\pi_I(\mathbf C).
+\end{equation}
+
+\begin{lemma}\label{lem:variation}
+Let $m\ge2$ and $q\defeq\lfloor m/2\rfloor$. The function $\pi_I$ belongs to $\mathcal F_{\lfloor|I|/2\rfloor}$, and it can be continued along every path that starts at a positive definite matrix and on which no principal minor of $\mathbf C$ vanishes. For $1\le j\le q$, let $\beta_j$ be the closed path of matrices $\mathbf C$ with base point $\mathbf I_m$ whose entry $\rho=C_{2j-1,2j}=C_{2j,2j-1}$ moves from $0$ to $2\ii$ on a segment, turns once on the circle $|\rho|=2$, and returns to $0$ on the segment, while all other entries are those of $\mathbf I_m$. For every $N\ge1$ and every $I$ with $|I|\in\{2q,2q+1\}$,
+\[
+(\beta_1^N-1)\cdots(\beta_q^N-1)\,\pi_I\,(\mathbf I_m)=\begin{cases}\pm(4N)^q&\text{if }I=\{1,\dots,2q\},\\0&\text{otherwise},\end{cases}
+\]
+where the sign depends only on $q$ and on the orientation of the circle.
+\end{lemma}
+
+\begin{proof}
+Let $|I|\ge2$ be even. As in the proof of Lemma~\ref{lem:dU}, Plackett's identity gives
+\begin{equation}\label{eq:plackett}
+d\pi_I=\frac2\pi\sum_{\{i,j\}\subseteq I}\pi_{I\setminus\{i,j\}}(\mathbf C^{ij})\;d\arcsin\frac{C_{ij}}{\sqrt{C_{ii}C_{jj}}},
+\end{equation}
+where $\mathbf C^{ij}$ is the conditional covariance matrix given $Y_i=Y_j=0$. The entries of $\mathbf C^{ij}$ are rational functions of $\mathbf C$ whose denominator is the principal minor $C_{ii}C_{jj}-C_{ij}^2$, and the coefficients of the one-form are algebraic functions that involve only the square roots of $C_{ii}$, $C_{jj}$, and this minor. The composition of a function in $\mathcal F_w$ with an algebraic map belongs to $\mathcal F_w$. By induction on $|I|$, $\pi_I\in\mathcal F_{|I|/2}$. The principal minors of $\mathbf C^{ij}$ are quotients of principal minors of $\mathbf C$. By induction again, $\pi_I$ can be continued along every path on which no principal minor of $\mathbf C$ vanishes.
+
+On the path $\beta_j$, every principal minor equals $1$ or $1-\rho^2$, and $\rho\ne\pm1$. The continuation along products of the paths $\beta_1,\dots,\beta_q$ takes place in the set of block diagonal matrices with entries $\rho_1,\dots,\rho_q$ in the first $q$ blocks. For real entries in this set, the pairs $(Y_{2j-1},Y_{2j})$ are independent of each other and of the other variables. If $I$ is the union of the pairs $\{2j-1,2j\}$ with $j\in J$, then $\pi_I=\prod_{j\in J}\frac2\pi\arcsin\rho_j$. Otherwise, $I$ contains an index whose variable is independent of the other variables of $I$, and $\pi_I=0$. By uniqueness of the continuation, the same formulas hold along the paths. The function $\sqrt{1-\rho^2}$ has a single-valued branch outside the segment $[-1,1]$, which equals $\pm\ii\rho\sqrt{1-\rho^{-2}}$, and hence $\oint(1-\rho^2)^{-1/2}\,d\rho=\pm2\pi$ on the circle $|\rho|=2$. Along $\beta_j^N$, the function $\frac2\pi\arcsin\rho_j$ thus increases by $\pm4N$, and the functions $\arcsin\rho_i$ with $i\ne j$ do not change. The claim follows by applying the operators to the products.
+\end{proof}
+
+For $m=1$ and $m=0$, we have $q=0$, and Lemma~\ref{lem:variation} holds with no path and the value $\pi_\emptyset=1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:optimal}]
+\emph{Step 1: Expansion in orthant probabilities.} Let $\boldsymbol\Sigma\in\Omega$. For $T\subseteq\{1,\dots,n\}\setminus\{i\}$, let $\PP_i(T)$ be the probability that $X_j<X_i$ for all $j\in T$ and $X_j>X_i$ for all $j\notin T\cup\{i\}$. For $T\subseteq\{1,\dots,n\}\setminus\{i,j\}$, let $\PP_{ij}(T)$ be the conditional probability given $X_i=X_j$ that $X_l<X_i$ for all $l\in T$ and $X_l>X_i$ for all $l\notin T\cup\{i,j\}$. We have
+\[
+\EE[X_{(k)}^p]=\sum_{i=1}^n\ \sum_{|T|=k-1}\EE\bigl[X_i^p\,\ind{\{X_j<X_i,\,j\in T\}}\ind{\{X_j>X_i,\,j\notin T\cup\{i\}\}}\bigr].
+\]
+We apply~\eqref{eq:reduction} to each term, with $W_1=\dots=W_p=X_i$, until no factor $X_i$ remains. The result is a linear combination of orthant probabilities of dimension $n-1-l$, where $l\le p$ has the parity of $p$, and the coefficients are algebraic functions. If $p$ is even, the terms with $l=0$ sum to
+\begin{equation}\label{eq:leadeven}
+(p-1)!!\sum_{i=1}^n\Sigma_{ii}^{p/2}\sum_{|T|=k-1}\PP_i(T).
+\end{equation}
+If $p$ is odd, let $v_{ij}\defeq(\Sigma_{ii}\Sigma_{jj}-\Sigma_{ij}^2)/D_{ij}$ be the conditional variance of $X_i$ given $X_i=X_j$. The terms with $l=1$ arise from one conditioning on $X_i=X_j$. If $j\in T$, the inequality is $X_i-X_j>0$, and if $j\notin T$, it is $X_j-X_i>0$. These terms sum to
+\begin{equation}\label{eq:leadodd}
+\sum_{i<j}H_{ij}\Bigl(\sum_{|T|=k-2}\PP_{ij}(T)-\sum_{|T|=k-1}\PP_{ij}(T)\Bigr),
+\end{equation}
+where
+\[
+H_{ij}\defeq\frac{(\Sigma_{ii}-\Sigma_{ij})\,Q(\Sigma_{ii},v_{ij})+(\Sigma_{jj}-\Sigma_{ij})\,Q(\Sigma_{jj},v_{ij})}{\sqrt{2\pi D_{ij}}}
+\]
+and $Q$ is a polynomial, which depends only on $p$, with nonnegative coefficients and $Q\ne0$. For $p=1$ one has $Q=1$, and in general $Q=Q_p$ with $Q_p(u,v)=(p-1)u\,Q_{p-2}(u,v)+(p-2)!!\,v^{(p-1)/2}$.
+
+The orthant probabilities of all other terms have dimension at most $n-3$ if $p$ is even and at most $n-4$ if $p$ is odd. By~\eqref{eq:signs} and Lemma~\ref{lem:variation}, they belong to $\mathcal F_{w-1}$, whereas the probabilities in~\eqref{eq:leadeven} and~\eqref{eq:leadodd} belong to $\mathcal F_w$.
+
+\emph{Step 2: Base point and paths.} Put $m\defeq n-1$ if $p$ is even and $m\defeq n-2$ if $p$ is odd, so that $w=\lfloor m/2\rfloor$. Let $\mathbf Y=(Y_1,\dots,Y_m)$ have the covariance matrix $\mathbf C$, and let $X_1$ and $Z$ be standard Gaussian variables such that $X_1$, $Z$, and $\mathbf Y$ are independent. If $p$ is even, consider the vector with components $X_1$ and $X_{j+1}=X_1-Y_j$ for $1\le j\le m$. If $p$ is odd, consider the vector with components $X_1$, $X_2=X_1-Z$, and $X_{j+2}=X_1-Y_j$ for $1\le j\le m$. The covariance matrix $\ell(\mathbf C)$ of this vector is an affine function of $\mathbf C$, and it is positive definite if $\mathbf C$ is. For $\boldsymbol\Sigma=\ell(\mathbf C)$, the signs of the differences that define $\PP_1(T)$ in the first case and $\PP_{12}(T)$ in the second case are the signs of $Y_1,\dots,Y_m$, and $\mathbf C$ is their covariance matrix. For general $\boldsymbol\Sigma$, let $\mathbf C(\boldsymbol\Sigma)$ denote the covariance matrix of the differences $X_1-X_{j+1}$ in the first case, and the conditional covariance matrix of the differences $X_1-X_{j+2}$ given $X_1=X_2$ in the second case. It is a rational function of $\boldsymbol\Sigma$ with $\mathbf C(\ell(\mathbf C))=\mathbf C$.
+
+Suppose that $\EE[X_{(k)}^p]=\sum_\nu a_\nu f_\nu$ on a nonempty open subset of $\Omega$, with algebraic functions $a_\nu$ and $f_\nu\in\mathcal F_{w-1}$. All these functions extend to an open subset $\mathcal U$ of $\mathcal V$, by analyticity, and the identity holds on $\mathcal U$. Apply Lemma~\ref{lem:unipotent} to the functions $a_\nu$ and $f_\nu$, to all orthant probabilities of Step~1, and to their coefficients. We obtain a hypersurface $\mathcal Z$ and an integer $N$. The function $\EE[X_{(k)}^p]$ is analytic on $\Omega$, and therefore on a connected open neighborhood $\mathcal N$ of $\Omega$ in $\mathcal V$. The set $\mathcal N\setminus\mathcal Z$ is connected. By continuation along paths in $\mathcal N\setminus\mathcal Z$, the identity holds near every point of $\mathcal N\setminus\mathcal Z$, with continuations of the functions $a_\nu$ and $f_\nu$.
+
+Let $s_0\defeq\ell(\mathbf I_m)$, and consider the closed paths $\ell\circ\beta_j$, $1\le j\le w$, where $\beta_j$ is as in Lemma~\ref{lem:variation}. For $h\in\mathcal V$, let $\gamma_j$ be the translated path $\ell\circ\beta_j+h$ with base point $s\defeq s_0+h$. If $h$ is sufficiently small, then $s\in\mathcal N$, and no principal minor of $\mathbf C(\boldsymbol\Sigma)$ vanishes on $\gamma_j$. For almost every $h$, the path $\gamma_j$ avoids $\mathcal Z$, because the set of all $h$ for which it meets $\mathcal Z$ is a finite union of images of smooth maps from manifolds of real dimension at most $2\dim_{\mathbb C}\mathcal V-1$. We choose such an $h$ and put $A\defeq\delta_{\gamma_1}\cdots\delta_{\gamma_w}$.
+
+\emph{Step 3: Conclusion.} By Lemma~\ref{lem:unipotent}, $A$ maps $\sum_\nu a_\nu f_\nu$ to $0$, since $f_\nu\in\mathcal F_{w-1}$. For the same reason, it maps all terms of Step~1 to $0$ except those in~\eqref{eq:leadeven} or~\eqref{eq:leadodd}, and it maps the sums of probabilities in~\eqref{eq:leadeven} and~\eqref{eq:leadodd} to constants. Hence there are constants $c_i$ or $c_{ij}$ such that near $s$
+\begin{equation}\label{eq:relation}
+0=(p-1)!!\sum_{i=1}^nc_i\,\Sigma_{ii}^{p/2}\quad\text{($p$ even)},\qquad 0=\sum_{i<j}c_{ij}\,H_{ij}\quad\text{($p$ odd)}.
+\end{equation}
+
+We compute $c_1$ and $c_{12}$. By~\eqref{eq:signs} and Lemma~\ref{lem:variation}, and because the continuation of $\pi_I$ along the paths depends continuously on $h$, the constant $A\,\PP(\theta_iY_i>0\text{ for all }i)$ tends to $\pm2^{-m}(4N)^w\,\theta_1\cdots\theta_{2w}$ as $h\to0$. Here $\theta_i=1$ if the variable compared with $X_1$ belongs to $T$, and $\theta_i=-1$ otherwise. For $0\le t\le m$, let $g(t)$ be the sum of $\theta_1\cdots\theta_{2w}$ over all choices of signs with exactly $t$ positive signs. As $h\to0$, $c_1$ tends to $\pm2^{-m}(4N)^wg(k-1)$ if $p$ is even, and $c_{12}$ tends to $\pm2^{-m}(4N)^w\bigl(g(k-2)-g(k-1)\bigr)$ if $p$ is odd. With the convention that a binomial coefficient $\binom at$ is $0$ for $t<0$ and for $t>a$,
+\[
+g(t)=(-1)^{m-t}\binom mt\ \text{ if $m$ is even},\qquad
+g(t)=(-1)^{m-t}\Bigl(\binom{m-1}{t-1}-\binom{m-1}t\Bigr)\ \text{ if $m$ is odd},
+\]
+because in the second case $\theta_m$ does not occur in the product.
+
+Let $p$ be even, so that $m=n-1$. If $m$ is even, then $|g(k-1)|=\binom{n-1}{k-1}\ne0$. If $m$ is odd, then $g(k-1)=0$ would imply $\binom{m-1}{k-2}=\binom{m-1}{k-1}$. For $1\le k\le m+1$, these two numbers are not both $0$, and they are equal only if $(k-2)+(k-1)=m-1$, which is impossible since $m$ is odd. Let $p$ be odd, so that $m=n-2$. If $m$ is even, then
+\[
+|g(k-2)-g(k-1)|=\binom m{k-2}+\binom m{k-1}=\binom{n-1}{k-1}\ne0.
+\]
+If $m$ is odd, then $|g(k-2)-g(k-1)|=\bigl|\binom{m-1}{k-3}-\binom{m-1}{k-1}\bigr|$. For $1\le k\le m+2$ and $m\ge2$, the two binomial coefficients are not both $0$, and they are equal only if $(k-3)+(k-1)=m-1$, that is, $n=2k-1$. This case is excluded.
+
+Hence $c_1\ne0$ or $c_{12}\ne0$ if $h$ is sufficiently small. If $p$ is even, this contradicts~\eqref{eq:relation}, since the polynomials $\Sigma_{11}^{p/2},\dots,\Sigma_{nn}^{p/2}$ are linearly independent. If $p$ is odd, then $H_{ij}\sqrt{D_{ij}}$ is a rational function of $\boldsymbol\Sigma$, and $H_{12}\ne0$, because $H_{12}>0$ at every diagonal matrix in $\Omega$. The polynomials $D_{ij}=\Sigma_{ii}+\Sigma_{jj}-2\Sigma_{ij}$, $i<j$, are linear and pairwise not proportional. Therefore no product of a nonempty set of them is a square, and the functions $\sqrt{D_{ij}}$ are linearly independent over the field of rational functions. This contradicts~\eqref{eq:relation}.
+\end{proof}
+
 \section*{Declarations}
 
-\paragraph{Code and data availability.} No data were used. The manuscript source and the programs \texttt{check\_polylog.py} (comparing~\eqref{eq:main} for $q\le4$, \eqref{eq:iid} for $n\le9$, \eqref{eq:general}, and~\eqref{eq:series} with quadrature, elementary cases, and simulation) and \texttt{make\_figure.py} (computing the values in Figure~\ref{fig:example}) are available in the folder \texttt{verification} at \url{https://github.com/AdrienPortier/gaussian-maximum-polylogarithms}. The proofs do not depend on them.
+\paragraph{Code and data availability.} No data were used. The manuscript source and the following programs are available in the folder \texttt{verification} at \url{https://github.com/AdrienPortier/gaussian-maximum-polylogarithms}. The proofs do not depend on them.
+\begin{itemize}
+\item \texttt{check\_polylog.py} compares~\eqref{eq:main} for $q\le4$, \eqref{eq:iid} for $n\le9$, and~\eqref{eq:series} with quadrature, and~\eqref{eq:general} with elementary cases and simulation.
+\item \texttt{check\_moments.py} compares~\eqref{eq:iidmoments} for $n\le8$ and $p\le4$ with quadrature, \eqref{eq:general} for singular covariance matrices and~\eqref{eq:reduction} with simulation, and Lemma~\ref{lem:variation} for $m=4$ with a numerical continuation of~\eqref{eq:plackett}. It also computes Table~\ref{tab:variance}.
+\item \texttt{make\_figure.py} computes the values in Figure~\ref{fig:example}.
+\end{itemize}
 
 \paragraph{Funding.} This work received no external funding.
 
@@ -614,15 +935,30 @@ K.~Aomoto,
 \emph{Analytic structure of Schl\"afli function},
 Nagoya Math. J. \textbf{68} (1977), 1--16.
 
+\bibitem{BoseGupta1959}
+R.~C.~Bose and S.~S.~Gupta,
+\emph{Moments of order statistics from a normal population},
+Biometrika \textbf{46} (1959), no.~3--4, 433--440.
+
 \bibitem{Coxeter1935}
 H.~S.~M.~Coxeter,
 \emph{The functions of Schl\"afli and Lobatschefsky},
 Quart. J. Math. \textbf{6} (1935), no.~1, 13--29.
 
+\bibitem{Godwin1949}
+H.~J.~Godwin,
+\emph{Some low moments of order statistics},
+Ann. Math. Statist. \textbf{20} (1949), no.~2, 279--285.
+
 \bibitem{Goncharov1999}
 A.~Goncharov,
 \emph{Volumes of hyperbolic manifolds and mixed Tate motives},
 J. Amer. Math. Soc. \textbf{12} (1999), no.~2, 569--618.
+
+\bibitem{Jones1948}
+H.~L.~Jones,
+\emph{Exact lower moments of order statistics in small samples from a normal distribution},
+Ann. Math. Statist. \textbf{19} (1948), no.~2, 270--273.
 
 \bibitem{KabluchkoZaporozhets2020}
 Z.~Kabluchko and D.~Zaporozhets,
