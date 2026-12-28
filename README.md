@@ -85,17 +85,23 @@ The probability on the right is an orthant probability in dimension $n-2$, which
 
 **The weight cannot be reduced (Theorem 1.7).** For $r=n-1$, the moments of one order statistic, as functions of the covariance matrix, cannot be written with polylogarithms of a smaller weight on any open set, except the odd moments of the median of an odd number of variables. The product moments are not covered: the product of all the order statistics is the product of the variables, and its expectation is a polynomial in the covariances. In particular, the expected maximum of six correlated variables is not a combination of logarithms and arctangents of algebraic functions with algebraic coefficients. The theorem concerns functions of the covariances. It does not say that the numbers obtained for independent variables cannot be simplified.
 
-![Structure of the proofs (Figure 6 of the manuscript)](assets/proof-structure.png)
+![Structure of the proofs (Figure 7 of the manuscript)](assets/proof-structure.png)
 
 The probability of every order of independent centered Gaussian variables is a polynomial in the numbers $U$. If only the first point $x_0$ moves, the derivative of $U$ is a number of the same type with two points less, and the quadrangulation formula has the same derivative: differentiation removes a factor $1/k_v$, a geometric sum over $k_v$ remains, and its boundary terms cancel in the sum over all quadrangulations. For the expected maximum, the formula of Afonja (1972) is combined with a dissection of the orthant into orthoschemes.
 
-## Illustration
+## Asymptotics and regimes
 
-This figure complements the manuscript. It shows computed values and is not used in the proofs.
+Proposition 1.8 establishes the large-$n$ behavior across independent, equicorrelated, and low-rank Gaussian vectors, including the sharp two-term expansion
+$\mathrm{E}[\max(G_1,\dots,G_n)] = \sqrt{2\log n} - \frac{\log(4\pi\log n) - 2\gamma}{2\sqrt{2\log n}} + o((\log n)^{-1/2})$
+and the exact unit-circle low-rank formula $\frac{n\sin(\pi/n)}{\sqrt{2\pi}} \to \sqrt{\pi/2}$.
 
-![Expected maximum of n standard Gaussian variables for several correlations](assets/expected-maximum.png)
+![Independent variables, formula regimes, and asymptotic relative error](assets/asymptotics-and-regimes.png)
 
-> Figure 5 of the manuscript, for $2\le n\le100\\,000$ on a logarithmic scale. The bound $\sqrt{2\log n}$ holds for every dependence, but it is still $9\\%$ above the value for independent variables at $n=100\\,000$ ($4.798$ against $4.384$). A correlation that decays geometrically with the distance delays the growth, and the curve then catches up with the independent one: for the correlation $0.9^{|i-j|}$ the difference is $0.76$ at $n=10$ and $0.10$ at $n=100\\,000$. If all pairs have the correlation $1/2$, the expected maximum is the independent one divided by $\sqrt2$, and the gap grows without bound.
+> Figure 5 of the manuscript. Left: exact expected maximum of $n$ independent standard Gaussian variables ($2\le n\le100\,000$), shaded by exact-formula regime ($n\le5$ elementary, $n=6,7$ classical dilogarithm $\mathrm{Li}_2$, $n\ge8$ higher weight requiring analytic continuation), compared against the coarse bound $\sqrt{2\log n}$ and the sharp two-term asymptotic. Right: relative error (%) of both asymptotic formulas (dropping to $0.37\%$ at $n=100\,000$ for the two-term formula versus $9.45\%$ for $\sqrt{2\log n}$).
+
+![Dependence structures, low-rank saturation, and combinatorial barrier](assets/expected-maximum.png)
+
+> Figure 6 of the manuscript. Left: expected maximum across independent, $\mathrm{AR}(1)$ ($0.9^{|i-j|}$ and $0.99^{|i-j|}$), equicorrelated ($0.5$), and low-rank factor models ($r=2$ unit circle saturating to $\sqrt{\pi/2}$, $r=3$ Fibonacci sphere saturating to $\sqrt{8/\pi}$). Right: exponential explosion of the Fuss--Catalan number of quadrangulations $\frac{1}{2q+1}\binom{3q}{q}$ in full rank (reaching $1.43\times 10^6$ at $n=22$) contrasted with constant complexity in fixed-rank models.
 
 ## Reproduce the checks
 

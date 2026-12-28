@@ -73,9 +73,18 @@
 \maketitle
 
 \begin{abstract}
-We express the expected maximum of $n$ centered, jointly Gaussian variables, with an arbitrary covariance matrix, by multiple polylogarithms at explicit algebraic arguments. The weight of these functions generalizes the order of a polylogarithm: logarithms and arctangents have weight $1$, and dilogarithms have weight $2$. The weight in our formula is at most $\lfloor(r-1)/2\rfloor$, where $r\le n-1$ is the rank of the covariance matrix of the differences. The same method gives all moments of all order statistics, with weight at most $\lfloor r/2\rfloor$ for the moments of even order. We also prove that a smaller weight is impossible in general. For $r=n-1$, the moments $\EE[X_{(k)}^p]$ of one order statistic, as functions of the covariances, cannot be written with a smaller weight on any open set, except those that vanish by symmetry.
+We establish explicit formulas for the expected maximum $\EE[\max(X_1,\dots,X_n)]$---and for all moments of all order statistics---of $n$ centered, jointly Gaussian variables with an arbitrary covariance matrix. For independent standard Gaussian variables $G_1,\dots,G_n$, classical elementary formulas stop at $n=5$; we prove for every $n\ge2$ the binomial expansion
+\[
+\EE[\max(G_1,\dots,G_n)]=\frac1{\sqrt\pi}\sum_{k=1}^{\lfloor n/2\rfloor}\Bigl(\binom{n}{2k}+\ind{\{n=2k\}}\Bigr)C_k,
+\]
+with $C_1=\frac12$, $C_2=-\frac3\pi\arctan\frac1{\sqrt2}$, and, as the first non-elementary closed forms ($n=6,7$),
+\begin{align*}
+\EE[\max(G_1,\dots,G_6)]&=\frac{45}{2\sqrt\pi}\Bigl(\frac13-\frac2\pi\arctan\frac1{\sqrt2}+U_2\Bigr),\\
+\EE[\max(G_1,\dots,G_7)]&=\frac{315}{4\sqrt\pi}\Bigl(\frac2{15}-\frac4{3\pi}\arctan\frac1{\sqrt2}+U_2\Bigr),
+\end{align*}
+where $U_2$ is evaluated explicitly by the classical dilogarithm $\Li_2$. More generally, each $C_k$ is given by multiple polylogarithms of \emph{weight} $k-1$ (the number of nested integrations: $1$ for $\log$ and $\arctan$, $2$ for $\Li_2$). For correlated variables whose differences have covariance rank $r\le n-1$, the weight is at most $\lfloor(r-1)/2\rfloor$ for the expected maximum (and $\lfloor r/2\rfloor$ for even moments), so low-rank factor models admit simple exact formulas for arbitrarily large $n$ (for example, $L/(2\sqrt{2\pi})$ for any $n$ variables of rank $2$, where $L$ is the perimeter of the convex hull, and $\frac{n\sin(\pi/n)}{\sqrt{2\pi}}\to\sqrt{\pi/2}$ on the unit circle). Conversely, in full rank $r=n-1$, we prove that no formula of smaller weight exists in general.
 
-The main tool is a formula for the signed expectation $\EE[\prod_{i=1}^{2q}\sgn(N_i-N_{i+1})]$ of independent centered Gaussian variables with arbitrary variances, as a sum over dissections of a convex $(2q+2)$-gon into quadrilaterals. Rudenko (2023) proved an analogous formula for volumes of hyperbolic orthoschemes. Our proof is elementary and self-contained, and it gives the exact domain of absolute convergence. Outside this domain, the polylogarithms are defined by analytic continuation, and at some points only the limit of their sum is considered. For independent standard Gaussian variables, this occurs for $n\ge8$ and $n\ge10$, respectively. A series of positive terms for the ordering probability $\PP(N_1>\dots>N_m>0)$ converges for all variances and is simpler for numerical computations.
+Our main tool is an elementary, self-contained quadrangulation formula (the spherical counterpart of Rudenko's hyperbolic volume formula) expressing $\EE[\prod_{i=1}^{2q}\sgn(N_i-N_{i+1})]$ as a manifestly real sum over polygon dissections. For large full-rank $n$, where the exact formula grows rapidly in weight and number of terms, we complement it with an always-convergent positive-term series for direct computation and with sharp large-$n$ asymptotics, including $\EE[\max(G_1,\dots,G_n)]=\sqrt{2\log n}-\frac{\log(4\pi\log n)-2\gamma}{2\sqrt{2\log n}}+o((\log n)^{-1/2})$, comparing every regime graphically across independent, correlated, and low-rank structures.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Expected maximum, Gaussian vector, order statistics, variance of the maximum, orthant probability, multiple polylogarithm, orthoscheme, Schl\"afli function, cross-ratio.
@@ -84,24 +93,39 @@ The main tool is a formula for the signed expectation $\EE[\prod_{i=1}^{2q}\sgn(
 
 \section{Introduction}\label{sec:intro}
 
-The expected maximum of Gaussian variables is an average of the largest of $n$ correlated errors, and it is also, up to a constant, the mean width of a polytope. A closed formula shows which numbers can occur as such averages, and a lower bound on the complexity of the formula shows that no simpler one exists.
+What closed-form expressions exist for the expected maximum $\EE[\max(X_1,\dots,X_n)]$ of $n$ centered, jointly Gaussian variables? Beyond order statistics and extreme-value analysis, this quantity is, up to a dimensional constant, the mean width of the convex hull of $n$ points in Euclidean space.
 
-Let $G_1,\dots,G_n$ be independent standard Gaussian variables. For small sample sizes, the expected maximum $\EE[\max(G_1,\dots,G_n)]$ admits classical elementary expressions:
+For $n$ independent standard Gaussian variables $G_1,\dots,G_n$, classical elementary formulas are known up to $n=5$:
 \[
 \EE[\max(G_1,G_2)]=\frac1{\sqrt\pi},\qquad
 \EE[\max(G_1,G_2,G_3)]=\frac3{2\sqrt\pi},
 \]
 \[
 \EE[\max(G_1,\dots,G_4)]=\frac3{\sqrt\pi}\Bigl(1-\frac2\pi\arctan\frac1{\sqrt2}\Bigr),\qquad
-\EE[\max(G_1,\dots,G_5)]=\frac5{\sqrt\pi}\Bigl(1-\frac3\pi\arctan\frac1{\sqrt2}\Bigr).
+\EE[\max(G_1,\dots,G_5)]=\frac5{\sqrt\pi}\Bigl(1-\frac3\pi\arctan\frac1{\sqrt2}\Bigr),
 \]
-More generally, Afonja~\cite{Afonja1972} reduced the expected maximum of any centered Gaussian vector $(X_1,\dots,X_n)$ with affinely independent components to a linear combination of $(n-2)$-dimensional Gaussian orthant probabilities. Geometrically, an $m$-dimensional Gaussian orthant probability is the normalized volume of a spherical $(m-1)$-simplex in $S^{m-1}$, which can in turn be dissected into \emph{spherical orthoschemes}, that is, simplices whose non-consecutive facets meet orthogonally. For $n\le5$, one has $m=n-2\le3$, so the relevant spherical simplices are at most two-dimensional (circular arcs in $S^1$ and spherical triangles in $S^2$); their normalized volumes are determined by their dihedral angles through inverse trigonometric functions. In the terminology of polylogarithms, these functions have \emph{weight}~$1$, as the logarithm does. The weight is the number of successive integrations that define the function, so that the dilogarithm $\Li_2(z)=-\int_0^z\log(1-s)\,ds/s$ has weight~$2$.
+whereas no elementary formula is available from $n=6$ onward.
 
-At $n=6$, however, one enters dimension $m=4$ and encounters three-dimensional spherical orthoschemes in $S^3$. As a function of its dihedral angles, the normalized volume of a spherical orthoscheme is the Schl\"afli function. Coxeter~\cite{Coxeter1935} expressed it in dimension three by dilogarithmic (Lobachevsky) functions, of weight~$2$, and Aomoto~\cite{Aomoto1977} later represented the Schl\"afli function in all dimensions as an iterated integral. The connection between volumes of non-Euclidean simplices and multiple polylogarithms was developed by Goncharov~\cite{Goncharov1999}. Recently, Rudenko~\cite{Rudenko2023} established a formula expressing the volume of any hyperbolic orthoscheme as a sum over quadrangulations of a convex polygon, evaluated at square roots of cross-ratios, together with an underlying identity of framed mixed Hodge--Tate structures. On the probabilistic side, the interplay between expected maxima of correlated Gaussian vectors and the geometry of regular spherical simplices has been studied by Kabluchko, Litvak, and Zaporozhets~\cite{KLZ2017} and Kabluchko and Zaporozhets~\cite{KabluchkoZaporozhets2020}. Two classical formulas are behind this relation. By Sudakov's formula, the expected maximum of $\langle\mathbf a_1,\mathbf G\rangle,\dots,\langle\mathbf a_n,\mathbf G\rangle$ is $(2\pi)^{-1/2}$ times the first intrinsic volume of the convex hull of $\mathbf a_1,\dots,\mathbf a_n$. This intrinsic volume is the sum over the edges of their length times their external angle. Both formulas are given in~\cite[Eqs.~(16) and~(17)]{KabluchkoZaporozhets2017}. The external angles are orthant probabilities. Orthant probabilities have also been decomposed into orthoscheme probabilities before, by Abrahamson~\cite{Abrahamson1964} in dimension four and by Miwa, Hayter, and Kuriki~\cite{MiwaHayterKuriki2003} in every dimension.
+\paragraph{What this paper establishes.}
+We give explicit formulas for $\EE[\max(X_1,\dots,X_n)]$ and for all moments of all order statistics, for every $n\ge2$ and every covariance matrix, and we determine the exact analytical complexity required. Concretely, our main results take the following forms:
+\begin{itemize}
+\item \emph{Independent variables for every $n\ge2$ (Theorem~\ref{thm:iid} and Example~\ref{ex:hexagon}).} The expected maximum admits the finite binomial expansion
+\[
+\EE[\max(G_1,\dots,G_n)]=\frac1{\sqrt\pi}\sum_{k=1}^{\lfloor n/2\rfloor}\Bigl(\binom{n}{2k}+\ind{\{n=2k\}}\Bigr)\,C_k,
+\]
+where the constants $C_k\defeq\frac{(2k)!}{4^k}U_{k-1}$ do not depend on $n$: each pair of sizes $n=2k,2k+1$ introduces one new constant of \emph{weight} $k-1$ (the number of iterated integrations: weight~$1$ for $\log$ and $\arctan$, weight~$2$ for the dilogarithm $\Li_2(z)=-\int_0^z\log(1-s)\,ds/s$). The first two constants are elementary, $C_1=\frac12$ and $C_2=-\frac3\pi\arctan\frac1{\sqrt2}$. At $n=6$ and $n=7$, the new constant $C_3=\frac{45}4 U_2$ reduces explicitly to classical dilogarithms $\Li_2$ (equations~\eqref{eq:S-dilog}--\eqref{eq:U2-dilog}), giving
+\begin{align*}
+\EE[\max(G_1,\dots,G_6)]&=\frac{45}{2\sqrt\pi}\Bigl(\frac13-\frac2\pi\arctan\frac1{\sqrt2}+U_2\Bigr),\\
+\EE[\max(G_1,\dots,G_7)]&=\frac{315}{4\sqrt\pi}\Bigl(\frac2{15}-\frac4{3\pi}\arctan\frac1{\sqrt2}+U_2\Bigr).
+\end{align*}
+\item \emph{Arbitrary covariance matrices and low-rank large-$n$ models (Theorem~\ref{thm:general}).} For any centered Gaussian vector $(X_1,\dots,X_n)$ whose differences $X_i-X_n$ have covariance rank $r\le n-1$, $\EE[\max(X_1,\dots,X_n)]$ is an explicit finite combination of the pairwise $L^2$ distances $\sqrt{\Var(X_i-X_j)}$ multiplied by polynomials in multiple polylogarithms of total weight at most $\lfloor(r-1)/2\rfloor$. Crucially, the weight depends on the rank $r$, not on $n$: even for arbitrarily large $n$, a low-rank factor model with $r\in\{2,3\}$ has an elementary closed form (Example~\ref{ex:rank}), and $r\in\{4,5\}$ requires only classical dilogarithms.
+\item \emph{All moments of order statistics and optimality of the weight (Theorems~\ref{thm:moments} and~\ref{thm:optimal}).} The same framework yields all moments and product moments $\EE[X_{(k_1)}\cdots X_{(k_p)}]$ (in particular, $\Var[\max(X_1,\dots,X_n)]$), with weight at most $\lfloor r/2\rfloor$ for even $p$ and $\lfloor(r-1)/2\rfloor$ for odd $p$. Moreover, in full rank $r=n-1$, no simpler exact formula exists in general: as a function of the covariance matrix, $\EE[X_{(k)}^p]$ cannot be written with weight smaller than $\lfloor(n-1)/2\rfloor$ ($p$ even) or $\lfloor n/2\rfloor-1$ ($p$ odd) on any open set, except when the moment vanishes by symmetry. In particular, for large full-rank $n$, higher-weight multiple polylogarithms are unavoidable, and direct numerical evaluation is best carried out via the always-convergent positive-term series of Proposition~\ref{prop:series}.
+\end{itemize}
 
-Higher moments of the order statistics of independent standard Gaussian variables have also been studied for small samples. Jones~\cite{Jones1948} gave the exact second moments and product moments for $n\le4$, Godwin~\cite{Godwin1949} studied the low moments, Ruben~\cite{Ruben1954} related the moments to the contents of hyperspherical simplices, and Bose and Gupta~\cite{BoseGupta1959} studied the moments of any order.
+\paragraph{Method and related work.}
+Afonja~\cite{Afonja1972} reduced the expected maximum of affinely independent centered Gaussian variables to $(n-2)$-dimensional orthant probabilities; more generally, Sudakov's formula expresses $\EE[\max_i\langle\mathbf a_i,\mathbf G\rangle]$ as a sum over the edges of the convex hull of $\mathbf a_1,\dots,\mathbf a_n$ weighted by their external angles~\cite[Eqs.~(16)--(17)]{KabluchkoZaporozhets2017} (see also~\cite{KLZ2017,KabluchkoZaporozhets2020}). Geometrically, an $m$-dimensional Gaussian orthant probability is the normalized volume of a spherical $(m-1)$-simplex in $S^{m-1}$, which can be dissected into \emph{spherical orthoschemes}~\cite{Abrahamson1964,MiwaHayterKuriki2003} (simplices whose non-consecutive facets are orthogonal). For $n\le5$, $m\le3$ gives circular arcs or spherical triangles (weight~$1$); from $n=6$ onward, $m\ge4$ enters the higher-dimensional Schl\"afli volume function, expressed by dilogarithms in $S^3$ by Coxeter~\cite{Coxeter1935}, as an iterated integral by Aomoto~\cite{Aomoto1977}, and linked to multiple polylogarithms by Goncharov~\cite{Goncharov1999} and Rudenko~\cite{Rudenko2023} (in the hyperbolic setting). Higher moments of normal order statistics were previously studied in small samples or via hyperspherical contents in~\cite{Jones1948,Godwin1949,Ruben1954,BoseGupta1959}.
 
-The purpose of this paper is to express $\EE[\max(X_1,\dots,X_n)]$ and the moments of the order statistics by multiple polylogarithms, for every $n\ge2$, and to determine the smallest possible weight. The formulas above reduce the problem to external angles, and our contribution begins with their expression by polylogarithms. We first prove a spherical quadrangulation formula (Theorem~\ref{thm:main}) for the signed orthant expectation $U(x_0,\dots,x_{2q+1})$ of independent centered Gaussian variables with arbitrary variances. Our proof does not rely on the results of~\cite{Rudenko2023}: it is entirely elementary, combining Plackett's differential identity~\cite{Plackett1954} (the Gaussian counterpart of Schl\"afli's differential formula) with a rational-function cancellation across polygon dissections, and it gives the exact domain of absolute convergence. From this we deduce finite multiple-polylogarithm formulas of weight at most $\lfloor n/2\rfloor-1$ for independent standard Gaussian variables (Theorem~\ref{thm:iid}) and for centered Gaussian vectors with an arbitrary covariance matrix (Theorem~\ref{thm:general}), together with a positive-term series for the ordering probability $\PP(N_1>\dots>N_m>0)$ that converges for all variances (Proposition~\ref{prop:series}). Theorem~\ref{thm:moments} extends the formulas to all moments and product moments of the order statistics. It therefore gives the variance of the maximum. Theorem~\ref{thm:optimal} shows that the weights cannot be reduced for the powers of one order statistic if $r=n-1$: the expected maximum of $n$ Gaussian variables, as a function of their covariances, requires the weight $\lfloor n/2\rfloor-1$, and the second moment of the maximum requires the weight $\lfloor(n-1)/2\rfloor$. Table~\ref{tab:known} compares these results with the earlier ones.
+Our contribution starts from a self-contained, elementary proof of a spherical quadrangulation formula (Theorem~\ref{thm:main}) for the signed orthant expectations $U(x_0,\dots,x_{2q+1})$ of independent Gaussian variables with arbitrary variances, combining Plackett's differential identity~\cite{Plackett1954} with a rational-function cancellation across polygon dissections. Unlike~\cite{Rudenko2023}, we work directly in the spherical Gaussian setting, identify the exact domain $\mathcal D$ of absolute convergence, and connect the expansion to Gaussian maxima, arbitrary (possibly singular) covariance matrices, all order-statistic moments, and sharp lower bounds on the weight. Table~\ref{tab:known} summarizes the comparison with earlier results.
 
 \begin{table}[ht]
 \centering\small
@@ -641,25 +665,156 @@ Let $1\le k\le n$ and $p\ge1$, and put $w\defeq\lfloor(n-1)/2\rfloor$ if $p$ is 
 
 In particular, on no open set is $\EE[X_{(k)}^p]$ a combination, with algebraic functions as coefficients, of products of multiple polylogarithms of total weight at most $w-1$ as above. Since Theorem~\ref{thm:moments} gives such a combination with total weight at most $w$, the weight $w$ is optimal. In the excluded case, $X_{(k)}$ is the median of an odd number of variables, and $\EE[X_{(k)}^p]=0$ for every odd $p$ by symmetry. For $p=1$ and $k=n$, the theorem states that the weight $\lfloor n/2\rfloor-1$ is necessary for the expected maximum of $n\ge4$ variables. For instance, the expected maximum of six variables, as a function of their covariances, is not a finite sum of terms $a$, $a\log b$, and $a\arctan b$ with algebraic functions $a$ and $b$. The theorem concerns functions of the covariances. It gives no information on a single value such as $U_2$.
 
-\subsection{Numerical behavior and proof strategy}
+\subsection{Asymptotic behavior, structural regimes, and proof strategy}
 
-Figure~\ref{fig:example} displays the expected maximum of $n$ standard Gaussian variables across $2\le n\le100\,000$ for several correlation structures covered by Theorem~\ref{thm:general}. The universal upper bound $\sqrt{2\log n}$ holds under arbitrary dependence, yet even for independent variables it remains $9\%$ above the exact value at $n=100\,000$ ($4.798$ versus $4.384$). When the correlation decays geometrically with index distance, dependence slows the initial growth but the curve gradually approaches the independent benchmark: for nearest-neighbor correlation $0.9$, the gap narrows from $0.76$ at $n=10$ to $0.10$ at $n=100\,000$. By contrast, when every pair shares correlation $\frac12$, the expected maximum equals that of independent variables divided by $\sqrt2$, so the gap grows without bound. Because the number of terms in the closed-form formulas grows rapidly with $n$, the curves in Figure~\ref{fig:example} were evaluated by numerical integration.
+Theorem~\ref{thm:optimal} shows that for full-rank Gaussian vectors ($r=n-1$), exact closed forms inevitably require polylogarithms of weight $\lfloor n/2\rfloor-1$, while the number of quadrangulations $\frac1{2q+1}\binom{3q}q$ grows exponentially with $q=\lfloor n/2\rfloor-1$ (reaching $12$ at $n=8$, $55$ at $n=10$, and more than $1.4\times10^6$ at $n=22$). For large $n$, it is therefore essential to separate the regimes where exact closed forms remain simple from those where asymptotics or numerical evaluation take over. The next proposition collects the governing large-$n$ laws across independent, equicorrelated, and low-rank structures.
+
+\begin{proposition}[Large-$n$ asymptotics and structural regimes]\label{prop:asymp}
+Let $(X_1,\dots,X_n)$ be a centered jointly Gaussian vector, and let $G_1,\dots,G_n$ be independent standard Gaussian variables.
+\begin{enumerate}
+\item[\textup{(i)}] \emph{Universal upper bound.} If $\max_{1\le i\le n}\Var(X_i)\le\sigma^2$, then for every $n\ge2$,
+\begin{equation}\label{eq:ub}
+\EE[\max(X_1,\dots,X_n)]\le\sigma\sqrt{2\log n}.
+\end{equation}
+\item[\textup{(ii)}] \emph{Sharp two-term asymptotic (independent case).} As $n\to\infty$,
+\begin{equation}\label{eq:asymp-iid}
+\EE[\max(G_1,\dots,G_n)]=\sqrt{2\log n}-\frac{\log(4\pi\log n)-2\gamma}{2\sqrt{2\log n}}+o\!\left(\frac1{\sqrt{\log n}}\right),
+\end{equation}
+where $\gamma\approx0.577216$ is the Euler--Mascheroni constant.
+\item[\textup{(iii)}] \emph{Equicorrelated scaling.} If $\Var(X_i)=1$ and $\Cov(X_i,X_j)=\rho\in\cointerval01$ for all $i\ne j$, then for every $n\ge2$,
+\begin{equation}\label{eq:equicorr}
+\EE[\max(X_1,\dots,X_n)]=\sqrt{1-\rho}\,\EE[\max(G_1,\dots,G_n)].
+\end{equation}
+\item[\textup{(iv)}] \emph{Low-rank saturation.} If $X_i=\langle\mathbf a_i,\mathbf G\rangle$ with $\mathbf G\sim\mathcal N(\mathbf0,\mathbf I_r)$ and $\|\mathbf a_i\|\le1$, then for every $n\ge2$,
+\begin{equation}\label{eq:lowrank-bound}
+\EE[\max(X_1,\dots,X_n)]\le\EE\|\mathbf G\|=\sqrt2\,\frac{\Gamma((r+1)/2)}{\Gamma(r/2)}
+\end{equation}
+(in particular, $\sqrt{\pi/2}\approx1.2533$ for $r=2$ and $\sqrt{8/\pi}\approx1.5958$ for $r=3$). When $\mathbf a_1,\dots,\mathbf a_n$ are equally spaced unit vectors on the unit circle ($r=2$), Example~\ref{ex:rank} yields the exact closed form
+\begin{equation}\label{eq:circle}
+\EE[\max(X_1,\dots,X_n)]=\frac{n\sin(\pi/n)}{\sqrt{2\pi}}\xrightarrow[n\to\infty]{}\sqrt{\frac\pi2}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(i)} For every $\lambda>0$, Jensen's inequality gives
+\[
+\exp\bigl(\lambda\,\EE[\max_i X_i]\bigr)\le\EE\bigl[\exp(\lambda\max_i X_i)\bigr]\le\sum_{i=1}^n\EE[e^{\lambda X_i}]\le n\,e^{\lambda^2\sigma^2/2},
+\]
+so $\EE[\max_i X_i]\le\frac{\log n}\lambda+\frac{\lambda\sigma^2}2$; setting $\lambda=\sqrt{2\log n}/\sigma$ yields~\eqref{eq:ub}.
+
+\emph{(ii)} Let $M_n\defeq\max(G_1,\dots,G_n)$ and $\overline\Phi(x)\defeq1-\Phi(x)$. For $n\ge3$, define $b_n>0$ uniquely by $n\overline\Phi(b_n)=1$. By Mills' ratio $\overline\Phi(x)=\frac{\varphi(x)}x(1+O(x^{-2}))$ as $x\to\infty$, taking logarithms gives $\frac12b_n^2+\log b_n+\frac12\log(2\pi)=\log n+O((\log n)^{-1})$, whence
+\[
+b_n=\sqrt{2\log n}-\frac{\log(4\pi\log n)}{2\sqrt{2\log n}}+O\!\left(\frac{\log\log n}{(\log n)^{3/2}}\right).
+\]
+Set $x_n(u)\defeq b_n+u/b_n$. For every fixed $u\in\R$, $n\overline\Phi(x_n(u))\to e^{-u}$, so $\PP(b_n(M_n-b_n)\le u)=(1-\overline\Phi(x_n(u)))^n\to\exp(-e^{-u})$. To pass to the expectation via dominated convergence in
+\[
+\EE[b_n(M_n-b_n)]=\int_0^\infty\PP\bigl(b_n(M_n-b_n)>u\bigr)\,du-\int_{-\infty}^0\PP\bigl(b_n(M_n-b_n)\le u\bigr)\,du,
+\]
+observe first that for every $u>0$ and $\delta\defeq u/b_n$,
+\[
+\overline\Phi(b_n+\delta)=\int_0^\infty\varphi(b_n+s)\,e^{-\delta b_n-\delta^2/2-\delta s}\,ds\le e^{-u}\,\overline\Phi(b_n),
+\]
+so $\PP(b_n(M_n-b_n)>u)\le n\overline\Phi(b_n+\delta)\le e^{-u}$. For $u=-v<0$, we split the integral over $x=x_n(u)$: on $x\le0$, $b_n\int_{-\infty}^0\Phi(x)^n\,dx\le b_n 2^{-(n-1)}/\sqrt{2\pi}\to0$; on $x\in\oointerval01$, $\overline\Phi(x)>\overline\Phi(1)>\frac17$, so $b_n\int_0^1\Phi(x)^n\,dx\le b_n(6/7)^n\to0$; and on $x\in[1,b_n]$ (i.e., $0<v\le b_n(b_n-1)$), the elementary bounds $\frac{x}{x^2+1}\varphi(x)<\overline\Phi(x)<\frac1x\varphi(x)$ give
+\[
+n\overline\Phi(x)=\frac{\overline\Phi(x)}{\overline\Phi(b_n)}\ge\frac{x b_n}{x^2+1}\,e^{(b_n^2-x^2)/2}\ge\frac12\,e^{v/2},
+\]
+since $\frac{x}{x^2+1}\ge\frac1{2b_n}$ and $b_n^2-x^2\ge b_n(b_n-x)=v$. Thus $\PP(b_n(M_n-b_n)\le-v)\le\exp(-\frac12 e^{v/2})$ on $[0,b_n(b_n-1)]$. Dominated convergence therefore yields
+\[
+\EE[b_n(M_n-b_n)]\to\int_0^\infty\bigl(1-e^{-e^{-u}}\bigr)\,du-\int_{-\infty}^0 e^{-e^{-u}}\,du=-\int_0^\infty(\log t)\,e^{-t}\,dt=\gamma.
+\]
+Dividing by $b_n=\sqrt{2\log n}+O(\frac{\log\log n}{\sqrt{\log n}})$ gives $\EE[M_n]=b_n+\frac{\gamma+o(1)}{b_n}$, which is~\eqref{eq:asymp-iid}.
+
+\emph{(iii)} Writing $X_i=\sqrt{1-\rho}\,G_i+\sqrt\rho\,Z$ with $Z\sim\mathcal N(0,1)$ independent of $(G_1,\dots,G_n)$ gives $\max_i X_i=\sqrt{1-\rho}\,\max_i G_i+\sqrt\rho\,Z$, and taking expectations yields~\eqref{eq:equicorr}.
+
+\emph{(iv)} By Cauchy--Schwarz, $\max_i\langle\mathbf a_i,\mathbf G\rangle\le\|\mathbf G\|$, whose expectation is the mean of a $\chi_r$ variable, giving~\eqref{eq:lowrank-bound}. For $n\ge3$ equally spaced unit vectors on $S^1$, the convex hull is a regular $n$-gon of perimeter $L=2n\sin(\pi/n)$, and Example~\ref{ex:rank} gives~\eqref{eq:circle} (which also holds for $n=2$ since $D_{12}=4$).
+\end{proof}
+
+Figures~\ref{fig:regimes} and~\ref{fig:example} compare these regimes quantitatively across $2\le n\le100\,000$. In Figure~\ref{fig:regimes} (independent variables), the shaded bands mark the exact transition points of the theory: elementary formulas ($n\le5$), classical dilogarithms ($n=6,7$), and higher-weight multiple polylogarithms requiring analytic continuation ($n\ge8$). While the universal bound $\sqrt{2\log n}$ remains $9.5\%$ above the exact value even at $n=100\,000$ ($4.798$ versus $4.384$), the two-term asymptotic~\eqref{eq:asymp-iid} tracks the exact curve closely across the entire higher-weight region, with relative error dropping below $2.0\%$ at $n=100$, $0.94\%$ at $n=1\,000$, and $0.37\%$ at $n=100\,000$.
 
 \begin{figure}[htbp]
 \centering
-% figure: output of verification/make_figure.py
 \begin{tikzpicture}
-\begin{axis}[illustration, width=12cm, height=7.6cm, xlabel={number $n$ of variables}, ylabel={expected maximum}, xmode=log, xmin=1.8, xmax=130000, ymin=0, ymax=5.9, legend style={at={(0.02,0.98)}, anchor=north west, fill=white}]
-\addplot[reference] coordinates {(2,1.1774) (2.4026,1.3240) (2.8861,1.4560) (3.4671,1.5769) (4.1649,1.6892) (5.0032,1.7945) (6.0102,1.8939) (7.22,1.9884) (8.6732,2.0786) (10.419,2.1650) (12.516,2.2481) (15.035,2.3283) (18.061,2.4057) (21.697,2.4808) (26.064,2.5536) (31.31,2.6245) (37.612,2.6934) (45.183,2.7607) (54.277,2.8263) (65.202,2.8905) (78.325,2.9533) (94.09,3.0147) (113.03,3.0749) (135.78,3.1340) (163.11,3.1920) (195.94,3.2489) (235.38,3.3049) (282.75,3.3599) (339.66,3.4141) (408.03,3.4674) (490.16,3.5199) (588.82,3.5716) (707.33,3.6226) (849.7,3.6728) (1020.7,3.7224) (1226.2,3.7714) (1473,3.8197) (1769.5,3.8674) (2125.6,3.9145) (2553.5,3.9611) (3067.4,4.0071) (3684.8,4.0526) (4426.5,4.0976) (5317.4,4.1422) (6387.7,4.1862) (7673.4,4.2298) (9217.9,4.2729) (11073,4.3156) (13302,4.3579) (15980,4.3998) (19196,4.4413) (23060,4.4824) (27701,4.5231) (33277,4.5635) (39974,4.6035) (48020,4.6431) (57686,4.6825) (69297,4.7215) (83245,4.7602) (1e+05,4.7985)};
-\addplot[seriesone, series, mark=*, mark size=1.6pt] coordinates {(2,0.5642) (3,0.8463) (5,1.1630) (10,1.5388) (20,1.8675) (50,2.2491) (100,2.5076) (200,2.7460) (500,3.0367) (1000,3.2414) (2000,3.4353) (5000,3.6776) (10000,3.8516) (20000,4.0188) (50000,4.2305) (100000,4.3843)};
-\addplot[seriestwo, series, mark=square*, mark size=1.5pt] coordinates {(2,0.1784) (3,0.3014) (5,0.4820) (10,0.7790) (20,1.1315) (50,1.6375) (100,2.0056) (200,2.3396) (500,2.7267) (1000,2.9850) (2000,3.2200) (5000,3.5031) (10000,3.7007) (20000,3.8869) (50000,4.1187) (100000,4.2849)};
-\addplot[seriesthree, series, mark=triangle*, mark size=2pt] coordinates {(2,0.0564) (3,0.0962) (5,0.1566) (10,0.2634) (20,0.4090) (50,0.6823) (100,0.9624) (200,1.3025) (500,1.8004) (1000,2.1674) (2000,2.5022) (5000,2.8910) (10000,3.1504) (20000,3.3863) (50000,3.6701) (100000,3.8681)};
-\addplot[black!60, series, mark=diamond*, mark size=2pt] coordinates {(2,0.3989) (3,0.5984) (5,0.8223) (10,1.0881) (20,1.3205) (50,1.5903) (100,1.7731) (200,1.9417) (500,2.1473) (1000,2.2920) (2000,2.4292) (5000,2.6004) (10000,2.7235) (20000,2.8417) (50000,2.9914) (100000,3.1002)};
-\legend{$\sqrt{2\log n}$, independent, {correlation $0.9^{|i-j|}$}, {correlation $0.99^{|i-j|}$}, {correlation $0.5$ for all pairs}}
+\begin{axis}[illustration, name=left, width=7.5cm, height=6.3cm,
+  title={Independent variables and formula regimes},
+  xlabel={number $n$ of variables}, ylabel={expected maximum},
+  xmode=log, xmin=1.8, xmax=130000, ymin=0, ymax=5.2,
+  legend style={at={(0.03,0.97)}, anchor=north west, fill=white, fill opacity=0.9, font=\scriptsize}]
+  % Regime shading
+  \fill[seriesthree!12] (axis cs:1.8,0) rectangle (axis cs:5.5,5.2);
+  \fill[seriestwo!14] (axis cs:5.5,0) rectangle (axis cs:7.5,5.2);
+  \fill[black!5] (axis cs:7.5,0) rectangle (axis cs:130000,5.2);
+  \draw[seriesthree!70!black, dotted, line width=.7pt] (axis cs:5.5,0) -- (axis cs:5.5,5.2);
+  \draw[seriestwo!85!black, dotted, line width=.7pt] (axis cs:7.5,0) -- (axis cs:7.5,5.2);
+  \node[anchor=south, font=\tiny, text=seriesthree!75!black, align=center] at (axis cs:3.1,2.25) {$n\le5$\\elem.};
+  \node[anchor=west, font=\tiny, text=seriestwo!85!black] (li2lbl) at (axis cs:20,1.28) {$n=6,7$: $\Li_2$};
+  \draw[-{Stealth[length=1.4mm]}, seriestwo!85!black, line width=.5pt] (li2lbl.west) -- (axis cs:6.8,1.15);
+  \node[anchor=south, font=\tiny, text=black!65, align=center] at (axis cs:3200,0.18) {$n\ge8$: weight $\ge3$, series diverges\\(analytic cont.\ / asymptotics)};
+  % Curves
+  \addplot[reference] coordinates {(2,1.1774) (3,1.4823) (4,1.6651) (5,1.7941) (6,1.8930) (7,1.9728) (8,2.0393) (10,2.1460) (15,2.3273) (20,2.4477) (30,2.6081) (50,2.7971) (100,3.0349) (200,3.2552) (500,3.5255) (1000,3.7169) (2000,3.8989) (5000,4.1273) (10000,4.2919) (20000,4.4505) (50000,4.6518) (100000,4.7985)};
+  \addplot[seriestwo, series, densely dashed, line width=1.1pt] coordinates {(2,0.7485) (3,0.9862) (4,1.1537) (5,1.2779) (6,1.3754) (7,1.4551) (8,1.5223) (10,1.6309) (15,1.8175) (20,1.9424) (30,2.1096) (50,2.3072) (100,2.5565) (200,2.7877) (500,3.0712) (1000,3.2718) (2000,3.4623) (5000,3.7010) (10000,3.8729) (20000,4.0382) (50000,4.2479) (100000,4.4005)};
+  \addplot[seriesone, series, mark=*, mark size=1.4pt] coordinates {(2,0.5642) (3,0.8463) (4,1.0294) (5,1.1630) (6,1.2672) (7,1.3522) (8,1.4236) (10,1.5388) (15,1.7359) (20,1.8675) (30,2.0428) (50,2.2491) (100,2.5076) (200,2.7460) (500,3.0367) (1000,3.2414) (2000,3.4353) (5000,3.6776) (10000,3.8516) (20000,4.0188) (50000,4.2305) (100000,4.3843)};
+  \legend{bound $\sqrt{2\log n}$, {two-term asymp.~\eqref{eq:asymp-iid}}, {exact $\EE[\max(G_1,\dots,G_n)]$}}
+\end{axis}
+\begin{axis}[illustration, at={(left.outer east)}, anchor=outer west, xshift=4mm,
+  width=7.1cm, height=6.3cm,
+  title={Relative error of asymptotic formulas},
+  xlabel={number $n$ of variables}, ylabel={relative error (\%)},
+  xmode=log, ymode=log, xmin=4.5, xmax=130000, ymin=0.25, ymax=80,
+  ytick={0.5,1,2,5,10,20,50}, yticklabels={0.5,1,2,5,10,20,50},
+  legend style={at={(0.97,0.97)}, anchor=north east, fill=white, fill opacity=0.9, font=\scriptsize}]
+  \addplot[reference, mark=square*, mark size=1.4pt] coordinates {(5,54.27) (6,49.39) (7,45.90) (8,43.25) (10,39.46) (15,34.06) (20,31.07) (30,27.68) (50,24.37) (100,21.03) (200,18.54) (500,16.10) (1000,14.67) (2000,13.50) (5000,12.23) (10000,11.43) (20000,10.74) (50000,9.96) (100000,9.45)};
+  \addplot[seriestwo, series, mark=*, mark size=1.5pt] coordinates {(5,9.88) (6,8.54) (7,7.61) (8,6.94) (10,5.99) (15,4.70) (20,4.01) (30,3.27) (50,2.59) (100,1.95) (200,1.52) (500,1.14) (1000,0.94) (2000,0.79) (5000,0.64) (10000,0.55) (20000,0.48) (50000,0.41) (100000,0.37)};
+  \draw[black!35, dashed, line width=.6pt] (axis cs:4.5,1) -- (axis cs:130000,1);
+  \node[anchor=south west, font=\tiny, text=black!60] at (axis cs:5.2,1.06) {$1\%$ error};
+  \legend{$\sqrt{2\log n}$, two-term~\eqref{eq:asymp-iid}}
 \end{axis}
 \end{tikzpicture}
-% end of figure
-\caption{Expected maximum of $n$ standard Gaussian variables as a function of $n$ for different correlations. The values are computed by numerical integration.}\label{fig:example}
+\caption{Independent standard Gaussian variables: exact values, theoretical regimes, and accuracy of the large-$n$ asymptotics in Proposition~\ref{prop:asymp}. Left: shaded bands locate the elementary regime ($n\le5$), the dilogarithmic regime ($n=6,7$), and the higher-weight regime ($n\ge8$). Right: relative error of the coarse bound $\sqrt{2\log n}$ versus the sharp two-term expansion~\eqref{eq:asymp-iid}.}\label{fig:regimes}
+\end{figure}
+
+Figure~\ref{fig:example} contrasts all correlation and rank structures (left) with the combinatorial barrier that limits full-rank exact formulas (right). Under decaying $\mathrm{AR}(1)$ correlation $\rho^{|i-j|}$, dependence delays initial growth but the curve catches up to the independent benchmark (for $\rho=0.9$, the gap shrinks from $0.76$ at $n=10$ to $0.10$ at $n=100\,000$). Under constant equicorrelation $\rho=\frac12$, the exact $\frac1{\sqrt2}$ scaling~\eqref{eq:equicorr} maintains a permanently growing gap. By contrast, fixed-rank factor models ($r=2$ unit circle~\eqref{eq:circle} and $r=3$ Fibonacci points on $S^2$, computed exactly via Theorem~\ref{thm:general}) remain bounded by $\sqrt{\pi/2}$ and $\sqrt{8/\pi}$ as $n\to\infty$, and their closed-form weight never exceeds $\lfloor(r-1)/2\rfloor=1$. In full rank ($r=n-1$), however, the right panel shows why direct quadrangulation formulas become infeasible for large $n$: the Fuss--Catalan count $\frac1{2q+1}\binom{3q}q$ crosses $10^4$ at $n=18$ and $1.4\times10^6$ at $n=22$, while the required minimal weight grows linearly as $\lfloor n/2\rfloor-1$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[illustration, name=left, width=7.5cm, height=6.4cm,
+  title={Dependence and low-rank structures},
+  xlabel={number $n$ of variables}, ylabel={expected maximum},
+  xmode=log, xmin=1.8, xmax=130000, ymin=0, ymax=5.2,
+  legend style={at={(0.02,0.98)}, anchor=north west, fill=white, fill opacity=0.9, font=\scriptsize}]
+  \addplot[seriesone, series, mark=*, mark size=1.3pt] coordinates {(2,0.5642) (3,0.8463) (5,1.1630) (10,1.5388) (20,1.8675) (50,2.2491) (100,2.5076) (200,2.7460) (500,3.0367) (1000,3.2414) (2000,3.4353) (5000,3.6776) (10000,3.8516) (20000,4.0188) (50000,4.2305) (100000,4.3843)};
+  \addplot[seriestwo, series, mark=square*, mark size=1.2pt] coordinates {(2,0.1784) (3,0.3014) (5,0.4820) (10,0.7790) (20,1.1315) (50,1.6375) (100,2.0056) (200,2.3396) (500,2.7267) (1000,2.9850) (2000,3.2200) (5000,3.5031) (10000,3.7007) (20000,3.8869) (50000,4.1187) (100000,4.2849)};
+  \addplot[seriesthree, series, mark=triangle*, mark size=1.6pt] coordinates {(2,0.0564) (3,0.0962) (5,0.1566) (10,0.2634) (20,0.4090) (50,0.6823) (100,0.9624) (200,1.3025) (500,1.8004) (1000,2.1674) (2000,2.5022) (5000,2.8910) (10000,3.1504) (20000,3.3863) (50000,3.6701) (100000,3.8681)};
+  \addplot[black!60, series, mark=diamond*, mark size=1.6pt] coordinates {(2,0.3989) (3,0.5984) (5,0.8223) (10,1.0881) (20,1.3205) (50,1.5903) (100,1.7731) (200,1.9417) (500,2.1473) (1000,2.2920) (2000,2.4292) (5000,2.6004) (10000,2.7235) (20000,2.8417) (50000,2.9914) (100000,3.1002)};
+  \addplot[violet!80!black, series, mark=pentagon*, mark size=1.4pt] coordinates {(2,0.7576) (3,1.0356) (5,1.2543) (10,1.4258) (20,1.5117) (50,1.5624) (100,1.5791) (200,1.5874) (500,1.5924) (1000,1.5941) (2000,1.5949) (5000,1.5954) (10000,1.5956) (100000,1.5957)};
+  \addplot[red!75!black, series, densely dashed, line width=1.1pt] coordinates {(2,0.7979) (3,1.0365) (5,1.1725) (10,1.2328) (20,1.2482) (50,1.2525) (100,1.2531) (200,1.2533) (500,1.2533) (1000,1.2533) (10000,1.2533) (100000,1.2533)};
+  \draw[violet!55!black, dotted, line width=.65pt] (axis cs:200,1.5958) -- (axis cs:130000,1.5958);
+  \node[anchor=south east, font=\tiny, text=violet!75!black] at (axis cs:120000,1.62) {$\sqrt{8/\pi}$ ($r=3$)};
+  \draw[red!60!black, dotted, line width=.65pt] (axis cs:200,1.2533) -- (axis cs:130000,1.2533);
+  \node[anchor=north east, font=\tiny, text=red!75!black] at (axis cs:120000,1.22) {$\sqrt{\pi/2}$ ($r=2$)};
+  \legend{independent, {AR(1) $0.9^{|i-j|}$}, {AR(1) $0.99^{|i-j|}$}, {equicorr.\ $0.5$}, {rank $r=3$ ($S^2$)}, {rank $r=2$ ($S^1$)}}
+\end{axis}
+\begin{axis}[illustration, at={(left.outer east)}, anchor=outer west, xshift=4mm,
+  width=7.1cm, height=6.4cm,
+  title={Full-rank combinatorial barrier},
+  xlabel={number $n$ of variables ($n=2q+2$)}, ylabel={number of quadrangulations},
+  ymode=log, xmin=3, xmax=31, ymin=0.6, ymax=5e9,
+  xtick={4,6,8,10,14,18,22,26,30},
+  legend style={at={(0.03,0.97)}, anchor=north west, fill=white, fill opacity=0.9, font=\scriptsize}]
+  % Shaded infeasible zone
+  \fill[red!6] (axis cs:16,0.6) rectangle (axis cs:31,5e9);
+  \draw[seriestwo!85!black, dotted, line width=.7pt] (axis cs:8,0.6) -- (axis cs:8,5e9);
+  \draw[red!70!black, dashed, line width=.7pt] (axis cs:16,0.6) -- (axis cs:16,5e9);
+  \addplot[seriesone, series, mark=*, mark size=1.6pt] coordinates {(4,1) (6,3) (8,12) (10,55) (12,273) (14,1428) (16,7752) (18,43263) (20,246675) (22,1430715) (24,8414640) (26,50067108) (28,300830572) (30,1822766520)};
+  \addplot[seriesthree, series, densely dashed, line width=1.1pt] coordinates {(4,1) (30,1)};
+  \addplot[violet!80!black, series, dashdotted, line width=1.1pt] coordinates {(4,3) (30,3)};
+  \node[anchor=south west, font=\tiny, text=seriestwo!85!black, align=left] at (axis cs:8.3,1.2e4) {$n\ge8$: outside $\overline{\mathcal D}$\\(analytic cont.)};
+  \node[anchor=north east, font=\tiny, text=red!75!black, align=right] at (axis cs:30.3,4e3) {$n\ge16$: $>7\,700$ terms\\($>1.4\times10^6$ at $n=22$)};
+  \legend{full rank ($r=n-1$), {low rank $r\le3$ (wt.\ $\le1$)}, {low rank $r\le5$ (wt.\ $\le2$)}}
+\end{axis}
+\end{tikzpicture}
+\caption{Structure comparison and complexity barrier. Left: expected maximum across independent, $\mathrm{AR}(1)$, equicorrelated, and low-rank ($r=2$ unit circle, $r=3$ Fibonacci sphere) Gaussian vectors; full-rank models grow logarithmically whereas fixed-rank factor models saturate. Right: exponential growth of the number of quadrangulations in full rank versus constant complexity in low-rank models (each quadrangulation of weight $q=\lfloor n/2\rfloor-1$ contributes one $q$-fold polylogarithm term).}\label{fig:example}
 \end{figure}
 
 The remainder of the paper is organized into four sections, whose logical dependencies are summarized in Figure~\ref{fig:scheme}. In Section~\ref{sec:quadrangulation}, we prove Theorem~\ref{thm:main} by differentiating with respect to the single variable $x_0$: on the probabilistic side, only $\operatorname{Corr}(N_1-N_2,N_2-N_3)$ varies, reducing $\partial U/\partial x_0$ to a lower-order function via Plackett's identity (Lemma~\ref{lem:dU}); on the combinatorial side, differentiating eliminates $1/k_v$ and produces geometric sums whose boundary contributions cancel identically across quadrangulations (Lemmas~\ref{lem:convergence} and~\ref{lem:cancel}), while both sides vanish as $x_0\uparrow x_1$. In Section~\ref{sec:maximum}, we factor ordering probabilities into even-length blocks of $U$ (Lemma~\ref{lem:blocks}), combine this with Afonja's reduction (Lemma~\ref{lem:afonja}) and an inductive orthant dissection into orthoschemes (Lemma~\ref{lem:cone}) to prove Theorems~\ref{thm:iid} and~\ref{thm:general}, and finally establish Proposition~\ref{prop:series} by iterated one-dimensional integration. In Section~\ref{sec:moments}, we prove Theorem~\ref{thm:moments} and Proposition~\ref{prop:iidmoments} by Gaussian integration by parts on cones. In Section~\ref{sec:optimal}, we prove Theorem~\ref{thm:optimal}. The proof follows the moments along closed paths in the space of complex covariance matrices. Each closed path lowers the weight by one, and $w$ well-chosen paths change the moment of order $p$ by a nonzero algebraic function.
