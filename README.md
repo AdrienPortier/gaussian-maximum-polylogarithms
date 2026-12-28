@@ -3,9 +3,10 @@
 **Adrien Portier**
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/gaussian-maximum-polylogarithms.pdf)
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.10392-0d7a72.svg)](https://hexagonmath.org/2612.10392)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-For three independent standard Gaussian variables, $\mathrm{E}[\max(G_1,G_2,G_3)]=3/(2\sqrt\pi)$. The manuscript gives a binomial expansion for every sample size and explicit dilogarithms at $n=6,7$. For a centered Gaussian vector with any covariance matrix, it expresses the expected maximum and the moments of its order statistics in multiple polylogarithms. The starting point is a quadrangulation formula for a signed Gaussian expectation, with a contour that evaluates each term at every ordered real configuration. The [LaTeX source](paper/gaussian-maximum-polylogarithms.tex) and numerical checks are included.
+For three independent standard Gaussian variables, $\mathrm{E}[\max(G_1,G_2,G_3)]=3/(2\sqrt\pi)$. The [manuscript](paper/gaussian-maximum-polylogarithms.pdf) (also on [Hexagon](https://hexagonmath.org/2612.10392), `hexagon:2612.10392`) gives a binomial expansion for every sample size and explicit dilogarithms at $n=6,7$. For a centered Gaussian vector with any covariance matrix, it expresses the expected maximum and the moments of its order statistics in multiple polylogarithms. The starting point is a quadrangulation formula for a signed Gaussian expectation, with a contour that evaluates each term at every ordered real configuration. The [LaTeX source](paper/gaussian-maximum-polylogarithms.tex) and numerical checks are included.
 
 ## Comparison with the literature
 
@@ -164,9 +165,10 @@ latexmk -pdf gaussian-maximum-polylogarithms.tex
 
 ```bibtex
 @misc{portier2026gaussianmax,
-  title  = {The Expected Maximum of Gaussian Variables by Multiple Polylogarithms},
-  author = {Portier, Adrien},
-  year   = {2026},
-  note   = {Preprint}
+  title        = {The Expected Maximum of Gaussian Variables by Multiple Polylogarithms},
+  author       = {Portier, Adrien},
+  year         = {2026},
+  howpublished = {Hexagon preprint hexagon:2612.10392},
+  url          = {https://hexagonmath.org/2612.10392}
 }
 ```
