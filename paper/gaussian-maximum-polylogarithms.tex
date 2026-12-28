@@ -163,7 +163,7 @@ U(x_0,\dots,x_{2q+1})\defeq\EE\Bigl[\prod_{i=1}^{2q}\sgn(N_i-N_{i+1})\Bigr].
 \end{equation}
 As we show in Lemma~\ref{lem:blocks}, the probability of any ordering of independent centered Gaussian variables is a polynomial in such expectations $U$.
 
-The formula for $U$ is a sum over quadrangulations of a polygon. The next definition fixes the summation rule. The case $q=2$ is worked out in Example~\ref{ex:hexagon} and in Figure~\ref{fig:hexagon}, and a reader may look at it first. The role of the parity rule in~\eqref{eq:admissible} is the following. When the formula is differentiated, each diagonal inside the polygon produces boundary terms, and with this rule they cancel (Lemma~\ref{lem:cancel}).
+The formula for $U$ is indexed by dissections of a polygon into quadrilaterals. Here the polygon is purely a combinatorial bookkeeping device, not a geometric object in $\R^{2q+1}$: its vertices $0,1,\dots,2q+1$ simply stand for the ordered points $x_0<x_1<\dots<x_{2q+1}$. Every dissection into $q$ quadrilaterals produces one term in the outer sum: each quadrilateral contributes one odd summation index $k_v$ and one cross-ratio $c_v$, the parent--child arrows encode the ordering inequalities among the indices $k_v$, and the parity of each quadrilateral (plain vs.\ hatched) fixes its sign, the exponent of $c_v$, and whether its children satisfy a weak ($\le$) or strict ($<$) inequality. The reader may consult Example~\ref{ex:q1} ($q=1$, a single quadrilateral) and Figure~\ref{fig:quad-reading} ($q=2$, a step-by-step reading of one hexagon dissection) alongside the formal definition below. The role of the parity rule in~\eqref{eq:admissible} is analytic: when the formula is differentiated with respect to $x_0$, each interior diagonal creates boundary terms, and under this rule they cancel pairwise across dissections (Lemma~\ref{lem:cancel}).
 
 \begin{definition}[Rooted quadrangulations and admissible labelings]\label{def:quad}
 Let $q\ge1$, and let $P$ be a convex $(2q+2)$-gon with vertices $0,1,\dots,2q+1$ in cyclic order.
@@ -196,13 +196,13 @@ and $c(0,a,b,t)=\frac{x_a-x_0}{x_b-x_a}\bigl(1-\frac{x_b-x_0}{x_t-x_0}\bigr)$ in
 \begin{theorem}[Quadrangulation formula]\label{thm:main}
 For every $(x_0,\dots,x_{2q+1})\in\mathcal D$,
 \begin{equation}\label{eq:main}
-U(x_0,\dots,x_{2q+1})=\Bigl(\frac2\pi\Bigr)^q\sum_Q\ \sum_{k}\ \prod_{v\in Q}\frac{\ii\,\eps_v}{k_v}\bigl(\ii\,c_v^{\eps_v/2}\bigr)^{k_v},
+U(x_0,\dots,x_{2q+1})=\Bigl(\frac2\pi\Bigr)^q\sum_Q\ \sum_{k}\ \prod_{v\in Q}\eps_v\,\frac{(-1)^{(k_v+1)/2}}{k_v}\,c_v^{\eps_v k_v/2},
 \end{equation}
-where $Q$ runs over all quadrangulations of $P$ and $k$ over all admissible labelings of $Q$. The series converges absolutely, and every term is real. For all other tuples $x_0<\dots<x_{2q+1}\le\infty$, formula~\eqref{eq:main} remains valid if the inner sum over $k$ is replaced for each $Q$ by its analytic continuation along a common path starting in $\mathcal D$, staying within a small complex neighborhood of the real configurations, and avoiding the singularities. If the endpoint of the path is a singularity of some of these continuations, the sum over $Q$ is understood as its limit at this point, and this limit exists.
+where $Q$ runs over all quadrangulations of $P$ and $k$ over all admissible labelings of $Q$. The series converges absolutely, and every factor is manifestly real. For all other tuples $x_0<\dots<x_{2q+1}\le\infty$, formula~\eqref{eq:main} remains valid if the inner sum over $k$ is replaced for each $Q$ by its analytic continuation along a common path starting in $\mathcal D$, staying within a small complex neighborhood of the real configurations, and avoiding the singularities. If the endpoint of the path is a singularity of some of these continuations, the sum over $Q$ is understood as its limit at this point, and this limit exists.
 \end{theorem}
 \end{mainresult}
 
-Each inner sum over $k$ in~\eqref{eq:main} is a linear combination of multiple polylogarithms.
+Because every label $k_v$ is odd, $(-1)^{(k_v+1)/2}=\ii\cdot\ii^{k_v}$, so each factor in~\eqref{eq:main} also admits the compact complex form $\frac{\ii\,\eps_v}{k_v}(\ii\,c_v^{\eps_v/2})^{k_v}$. This rewriting shows directly that each inner sum over $k$ in~\eqref{eq:main} is a linear combination of multiple polylogarithms.
 
 \begin{definition}[Multiple polylogarithms]\label{def:mpl}
 For integers $n_1,\dots,n_d\ge1$ and complex arguments $z_1,\dots,z_d$ satisfying $|z_r z_{r+1}\cdots z_d|<1$ for every $1\le r\le d$ (in particular, on the open unit polydisc $|z_1|,\dots,|z_d|<1$), the \emph{multiple polylogarithm} of \emph{weight} $n_1+\dots+n_d$ and \emph{depth} $d$ is the absolutely convergent series
@@ -218,38 +218,128 @@ For $q=1$, the polygon $P$ is the quadrilateral $0123$, which has a single quadr
 \[
 c_{0123}=\frac{(x_1-x_0)(x_3-x_2)}{(x_2-x_1)(x_3-x_0)},
 \]
-and the domain $\mathcal D$ is defined by the single inequality $c_{0123}<1$. An admissible labeling simply assigns an odd integer $k=2r+1$ ($r\ge0$) to $v$. Using $\ii\cdot\ii^{2r+1}=\ii^{2r+2}=-(-1)^r$, Theorem~\ref{thm:main} yields
+and the domain $\mathcal D$ is defined by the single inequality $c_{0123}<1$. An admissible labeling simply assigns an odd integer $k=2r+1$ ($r\ge0$) to $v$. Since $(-1)^{(k+1)/2}=-(-1)^r$, Theorem~\ref{thm:main} yields directly
 \[
 U(x_0,x_1,x_2,x_3)
-=\frac2\pi\sum_{r=0}^\infty\frac{\ii}{2r+1}\bigl(\ii\sqrt{c_{0123}}\bigr)^{2r+1}
-=-\frac2\pi\sum_{r=0}^\infty\frac{(-1)^r}{2r+1}\,c_{0123}^{r+1/2},
+=\frac2\pi\sum_{r=0}^\infty\frac{-(-1)^r}{2r+1}\,c_{0123}^{r+1/2}
+=-\frac2\pi\arctan\sqrt{\frac{(x_1-x_0)(x_3-x_2)}{(x_2-x_1)(x_3-x_0)}}.
 \]
-which sums explicitly to
 \begin{equation}\label{eq:q1}
-U(x_0,x_1,x_2,x_3)=-\frac2\pi\arctan\sqrt{\frac{(x_1-x_0)(x_3-x_2)}{(x_2-x_1)(x_3-x_0)}}.
+\text{In particular,}\qquad
+U(x_0,x_1,x_2,x_3)=-\frac2\pi\arctan\sqrt{c_{0123}}
 \end{equation}
-Because $\arctan\sqrt c$ is analytic on $\oointerval0\infty$, identity~\eqref{eq:q1} extends by analytic continuation to all $x_0<x_1<x_2<x_3\le\infty$. In particular, evaluating at $(0,1,2,4)$ gives $c_{0123}=\frac{1\cdot2}{1\cdot4}=\frac12<1$, so $(0,1,2,4)\in\mathcal D$ and
+extends by analytic continuation to all $x_0<x_1<x_2<x_3\le\infty$ because $\arctan\sqrt c$ is analytic on $\oointerval0\infty$. Evaluating at $(0,1,2,4)$ gives $c_{0123}=\frac{1\cdot2}{1\cdot4}=\frac12<1$, so $(0,1,2,4)\in\mathcal D$ and
 \[
 U(0,1,2,4)=-\frac2\pi\arctan\frac1{\sqrt2}.
 \]
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=1.05, font=\small]
-\foreach \s/\a/\b/\u/\v/\r/\z/\t in {0/0/3/0/3/4/5/{root $0345$, child $0123$}, 4.6/1/4/0/1/4/5/{root $0145$, child $1234$}, 9.2/2/5/0/1/2/5/{root $0125$, child $2345$}}{
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small]
+% Panel (a): one hexagon quadrangulation and its tree
+\begin{scope}[shift={(0,0)}]
+  \node[anchor=west, font=\bfseries\small] at (-2.2,2.15) {(a) Quadrangulation and tree ($q=2$)};
+  \foreach \i/\w in {0/240,1/180,2/120,3/60,4/0,5/300} \coordinate (p\i) at (\w:1.45);
+  \fill[seriesone!22] (p0)--(p1)--(p4)--(p5)--cycle;
+  \fill[pattern=north east lines, pattern color=black!35] (p1)--(p2)--(p3)--(p4)--cycle;
+  \draw[black!80, line width=.7pt] (p0)--(p1)--(p2)--(p3)--(p4)--(p5);
+  \draw[black, line width=2.1pt, line cap=round] (p5)--(p0);
+  \draw[seriesone, line width=1.15pt] (p1)--(p4);
+  \foreach \i/\w in {0/240,1/180,2/120,3/60,4/0,5/300} \node at (\w:1.75) {$\i$};
+  \coordinate (croot) at (0,-0.63);
+  \coordinate (cchild) at (0,0.63);
+  \draw[-{Stealth[length=2.2mm]}, black!85, line width=1.05pt, shorten >=4pt, shorten <=4pt] (croot) -- (cchild);
+  \fill[black!85] (croot) circle (1.7pt) (cchild) circle (1.7pt);
+  \node[fill=white, inner sep=1.5pt, rounded corners=1pt, font=\footnotesize] at (-0.82,-0.63) {$0145$};
+  \node[fill=white, inner sep=1.5pt, rounded corners=1pt, font=\footnotesize] at (0.78,-0.63) {root, $l$};
+  \node[fill=white, inner sep=1.5pt, rounded corners=1pt, font=\footnotesize] at (-0.82,0.63) {$1234$};
+  \node[fill=white, inner sep=1.5pt, rounded corners=1pt, font=\footnotesize] at (0.80,0.63) {child, $k$};
+  \node[fill=white, inner sep=1.2pt, rounded corners=1pt, font=\footnotesize, text=seriesone!90!black] at (0.55,0.0) {$k\le l$};
+  % Legend
+  \fill[seriesone!22, draw=black!75] (-2.1,-2.25) rectangle (-1.75,-2.00);
+  \node[anchor=west, font=\footnotesize] at (-1.68,-2.12) {root (even, $\eps=+1$)};
+  \fill[pattern=north east lines, pattern color=black!45, draw=black!75] (1.65,-2.25) rectangle (2.00,-2.00);
+  \node[anchor=west, font=\footnotesize] at (2.07,-2.12) {odd ($\eps=-1$)};
+\end{scope}
+
+% Panel (b): number line and cross-ratios for (0,1,2,3,4,6)
+\begin{scope}[shift={(5.45,0.15)}]
+  \node[anchor=west, font=\bfseries\small] at (-0.4,2.00) {(b) Points $(x_0,\dots,x_5)=(0,1,2,3,4,6)$ and cross-ratios};
+  \draw[black!80, line width=.9pt] (-0.25,0.25) -- (6.35,0.25);
+  \foreach \i/\x in {0/0,1/1,2/2,3/3,4/4,5/6}{
+    \draw[black!80, line width=.9pt] (\x,0.13) -- (\x,0.37);
+    \node[below=2pt, font=\footnotesize] at (\x,0.13) {$x_{\i}=\x$};
+  }
+  % Brackets for 1234
+  \draw[seriestwo!90!black, line width=.8pt] (1,0.55) -- (1,0.72) -- (2,0.72) -- (2,0.55);
+  \node[above=0pt, font=\scriptsize, text=seriestwo!90!black] at (1.5,0.72) {$1$};
+  \draw[seriestwo!90!black, line width=.8pt] (3,0.55) -- (3,0.72) -- (4,0.72) -- (4,0.55);
+  \node[above=0pt, font=\scriptsize, text=seriestwo!90!black] at (3.5,0.72) {$1$};
+  \draw[black!65, line width=.7pt] (2,1.05) -- (2,1.20) -- (3,1.20) -- (3,1.05);
+  \node[above=0pt, font=\scriptsize, text=black!75] at (2.5,1.20) {$1$};
+  \draw[black!65, line width=.7pt] (1,-0.45) -- (1,-0.60) -- (4,-0.60) -- (4,-0.45);
+  \node[below=0pt, font=\scriptsize, text=black!75] at (2.5,-0.60) {$x_4-x_1=3$};
+  % Cross-ratio formulas
+  \node[anchor=west, font=\footnotesize] at (-0.25,-1.55) {$c_{0145}=\dfrac{(x_1-x_0)(x_5-x_4)}{(x_4-x_1)(x_5-x_0)}=\dfrac{1\cdot2}{3\cdot6}=\dfrac19$,};
+  \node[anchor=west, font=\footnotesize] at (-0.25,-2.35) {$c_{1234}=\dfrac{(x_2-x_1)(x_4-x_3)}{(x_3-x_2)(x_4-x_1)}=\dfrac{1\cdot1}{1\cdot3}=\dfrac13$.};
+\end{scope}
+
+% Panel (c): real factor table and resulting double sum
+\begin{scope}[shift={(-2.2,-3.45)}]
+  \node[anchor=west, font=\bfseries\small] at (0,0.45) {(c) Reading the real factors in Theorem~\ref{thm:main}};
+  \node[anchor=north west, inner sep=0pt] at (0,0.15) {%
+    \small
+    \begin{tabular}{@{}lcccc@{}}
+      \toprule
+      piece $v$ & parity $\eps_v$ & $c_v$ & general factor (odd $k_v$) & value at $(l,k)=(3,1)$ \\
+      \midrule
+      $0145$ (root, $l$) & $+1$ (even) & $1/9$ & $\dfrac{(-1)^{(l+1)/2}}{l}\,(1/9)^{l/2}=\dfrac{(-1)^{(l+1)/2}}{l}\,3^{-l}$ & $+\dfrac{1}{3}\cdot\dfrac{1}{27}=+\dfrac{1}{81}$ \\[8pt]
+      $1234$ (child, $k$) & $-1$ (odd) & $1/3$ & $-\dfrac{(-1)^{(k+1)/2}}{k}\,(1/3)^{-k/2}=-\dfrac{(-1)^{(k+1)/2}}{k}\,3^{k/2}$ & $-\dfrac{-1}{1}\cdot\sqrt3=+\sqrt3$ \\
+      \bottomrule
+    \end{tabular}%
+  };
+  \node[anchor=north west, font=\footnotesize] at (0,-2.60) {Multiplying the two factors and summing over all odd $1\le k\le l$ yields $\displaystyle\sum_{l\text{ odd}}\sum_{\substack{k\le l\\k\text{ odd}}}\frac{(-1)^{(k+l)/2}}{kl}\,3^{k/2-l}$ (the middle term of~\eqref{eq:U2}).};
+\end{scope}
+\end{tikzpicture}%
+}
+\caption{Step-by-step reading of one quadrangulation of the hexagon ($q=2$) at $(x_0,\dots,x_5)=(0,1,2,3,4,6)$. Each quadrilateral $v$ gives one odd summation index ($l$ or $k$) and one real factor built from its cross-ratio $c_v$ and parity $\eps_v$; the arrow from the even root $0145$ to its child $1234$ imposes $k\le l$. Because $1234$ is odd (hatched, $\eps_{1234}=-1$), its factor flips sign and carries the negative exponent $-k/2$.}\label{fig:quad-reading}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0, font=\small]
+\foreach \s/\a/\b/\u/\v/\r/\z/\rx/\ry/\cx/\cy/\cinfo/\term in {
+  0/0/3/0/3/4/5/0.46/-0.36/-0.46/0.36/{$c_{0345}=1$, $c_{0123}=\tfrac13$}/{$-\dfrac{(-1)^{(k+l)/2}}{kl}\,3^{-k/2}$},
+  5.1/1/4/0/1/4/5/0/-0.55/0/0.55/{$c_{0145}=\tfrac19$, $c_{1234}=\tfrac13$}/{$+\dfrac{(-1)^{(k+l)/2}}{kl}\,3^{k/2-l}$},
+  10.2/2/5/0/1/2/5/-0.46/-0.36/0.46/0.36/{$c_{0125}=\tfrac23$, $c_{2345}=\tfrac12$}/{$-\dfrac{(-1)^{(k+l)/2}}{kl}\,(\tfrac23)^{l/2}2^{-k/2}$}
+}{
 \begin{scope}[xshift=\s cm]
-\foreach \i/\w in {0/240,1/180,2/120,3/60,4/0,5/300} \coordinate (p\i) at (\w:1.2);
-\fill[black!14] (p\u)--(p\v)--(p\r)--(p\z)--cycle;
-\ifnum\a=1 \fill[pattern=north east lines, pattern color=black!55] (p1)--(p2)--(p3)--(p4)--cycle;\fi
-\draw (p0)--(p1)--(p2)--(p3)--(p4)--(p5);
-\draw[very thick] (p5)--(p0);
-\draw[seriesone, thick] (p\a)--(p\b);
-\foreach \i/\w in {0/240,1/180,2/120,3/60,4/0,5/300} \node at (\w:1.48) {$\i$};
-\node at (0,-2) {\t};
+  \foreach \i/\w in {0/240,1/180,2/120,3/60,4/0,5/300} \coordinate (p\i) at (\w:1.25);
+  \fill[seriesone!20] (p\u)--(p\v)--(p\r)--(p\z)--cycle;
+  \ifnum\a=1 \fill[pattern=north east lines, pattern color=black!35] (p1)--(p2)--(p3)--(p4)--cycle;\fi
+  \draw[black!80, line width=.65pt] (p0)--(p1)--(p2)--(p3)--(p4)--(p5);
+  \draw[black, line width=2.0pt, line cap=round] (p5)--(p0);
+  \draw[seriesone, line width=1.15pt] (p\a)--(p\b);
+  \foreach \i/\w in {0/240,1/180,2/120,3/60,4/0,5/300} \node[font=\footnotesize] at (\w:1.52) {$\i$};
+  \draw[-{Stealth[length=2mm]}, black!85, line width=.95pt, shorten >=6pt, shorten <=6pt] (\rx,\ry) -- (\cx,\cy);
+  \node[fill=white, inner sep=1pt, rounded corners=1pt, font=\footnotesize] at (\rx,\ry) {$l$};
+  \node[fill=white, inner sep=1pt, rounded corners=1pt, font=\footnotesize] at (\cx,\cy) {$k$};
+  \node[font=\footnotesize] at (0,-1.80) {\cinfo};
+  \node[font=\footnotesize] at (0,-2.45) {\term};
 \end{scope}}
+% Centered legend below
+\begin{scope}[shift={(-0.55,-3.35)}]
+  \fill[seriesone!20, draw=black!75] (0,0) rectangle (0.35,0.24);
+  \node[anchor=west, font=\footnotesize] at (0.43,0.12) {root $l$ (even, $\eps=+1$)};
+  \fill[white, draw=black!75] (4.05,0) rectangle (4.40,0.24);
+  \node[anchor=west, font=\footnotesize] at (4.48,0.12) {even child $k$ ($\eps=+1$)};
+  \fill[pattern=north east lines, pattern color=black!45, draw=black!75] (8.10,0) rectangle (8.45,0.24);
+  \node[anchor=west, font=\footnotesize] at (8.53,0.12) {odd child $k$ ($\eps=-1$)};
+\end{scope}
 \end{tikzpicture}
-\caption{The three quadrangulations of the hexagon ($q=2$). The root (gray) is the quadrilateral that contains the thick boundary edge $\{0,5\}$. The child $1234$ in the middle (hatched) is odd, that is, $\eps_{1234}=-1$, because its smallest vertex is odd. All other quadrilaterals are even. In each case, the label of the child is at most the label of the root.}\label{fig:hexagon}
+\caption{The three quadrangulations of the hexagon ($q=2$) at $(x_0,\dots,x_5)=(0,1,2,3,4,6)$, corresponding to the three diagonals $\{0,3\}$, $\{1,4\}$, and $\{2,5\}$. In each panel, the arrow goes from the even root (label $l$, containing the thick edge $\{0,5\}$) to its child (label $k$, with $k\le l$). Below each hexagon are its cross-ratios and its real summand in~\eqref{eq:U2}; adding the three panels and multiplying by $(2/\pi)^2$ gives $U_2$.}\label{fig:hexagon}
 \end{figure}
 
 \begin{remark}[Relation to Rudenko's hyperbolic formula]\label{rem:rudenko}
@@ -273,31 +363,63 @@ In particular, $\EE[\max(G_1,\dots,G_n)]$ equals $1/\sqrt\pi$ times a finite $\m
 \end{theorem}
 \end{mainresult}
 
-\begin{example}[Small $n$ and the hexagon $q=2$]\label{ex:hexagon}
-Substituting $U_0=1$, $U_1=-\frac2\pi\arctan\frac1{\sqrt2}$ (from Example~\ref{ex:q1}), and the weights $w_0=w_1=w_2=1$, $w_3=\frac23$ into~\eqref{eq:iid} gives the classical elementary formulas for $n\le5$:
-\begin{align*}
-\EE[\max(G_1,\dots,G_4)]&=\frac{4!}{2^3\sqrt\pi}(w_2 U_0+w_0 U_1)
-=\frac3{\sqrt\pi}\Bigl(1-\frac2\pi\arctan\frac1{\sqrt2}\Bigr),\\
-\EE[\max(G_1,\dots,G_5)]&=\frac{5!}{2^4\sqrt\pi}(w_3 U_0+w_1 U_1)
-=\frac{15}{2\sqrt\pi}\Bigl(\frac23-\frac2\pi\arctan\frac1{\sqrt2}\Bigr)\\
-&=\frac5{\sqrt\pi}\Bigl(1-\frac3\pi\arctan\frac1{\sqrt2}\Bigr).
-\end{align*}
-The first constant for which our formula has weight~$2$ is $U_2=U(0,1,2,3,4,6)$, corresponding to the three quadrangulations of the hexagon in Figure~\ref{fig:hexagon}. Labeling the root by an odd integer $l$ and its child by an odd integer $k$, the root $v$ is even in all three quadrangulations, so the parent--child admissibility condition~\eqref{eq:admissible} imposes the weak inequality $k\le l$ in every case. (In larger polygons $q\ge3$, an odd quadrilateral such as $1234$ can itself have children, and any child of an odd quadrilateral is subject to the strict inequality in~\eqref{eq:admissible}.) Using $\ii^2\cdot\ii^{k+l}=-(-1)^{(k+l)/2}$, the three quadrangulations at $(x_0,\dots,x_5)=(0,1,2,3,4,6)$ contribute as follows:
-\begin{itemize}
-\item \emph{Diagonal $\{0,3\}$:} root $0345$ ($\eps=1$, $c_{0345}=\frac{3\cdot2}{1\cdot6}=1$) and child $0123$ ($\eps=1$, $c_{0123}=\frac{1\cdot1}{1\cdot3}=\frac13$), giving $-\frac{(-1)^{(k+l)/2}}{kl}\,3^{-k/2}$.
-\item \emph{Diagonal $\{1,4\}$:} root $0145$ ($\eps=1$, $c_{0145}=\frac{1\cdot2}{3\cdot6}=\frac19$) and odd child $1234$ ($\eps=-1$, $c_{1234}=\frac{1\cdot1}{1\cdot3}=\frac13$). Here the odd parity $\eps_{1234}=-1$ both flips the overall sign and inverts the cross-ratio exponent to $-k/2$, giving $+\frac{(-1)^{(k+l)/2}}{kl}\,3^{-l}\cdot3^{k/2}=+\frac{(-1)^{(k+l)/2}}{kl}\,3^{k/2-l}$ (which still decays exponentially because $k\le l$ implies $3^{k/2-l}\le3^{-l/2}$).
-\item \emph{Diagonal $\{2,5\}$:} root $0125$ ($\eps=1$, $c_{0125}=\frac{1\cdot4}{1\cdot6}=\frac23$) and child $2345$ ($\eps=1$, $c_{2345}=\frac{1\cdot2}{1\cdot4}=\frac12$), giving $-\frac{(-1)^{(k+l)/2}}{kl}\bigl(\frac23\bigr)^{l/2}2^{-k/2}$.
-\end{itemize}
-Multiplying the sum by $(2/\pi)^2=4/\pi^2$ produces
+\begin{example}[Small $n$, the hexagon $q=2$, and explicit dilogarithms]\label{ex:hexagon}
+Multiplying out the weights $w_N$ in~\eqref{eq:iid} gives the equivalent binomial form
+\[
+\EE[\max(G_1,\dots,G_n)]=\frac1{\sqrt\pi}\sum_{k=1}^{\lfloor n/2\rfloor}\Bigl(\binom{n}{2k}+\ind{\{n=2k\}}\Bigr)\,C_k,\qquad C_k\defeq\frac{(2k)!}{4^k}\,U_{k-1},
+\]
+so each pair of sample sizes $n=2k,2k+1$ introduces exactly one new constant $C_k$ (with $C_1=\frac12$, $C_2=-\frac3\pi\arctan\frac1{\sqrt2}$, and $C_3=\frac{45}4 U_2$). Substituting $U_0=1$ and $U_1=-\frac2\pi\arctan\frac1{\sqrt2}$ (from Example~\ref{ex:q1}) recovers the classical elementary formulas for $n\le5$ (summarized in Table~\ref{tab:exact}).
+
+The first constant of weight~$2$ is $U_2=U(0,1,2,3,4,6)$, corresponding to the three quadrangulations of the hexagon in Figure~\ref{fig:hexagon}. Labeling the even root by an odd integer $l$ and its child by an odd integer $k$, the admissibility rule~\eqref{eq:admissible} imposes $k\le l$ in all three cases. (For $q\ge3$, an odd quadrilateral such as $1234$ can itself have children, which are then subject to the strict inequality in~\eqref{eq:admissible}.) Since $(-1)^{(k+1)/2}(-1)^{(l+1)/2}=-(-1)^{(k+l)/2}$, reading the three panels of Figure~\ref{fig:hexagon} gives directly
 \begin{equation}\label{eq:U2}
 U_2=\frac4{\pi^2}\sum_{l}\ \sum_{k\le l}\frac{(-1)^{(k+l)/2}}{k\,l}\Bigl(3^{k/2-l}-3^{-k/2}-\bigl(\tfrac23\bigr)^{l/2}2^{-k/2}\Bigr),
 \end{equation}
-where $k$ and $l$ range over the odd positive integers. The configuration $(0,1,2,3,4,6)$ lies on the boundary of $\mathcal D$ because $c_{0345}=1$, and the outer sum over $l$ of the middle term $-3^{-k/2}$ converges conditionally (justified via Abel's theorem in the proof of Theorem~\ref{thm:iid}). Substituting $U_0,U_1,U_2$ together with $w_4=\frac13$ and $w_5=\frac2{15}$ into~\eqref{eq:iid} gives, for six and seven variables,
-\begin{align*}
-\EE[\max(G_1,\dots,G_6)]&=\frac{45}{2\sqrt\pi}\Bigl(\frac13-\frac2\pi\arctan\frac1{\sqrt2}+U_2\Bigr)\approx1.26721,\\
-\EE[\max(G_1,\dots,G_7)]&=\frac{315}{4\sqrt\pi}\Bigl(\frac2{15}-\frac4{3\pi}\arctan\frac1{\sqrt2}+U_2\Bigr)\approx1.35218.
-\end{align*}
+where $k$ and $l$ range over the odd positive integers. The configuration $(0,1,2,3,4,6)$ lies on $\partial\mathcal D$ because $c_{0345}=1$, and the outer sum over $l$ of the middle term $-3^{-k/2}$ converges conditionally (justified via Abel's theorem in the proof of Theorem~\ref{thm:iid}).
+
+In weight~$2$, every hexagon double sum reduces explicitly to the classical single-variable dilogarithm $\Li_2$. Indeed, for any $a,b>0$ with $b\le1$ and $ab<1$, set
+\[
+S(a,b)\defeq\sum_{\substack{1\le k\le l\\ k,l\text{ odd}}}\frac{(-1)^{(k+l)/2}}{k\,l}\,a^k b^l.
+\]
+Writing $k=2r+1$, $l=2s+1$ ($0\le r\le s$), differentiating term by term in $b\in\oointerval01$, and summing the geometric series $\sum_{s\ge r}(-b^2)^s=(-1)^r b^{2r}/(1+b^2)$ yields
+\[
+\frac{\partial S}{\partial b}(a,b)=-\sum_{r=0}^\infty\frac{a^{2r+1}b^{2r}}{(2r+1)(1+b^2)}=-\frac{1}{2b(1+b^2)}\log\frac{1+ab}{1-ab}.
+\]
+Integrating over $t\in[0,b]$ (and passing to $b=1$ by Abel's theorem) gives the single real integral $S(a,b)=-\frac12\int_0^b\frac1{t(1+t^2)}\log\frac{1+at}{1-at}\,dt$. Splitting $\frac1{t(1+t^2)}=\frac1t-\operatorname{Re}\frac1{t+\ii}$, the first part integrates to $\frac12(\Li_2(-ab)-\Li_2(ab))$, while for $\alpha=\pm a$ the substitution $1+\alpha t=(1-\ii\alpha)(1-u(t))$ with $u(t)\defeq-\frac{\alpha(t+\ii)}{1-\ii\alpha}$ (which stays inside the open unit disc $|u(t)|<1$ for all $t\in[0,b]$ since $\alpha^2b^2<1$) gives
+\[
+\int_0^b\frac{\log(1+\alpha t)}{t+\ii}\,dt=\log(1-\ii\alpha)\log(1-\ii b)-\Li_2\Bigl(-\frac{\alpha(b+\ii)}{1-\ii\alpha}\Bigr)+\Li_2\Bigl(-\frac{\ii\alpha}{1-\ii\alpha}\Bigr).
+\]
+Subtracting $\alpha=-a$ from $\alpha=a$ and taking $\frac12\operatorname{Re}$ cancels the $t=0$ dilogarithms (whose arguments are complex conjugates) and yields the closed form
+\begin{equation}\label{eq:S-dilog}
+\begin{split}
+S(a,b)&=-\arctan a\,\arctan b+\frac12\bigl(\Li_2(-ab)-\Li_2(ab)\bigr)\\
+&\quad+\frac12\operatorname{Re}\!\left[\Li_2\Bigl(\frac{a(b+\ii)}{1+\ii a}\Bigr)-\Li_2\Bigl(\frac{-a(b+\ii)}{1-\ii a}\Bigr)\right],
+\end{split}
+\end{equation}
+in which every argument of $\Li_2$ lies strictly inside the open unit disc. By~\eqref{eq:U2},
+\begin{equation}\label{eq:U2-dilog}
+U_2=\frac4{\pi^2}\Bigl(S\bigl(\sqrt3,\tfrac13\bigr)-S\bigl(\tfrac1{\sqrt3},1\bigr)-S\bigl(\tfrac1{\sqrt2},\sqrt{\tfrac23}\bigr)\Bigr)\approx0.1583183206,
+\end{equation}
+which expresses $\EE[\max(G_1,\dots,G_6)]$ and $\EE[\max(G_1,\dots,G_7)]$ explicitly through classical dilogarithms (Table~\ref{tab:exact}).
 \end{example}
+
+\begin{table}[ht]
+\centering
+\caption{Explicit formulas for $\EE[\max(G_1,\dots,G_n)]$ ($n\le7$) from Theorem~\ref{thm:iid}, with $U_2$ given in closed dilogarithmic form by~\eqref{eq:S-dilog}--\eqref{eq:U2-dilog}.}\label{tab:exact}
+\smallskip
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}clc@{}}
+\toprule
+$n$ & Exact formula for $\EE[\max(G_1,\dots,G_n)]$ & Numerical value \\
+\midrule
+$2$ & $\dfrac{1}{\sqrt\pi}$ & $0.564190$ \\[8pt]
+$3$ & $\dfrac{3}{2\sqrt\pi}$ & $0.846284$ \\[8pt]
+$4$ & $\dfrac{3}{\sqrt\pi}\Bigl(1-\dfrac2\pi\arctan\dfrac1{\sqrt2}\Bigr)$ & $1.029375$ \\[10pt]
+$5$ & $\dfrac{5}{\sqrt\pi}\Bigl(1-\dfrac3\pi\arctan\dfrac1{\sqrt2}\Bigr)$ & $1.162964$ \\[10pt]
+$6$ & $\dfrac{45}{2\sqrt\pi}\Bigl(\dfrac13-\dfrac2\pi\arctan\dfrac1{\sqrt2}+U_2\Bigr)$ & $1.267206$ \\[10pt]
+$7$ & $\dfrac{315}{4\sqrt\pi}\Bigl(\dfrac2{15}-\dfrac4{3\pi}\arctan\dfrac1{\sqrt2}+U_2\Bigr)$ & $1.352178$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 We now turn to dependent Gaussian variables. Let $n\ge2$, and let $(X_1,\dots,X_n)$ be a centered jointly Gaussian vector with an arbitrary covariance matrix. Two variables that are almost surely equal can be replaced by one of them without changing the maximum. We therefore assume that $D_{ij}\defeq\Var(X_i-X_j)>0$ for all $i\ne j$. Let $r$ denote the rank of the covariance matrix of $(X_1-X_n,\dots,X_{n-1}-X_n)$, so that $1\le r\le n-1$, and put $m\defeq r-1$.
 
@@ -330,7 +452,7 @@ and $\mathcal I$ runs over all collections of pairwise disjoint, non-adjacent in
 \end{theorem}
 \end{mainresult}
 
-As in Theorem~\ref{thm:main}, the sum is understood as a limit if the arguments fall on a singularity. The variables in Theorem~\ref{thm:general} are centered. With different means, the cones that appear in the proof become translated polyhedra, which are not invariant under dilations, and the formula does not apply.
+As in Theorem~\ref{thm:main}, the sum is understood as a limit if the arguments fall on a singularity. The variables in Theorem~\ref{thm:general} are centered. With different means, the cones that appear in the proof become translated polyhedra, which are not invariant under dilations, and the formula does not apply. For the same reason, the distribution function $\PP(\max_i X_i\le t)=\PP(X_1\le t,\dots,X_n\le t)$ admits a multiple-polylogarithm formula via Lemma~\ref{lem:cone} and Theorem~\ref{thm:main} at the centered threshold $t=0$, whereas for $t\ne0$ the shifted orthant is no longer a cone (for independent standard variables the distribution is directly $\Phi(t)^n$, and Theorem~\ref{thm:moments} below yields all moments of the maximum in the general dependent setting).
 
 Formula~\eqref{eq:general} is the classical sum over the edges of a polytope, with the external angles expressed by polylogarithms. Write $X_i-X_n=\langle\mathbf a_i,\mathbf G\rangle$ with $\mathbf a_i\in\R^r$ and a standard Gaussian vector $\mathbf G$ in $\R^r$. The pairs in $\mathcal E$ whose inner sum in~\eqref{eq:general} is positive are the edges of the polytope with vertices among $\mathbf a_1,\dots,\mathbf a_n$, the number $\sqrt{D_{ij}}$ is the length of the edge, and the inner sum is the fraction of the hyperplane orthogonal to the edge that is occupied by the normal cone of the edge (Figure~\ref{fig:edges}). The rank $r$, and not the number $n$ of variables, determines the weight.
 
@@ -342,6 +464,24 @@ For $r=2$, the normal cone of an edge is a half-line, so that the inner sum equa
 where $L$ is the perimeter of the convex hull of $\mathbf a_1,\dots,\mathbf a_n$. This extends~\eqref{eq:three}. For $r=3$, the inner sum is the angle of the normal cone divided by $2\pi$. For instance, the six variables $\pm G_1,\pm G_2,\pm G_3$ correspond to the vertices of an octahedron, which has $12$ edges of length $\sqrt2$ whose normal cones have the angle $\arccos\frac13$. Hence
 \[
 \EE[\max(|G_1|,|G_2|,|G_3|)]=12\cdot\frac{\sqrt2}{\sqrt{2\pi}}\cdot\frac{\arccos\frac13}{2\pi}=\frac{6}{\pi^{3/2}}\arccos\frac13\approx1.32639.
+\]
+\end{example}
+
+\begin{example}[Worked correlated case: four-point Brownian motion]\label{ex:brownian4}
+To illustrate Theorem~\ref{thm:general} explicitly when $r=3$ ($m=2$), consider a standard Brownian motion sampled at times $0,1,2,3$: $(X_0,X_1,X_2,X_3)=(0,B_1,B_2,B_3)$, so that $\Cov(X_i,X_j)=\min(i,j)$ and $D_{ij}=|i-j|$. For $m=2$, formula~\eqref{eq:V} together with~\eqref{eq:q1} (and $x_3=\infty$) simplifies to the elementary expression
+\[
+V(0,S_1,S_0)=\frac14\bigl(1+U(0,S_1,S_0,\infty)\bigr)=\frac14\Bigl(1-\frac2\pi\arctan\sqrt{\frac{S_1}{S_0-S_1}}\Bigr).
+\]
+Take unit weights $\lambda_k=1$ for every pair $(i,j)$, so $Z=\sum_{k\notin\{i,j\}}Y_k$. For the pair $(0,1)$ ($D_{01}=1$), conditioning on $X_0=X_1$ sets $B_1=0$, so the remaining differences $(Y_2,Y_3)=(-B_2,-B_3)$ have conditional covariance matrix $\bigl(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\bigr)$ and $S_0=\Var(Y_2+Y_3)=5$.
+\begin{itemize}
+\item For $\sigma=(2,3)$: $\Cov(Y_2,Z)=2>0$, $S_1=\Var(Z\mid Y_2)=5-\frac{2^2}1=1$, $\Cov(Y_3,Z\mid Y_2)=1>0$, so $\eps(2,3)=+1$ and $V(0,1,5)=\frac14(1-\frac2\pi\arctan\frac12)$.
+\item For $\sigma=(3,2)$: $\Cov(Y_3,Z)=3>0$, $S_1=\Var(Z\mid Y_3)=5-\frac{3^2}2=\frac12$, $\Cov(Y_2,Z\mid Y_3)=\frac12>0$, so $\eps(3,2)=+1$ and $V(0,\frac12,5)=\frac14(1-\frac2\pi\arctan\frac13)$.
+\end{itemize}
+Using $\arctan\frac12+\arctan\frac13=\frac\pi4$, the inner sum for $(0,1)$ equals $\frac12-\frac1{2\pi}\cdot\frac\pi4=\frac38$. The same calculation gives $\frac38$ for $(2,3)$ ($D=1$), $\frac14$ for $(0,2)$ and $(1,3)$ ($D=2$; $S_0=\frac32$, $S_1\in\{1,\frac12\}$), $\frac13$ for $(0,3)$ ($D=3$; $S_0=2$, $S_1=\frac12$), and $\frac14$ for $(1,2)$ ($D=1$; $S_0=2$, $S_1=1$). Summing the six edges in~\eqref{eq:general} yields
+\[
+\EE[\max(0,B_1,B_2,B_3)]
+=\frac1{\sqrt{2\pi}}\Bigl(2\cdot\frac38+2\cdot\frac{\sqrt2}4+\frac{\sqrt3}3+\frac14\Bigr)
+=\frac1{\sqrt{2\pi}}\Bigl(1+\frac1{\sqrt2}+\frac1{\sqrt3}\Bigr)\approx0.911367.
 \]
 \end{example}
 
@@ -369,10 +509,12 @@ where $L$ is the perimeter of the convex hull of $\mathbf a_1,\dots,\mathbf a_n$
 \foreach \p in {p1,m1,p2,m2,p3,m3} \fill (\p) circle (1.7pt);
 \node[above=1pt] at (p3) {$\mathbf e_3$}; \node[below=1pt] at (m3) {$-\mathbf e_3$}; \node[right=1pt] at (p2) {$\mathbf e_2$}; \node[left=1pt] at (m2) {$-\mathbf e_2$};
 \node[below left=-2pt] at (p1) {$\mathbf e_1$}; \node[right=1pt, black!65] at (m1) {$-\mathbf e_1$};
+\node[anchor=west, font=\footnotesize, text=seriestwo!85!black] at (-0.65,1.35,1.25) {normal cone ($\arccos\tfrac13$)};
+\node[anchor=west, font=\footnotesize, text=seriesone!90!black] at (-0.35,1.30,0.22) {edge ($\sqrt{D_{ij}}$)};
 \end{scope}
 \node at (8.2,-1.75) {rank $r=3$};
 \end{tikzpicture}
-\caption{The edges and normal cones in Theorem~\ref{thm:general}. Left: six variables whose differences have rank $2$. Only the five edges of the convex hull contribute, and the normal cone of an edge is a half-line (arrow). The point $\mathbf a_6$ does not contribute. Right: the variables $\pm G_1,\pm G_2,\pm G_3$. The normal cone of the thick edge between $\mathbf e_2$ and $\mathbf e_3$ is the shaded sector, with angle $\arccos\frac13$.}\label{fig:edges}
+\caption{The edges and normal cones in Theorem~\ref{thm:general}. Left: six variables whose differences have rank $2$. Only the five edges of the convex hull contribute, and the normal cone of an edge is a half-line (arrow). The point $\mathbf a_6$ does not contribute. Right: the variables $\pm G_1,\pm G_2,\pm G_3$. The normal cone of the thick edge (of length $\sqrt{D_{ij}}=\sqrt2$) between $\mathbf e_2$ and $\mathbf e_3$ is the shaded sector, with angle $\arccos\frac13$.}\label{fig:edges}
 \end{figure}
 
 Suppose that $\Var X_i>0$ for all $i$ and that $X_i\ne\pm X_j$ with positive probability for all $i\ne j$. If the vector $(X_1,\dots,X_n)$ has rank $r_0\ge1$, then the differences of the $2n$ variables $\pm X_1,\dots,\pm X_n$ also have rank $r_0$, because $X_i-(-X_i)=2X_i$. Theorem~\ref{thm:general} therefore gives $\EE[\max(|X_1|,\dots,|X_n|)]$ with polylogarithms of weight at most $\lfloor(r_0-1)/2\rfloor$.
@@ -389,6 +531,12 @@ where the sum ranges over all integers $0<k_1<\dots<k_{m-1}$ satisfying $k_i\equ
 r_i=\frac{i(i+3)}{(i+1)(i+2)}.
 \]
 \end{proposition}
+
+For instance, when $n=4$ ($m=2$, $r_1=\frac23$, $\kappa_2=(2\pi)^{-1}$), Proposition~\ref{prop:series} yields the geometrically convergent positive series
+\[
+\EE[\max(G_1,\dots,G_4)]=\frac{2\sqrt2}{\pi^{3/2}}\sum_{r=0}^\infty\frac{(2r)!!}{(2r+1)!!}\Bigl(\frac23\Bigr)^r,
+\]
+whose partial sums approach $1.029375\dots$ monotonically from below.
 
 \begin{remark}[Numerical behavior outside $\mathcal D$]\label{rem:singular-domain}
 For independent standard Gaussian variables, the configuration $(0,1,\dots,2q,2q+2)$ lies strictly inside $\mathcal D$ for $q=1$ ($n=4,5$), on the boundary $\partial\mathcal D$ for $q=2$ ($n=6,7$), and strictly outside $\overline{\mathcal D}$ for every $q\ge3$ (i.e., $n\ge8$; already at $q=3$ one has $C(0,3,4,7)=\frac{3\cdot4}{1\cdot8}=\frac32>1$). Thus, for $n\ge8$, the quadrangulation series~\eqref{eq:main} diverges and requires analytic continuation. More generally, the series converges absolutely only on $\mathcal D$. If $c(0,a,b,2q+1)\ge1$ for some odd $a<b$ with $b$ even, take a quadrangulation with this root, fix admissible labels of the other quadrilaterals, and let the label $K$ of the root tend to infinity. The terms are of the order of $c(0,a,b,2q+1)^{K/2}/K$ in absolute value, and their sum is infinite. The number of quadrangulations $\frac1{2q+1}\binom{3q}q$ also grows rapidly. By contrast, Proposition~\ref{prop:series} expresses $V(x_0,\dots,x_m)$ as a convergent series of positive terms for all $x_0<\dots<x_m$, which makes it simpler for direct numerical evaluation outside $\mathcal D$.
@@ -651,7 +799,7 @@ By Plackett's identity~\cite{Plackett1954} applied to the orthant decomposition 
 Finally, as $x_0\uparrow x_1$ we have $\Var N_1=1/[01]\to\infty$, so $\PP(|N_1|\le|N_2|)\to0$ and hence $\sgn(N_1-N_2)-\sgn N_1\to0$ in probability. Since $N_1$ is symmetric and independent of $N_2,\dots,N_{2q+1}$, dominated convergence gives $U(x_0,\dots,x_{2q+1})\to\EE[\sgn N_1]\,\EE[\prod_{i=2}^{2q}\sgn Z_i]=0$.
 \end{proof}
 
-Let $F(x_0,\dots,x_{2q+1})$ denote the double sum in~\eqref{eq:main}, with the convention $F\defeq1$ for two points ($q=0$). For a quadrangulation $Q$ and $v\in Q$, put $y_v\defeq\ii\,c_v^{\eps_v/2}$. We refer to the edges $\{v_0,v_1\}$, $\{v_1,v_2\}$, and $\{v_2,v_3\}$ of $v$ as its first, second, and third sides, respectively. Because the vertices of $v$ alternate in parity, a child attached along the first or third side of $v$ has the same parity as $v$, whereas a child attached along the second side has the opposite parity.
+Let $F(x_0,\dots,x_{2q+1})$ denote the double sum in~\eqref{eq:main}, with the convention $F\defeq1$ for two points ($q=0$). For a quadrangulation $Q$ and $v\in Q$, put $y_v\defeq\ii\,c_v^{\eps_v/2}$. Since every label $k_v$ is odd, we have $\eps_v\frac{(-1)^{(k_v+1)/2}}{k_v}c_v^{\eps_v k_v/2}=\frac{\ii\,\eps_v}{k_v}y_v^{k_v}$, so that $F=\sum_Q\sum_k\prod_{v\in Q}\frac{\ii\,\eps_v}{k_v}y_v^{k_v}$. We refer to the edges $\{v_0,v_1\}$, $\{v_1,v_2\}$, and $\{v_2,v_3\}$ of $v$ as its first, second, and third sides, respectively. Because the vertices of $v$ alternate in parity, a child attached along the first or third side of $v$ has the same parity as $v$, whereas a child attached along the second side has the opposite parity.
 
 \begin{lemma}\label{lem:convergence}
 Let $H$ be a union of quadrilaterals of $Q$ forming a convex subpolygon with vertices $j_0<\dots<j_{2p+1}$, where $j_0$ is even. Then
