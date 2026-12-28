@@ -3,8 +3,8 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[english]{babel}
-\usepackage{lmodern,microtype}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{lmodern,microtype,graphicx}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{xcolor,framed}
 \usepackage{tikz}
@@ -73,18 +73,9 @@
 \maketitle
 
 \begin{abstract}
-We establish explicit formulas for the expected maximum $\EE[\max(X_1,\dots,X_n)]$---and for all moments of all order statistics---of $n$ centered, jointly Gaussian variables with an arbitrary covariance matrix. For independent standard Gaussian variables $G_1,\dots,G_n$, classical elementary formulas stop at $n=5$; we prove for every $n\ge2$ the binomial expansion
-\[
-\EE[\max(G_1,\dots,G_n)]=\frac1{\sqrt\pi}\sum_{k=1}^{\lfloor n/2\rfloor}\Bigl(\binom{n}{2k}+\ind{\{n=2k\}}\Bigr)C_k,
-\]
-with $C_1=\frac12$, $C_2=-\frac3\pi\arctan\frac1{\sqrt2}$, and, as the first non-elementary closed forms ($n=6,7$),
-\begin{align*}
-\EE[\max(G_1,\dots,G_6)]&=\frac{45}{2\sqrt\pi}\Bigl(\frac13-\frac2\pi\arctan\frac1{\sqrt2}+U_2\Bigr),\\
-\EE[\max(G_1,\dots,G_7)]&=\frac{315}{4\sqrt\pi}\Bigl(\frac2{15}-\frac4{3\pi}\arctan\frac1{\sqrt2}+U_2\Bigr),
-\end{align*}
-where $U_2$ is evaluated explicitly by the classical dilogarithm $\Li_2$. More generally, each $C_k$ is given by multiple polylogarithms of \emph{weight} $k-1$ (the number of nested integrations: $1$ for $\log$ and $\arctan$, $2$ for $\Li_2$). For correlated variables whose differences have covariance rank $r\le n-1$, the weight is at most $\lfloor(r-1)/2\rfloor$ for the expected maximum (and $\lfloor r/2\rfloor$ for even moments), so low-rank factor models admit simple exact formulas for arbitrarily large $n$ (for example, $L/(2\sqrt{2\pi})$ for any $n$ variables of rank $2$, where $L$ is the perimeter of the convex hull, and $\frac{n\sin(\pi/n)}{\sqrt{2\pi}}\to\sqrt{\pi/2}$ on the unit circle). Conversely, in full rank $r=n-1$, we prove that no formula of smaller weight exists in general.
+Let $X_1,\dots,X_n$ be centered, jointly Gaussian variables, and let $r$ be the covariance rank of their differences. We express the expected maximum as a finite combination of multiple polylogarithms of weight at most $\lfloor(r-1)/2\rfloor$ when $r\ge1$. For independent standard Gaussian variables, the mean has a binomial expansion whose coefficients are independent of $n$. The cases $n=6$ and $n=7$ reduce to classical dilogarithms.
 
-Our main tool is an elementary, self-contained quadrangulation formula (the spherical counterpart of Rudenko's hyperbolic volume formula) expressing $\EE[\prod_{i=1}^{2q}\sgn(N_i-N_{i+1})]$ as a manifestly real sum over polygon dissections. For large full-rank $n$, where the exact formula grows rapidly in weight and number of terms, we complement it with an always-convergent positive-term series for direct computation and with sharp large-$n$ asymptotics, including $\EE[\max(G_1,\dots,G_n)]=\sqrt{2\log n}-\frac{\log(4\pi\log n)-2\gamma}{2\sqrt{2\log n}}+o((\log n)^{-1/2})$, comparing every regime graphically across independent, correlated, and low-rank structures.
+The main identity evaluates a product of signs of consecutive differences of independent Gaussian variables. Its terms are indexed by quadrangulations of a polygon. We determine the domain of absolute convergence and give a common contour that defines each term at every ordered real configuration. The same identity yields moments and product moments of Gaussian order statistics, including singular covariance matrices. For an individual order statistic, a monodromy argument proves that the weight bound is optimal as a function of the covariance matrix, apart from the odd moments of an odd-sample median.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Expected maximum, Gaussian vector, order statistics, variance of the maximum, orthant probability, multiple polylogarithm, orthoscheme, Schl\"afli function, cross-ratio.
@@ -104,44 +95,36 @@ For $n$ independent standard Gaussian variables $G_1,\dots,G_n$, classical eleme
 \EE[\max(G_1,\dots,G_4)]=\frac3{\sqrt\pi}\Bigl(1-\frac2\pi\arctan\frac1{\sqrt2}\Bigr),\qquad
 \EE[\max(G_1,\dots,G_5)]=\frac5{\sqrt\pi}\Bigl(1-\frac3\pi\arctan\frac1{\sqrt2}\Bigr),
 \]
-whereas no elementary formula is available from $n=6$ onward.
+We are aware of no elementary formula for the independent case at $n=6$ or $n=7$.
 
-\paragraph{What this paper establishes.}
-We give explicit formulas for $\EE[\max(X_1,\dots,X_n)]$ and for all moments of all order statistics, for every $n\ge2$ and every covariance matrix, and we determine the exact analytical complexity required. Concretely, our main results take the following forms:
-\begin{itemize}
-\item \emph{Independent variables for every $n\ge2$ (Theorem~\ref{thm:iid} and Example~\ref{ex:hexagon}).} The expected maximum admits the finite binomial expansion
-\[
-\EE[\max(G_1,\dots,G_n)]=\frac1{\sqrt\pi}\sum_{k=1}^{\lfloor n/2\rfloor}\Bigl(\binom{n}{2k}+\ind{\{n=2k\}}\Bigr)\,C_k,
-\]
-where the constants $C_k\defeq\frac{(2k)!}{4^k}U_{k-1}$ do not depend on $n$: each pair of sizes $n=2k,2k+1$ introduces one new constant of \emph{weight} $k-1$ (the number of iterated integrations: weight~$1$ for $\log$ and $\arctan$, weight~$2$ for the dilogarithm $\Li_2(z)=-\int_0^z\log(1-s)\,ds/s$). The first two constants are elementary, $C_1=\frac12$ and $C_2=-\frac3\pi\arctan\frac1{\sqrt2}$. At $n=6$ and $n=7$, the new constant $C_3=\frac{45}4 U_2$ reduces explicitly to classical dilogarithms $\Li_2$ (equations~\eqref{eq:S-dilog}--\eqref{eq:U2-dilog}), giving
+The first two cases beyond this list give a sense of the formulas:
 \begin{align*}
 \EE[\max(G_1,\dots,G_6)]&=\frac{45}{2\sqrt\pi}\Bigl(\frac13-\frac2\pi\arctan\frac1{\sqrt2}+U_2\Bigr),\\
 \EE[\max(G_1,\dots,G_7)]&=\frac{315}{4\sqrt\pi}\Bigl(\frac2{15}-\frac4{3\pi}\arctan\frac1{\sqrt2}+U_2\Bigr).
 \end{align*}
-\item \emph{Arbitrary covariance matrices and low-rank large-$n$ models (Theorem~\ref{thm:general}).} For any centered Gaussian vector $(X_1,\dots,X_n)$ whose differences $X_i-X_n$ have covariance rank $r\le n-1$, $\EE[\max(X_1,\dots,X_n)]$ is an explicit finite combination of the pairwise $L^2$ distances $\sqrt{\Var(X_i-X_j)}$ multiplied by polynomials in multiple polylogarithms of total weight at most $\lfloor(r-1)/2\rfloor$. Crucially, the weight depends on the rank $r$, not on $n$: even for arbitrarily large $n$, a low-rank factor model with $r\in\{2,3\}$ has an elementary closed form (Example~\ref{ex:rank}), and $r\in\{4,5\}$ requires only classical dilogarithms.
-\item \emph{All moments of order statistics and optimality of the weight (Theorems~\ref{thm:moments} and~\ref{thm:optimal}).} The same framework yields all moments and product moments $\EE[X_{(k_1)}\cdots X_{(k_p)}]$ (in particular, $\Var[\max(X_1,\dots,X_n)]$), with weight at most $\lfloor r/2\rfloor$ for even $p$ and $\lfloor(r-1)/2\rfloor$ for odd $p$. Moreover, in full rank $r=n-1$, no simpler exact formula exists in general: as a function of the covariance matrix, $\EE[X_{(k)}^p]$ cannot be written with weight smaller than $\lfloor(n-1)/2\rfloor$ ($p$ even) or $\lfloor n/2\rfloor-1$ ($p$ odd) on any open set, except when the moment vanishes by symmetry. In particular, for large full-rank $n$, higher-weight multiple polylogarithms are unavoidable, and direct numerical evaluation is best carried out via the always-convergent positive-term series of Proposition~\ref{prop:series}.
-\end{itemize}
+The constant $U_2$ is a signed Gaussian expectation, evaluated in classical dilogarithms in Example~\ref{ex:hexagon}. Theorem~\ref{thm:iid} gives a binomial expansion for every $n$ in which each pair of sample sizes $2k,2k+1$ introduces one coefficient represented by polylogarithms of weight $k-1$. The weight counts the number of integrations in an iterated integral: logarithms and arctangents have weight~$1$, and the dilogarithm has weight~$2$.
+
+For general centered Gaussian vectors, the expected maximum depends on the pairwise distances $\sqrt{\Var(X_i-X_j)}$. Theorem~\ref{thm:general} expresses it as a sum over the edges of a polytope, with coefficients of weight at most $\lfloor(r-1)/2\rfloor$, where $r$ is the rank of the differences. For example, at rank two the formula is $L/(2\sqrt{2\pi})$, where $L$ is the perimeter of that polytope. Theorem~\ref{thm:moments} gives all order-statistic product moments, with respective weight bounds $\lfloor r/2\rfloor$ and $\lfloor(r-1)/2\rfloor$ in even and odd degree. Theorem~\ref{thm:optimal} gives a matching lower bound for moments of a single order statistic on open sets of covariance matrices, with the symmetry exception for odd moments of the median. That lower bound concerns functions of the covariance and leaves open the simplification of individual constants such as $U_2$.
 
 \paragraph{Method and related work.}
 Afonja~\cite{Afonja1972} reduced the expected maximum of affinely independent centered Gaussian variables to $(n-2)$-dimensional orthant probabilities; more generally, Sudakov's formula expresses $\EE[\max_i\langle\mathbf a_i,\mathbf G\rangle]$ as a sum over the edges of the convex hull of $\mathbf a_1,\dots,\mathbf a_n$ weighted by their external angles~\cite[Eqs.~(16)--(17)]{KabluchkoZaporozhets2017} (see also~\cite{KLZ2017,KabluchkoZaporozhets2020}). Geometrically, an $m$-dimensional Gaussian orthant probability is the normalized volume of a spherical $(m-1)$-simplex in $S^{m-1}$, which can be dissected into \emph{spherical orthoschemes}~\cite{Abrahamson1964,MiwaHayterKuriki2003} (simplices whose non-consecutive facets are orthogonal). For $n\le5$, $m\le3$ gives circular arcs or spherical triangles (weight~$1$); from $n=6$ onward, $m\ge4$ enters the higher-dimensional Schl\"afli volume function, expressed by dilogarithms in $S^3$ by Coxeter~\cite{Coxeter1935}, as an iterated integral by Aomoto~\cite{Aomoto1977}, and linked to multiple polylogarithms by Goncharov~\cite{Goncharov1999} and Rudenko~\cite{Rudenko2023} (in the hyperbolic setting). Higher moments of normal order statistics were previously studied in small samples or via hyperspherical contents in~\cite{Jones1948,Godwin1949,Ruben1954,BoseGupta1959}.
 
-Our contribution starts from a self-contained, elementary proof of a spherical quadrangulation formula (Theorem~\ref{thm:main}) for the signed orthant expectations $U(x_0,\dots,x_{2q+1})$ of independent Gaussian variables with arbitrary variances, combining Plackett's differential identity~\cite{Plackett1954} with a rational-function cancellation across polygon dissections. Unlike~\cite{Rudenko2023}, we work directly in the spherical Gaussian setting, identify the exact domain $\mathcal D$ of absolute convergence, and connect the expansion to Gaussian maxima, arbitrary (possibly singular) covariance matrices, all order-statistic moments, and sharp lower bounds on the weight. Table~\ref{tab:known} summarizes the comparison with earlier results.
+Our contribution starts from a self-contained proof of a quadrangulation formula (Theorem~\ref{thm:main}) for signed Gaussian orthant expectations $U(x_0,\dots,x_{2q+1})$. It combines Plackett's differential identity~\cite{Plackett1954} with a cancellation across polygon dissections. The proof gives the exact domain $\mathcal D$ of absolute convergence and a common contour that defines each term at every ordered real configuration. The Gaussian applications use this same formula for the expected maximum, arbitrary covariance matrices including singular ones, and product moments of order statistics. Table~\ref{tab:known} summarizes the comparison with earlier results.
 
 \begin{table}[ht]
 \centering\small
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}p{4.1cm}p{5.6cm}p{5.4cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}*{2}{>{\raggedright\arraybackslash}p{5.8cm}}@{}}
 \toprule
-Variables & Earlier results cited above & This paper\\
+Question & Earlier results & This paper\\
 \midrule
-independent, $n\le5$ & elementary formulas for the expected maximum & recovered (Example~\ref{ex:hexagon})\\
-independent, $n\ge6$ & reduction to orthant probabilities~\cite{Afonja1972} & explicit formula of weight $\lfloor n/2\rfloor-1$ (Theorem~\ref{thm:iid})\\
-dependent, affinely independent components & reduction to orthant probabilities~\cite{Afonja1972} & explicit formula of weight $\lfloor n/2\rfloor-1$, which is optimal (Theorems~\ref{thm:general} and~\ref{thm:optimal})\\
-dependent, differences of rank $r<n-1$ & sum over the edges of a polytope, with external angles~\cite{KabluchkoZaporozhets2017} & explicit formula of weight $\lfloor(r-1)/2\rfloor$ (Theorem~\ref{thm:general})\\
-moments of order statistics & independent variables, small samples~\cite{Jones1948,Godwin1949,BoseGupta1959}, or contents of spherical simplices~\cite{Ruben1954} & every order, every covariance matrix (Theorem~\ref{thm:moments})\\
+Orthoscheme calculations & Spherical Schl\"afli integrals~\cite{Aomoto1977} and quadrangulations for projective orthoschemes with a hyperbolic volume formula~\cite{Rudenko2023} & Direct quadrangulation identity for $U$, exact absolute-convergence domain, and one contour for all real configurations (Theorem~\ref{thm:main})\\\addlinespace[2pt]
+Gaussian expected maximum & Orthant reduction~\cite{Afonja1972} and edge-angle formula for Gaussian mean width~\cite{KabluchkoZaporozhets2017} & Binomial expansion in the i.i.d.\ case and explicit polylogarithmic edge angles of weight at most $\lfloor(r-1)/2\rfloor$ (Theorems~\ref{thm:iid} and~\ref{thm:general})\\\addlinespace[2pt]
+Order-statistic moments & Normal samples and spherical simplex contents~\cite{Ruben1954,BoseGupta1959} & Product moments for all centered Gaussian covariances and a sharp weight bound for single-statistic moments as functions of the full covariance (Theorems~\ref{thm:moments} and~\ref{thm:optimal})\\\addlinespace[2pt]
+Elliptical models & The radial representation~\cite{CambanisHuangSimons1981} and maximum moments for the multivariate Student law~\cite{Afonja1972} & Transfer of the Gaussian product-moment formulas to arbitrary integrable radial laws via~\eqref{eq:radial}\\
 \bottomrule
 \end{tabular}
-\caption{Results on the expected maximum and on the moments of the order statistics of $n$ centered Gaussian variables. The weight $1$ corresponds to arctangents and logarithms, and the weight $2$ to dilogarithms.}\label{tab:known}
+\caption{Earlier ingredients and the results they support in this paper. The weight lower bound applies to functions on open sets of covariance matrices.}\label{tab:known}
 \end{table}
 
 \subsection{Quadrangulations and ordered Gaussian variables}
@@ -222,7 +205,7 @@ For every $(x_0,\dots,x_{2q+1})\in\mathcal D$,
 \begin{equation}\label{eq:main}
 U(x_0,\dots,x_{2q+1})=\Bigl(\frac2\pi\Bigr)^q\sum_Q\ \sum_{k}\ \prod_{v\in Q}\eps_v\,\frac{(-1)^{(k_v+1)/2}}{k_v}\,c_v^{\eps_v k_v/2},
 \end{equation}
-where $Q$ runs over all quadrangulations of $P$ and $k$ over all admissible labelings of $Q$. The series converges absolutely, and every factor is manifestly real. For all other tuples $x_0<\dots<x_{2q+1}\le\infty$, formula~\eqref{eq:main} remains valid if the inner sum over $k$ is replaced for each $Q$ by its analytic continuation along a common path starting in $\mathcal D$, staying within a small complex neighborhood of the real configurations, and avoiding the singularities. If the endpoint of the path is a singularity of some of these continuations, the sum over $Q$ is understood as its limit at this point, and this limit exists.
+where $Q$ runs over all quadrangulations of $P$ and $k$ over all admissible labelings of $Q$. The series converges absolutely, and its summands are real. At every ordered real configuration, each quadrangulation term is a finite linear combination of convergent iterated integrals of weight $q$ along the contour in~\eqref{eq:quad-contour}. These values extend the series on $\mathcal D$, and their sum, with the same prefactor, equals $U$.
 \end{theorem}
 \end{mainresult}
 
@@ -236,6 +219,21 @@ For integers $n_1,\dots,n_d\ge1$ and complex arguments $z_1,\dots,z_d$ satisfyin
 \end{definition}
 
 For a fixed quadrangulation $Q$, partitioning the admissible labelings according to the weak total order (strict inequalities and equalities) among the labels $(k_v)_{v\in Q}$ turns the tree constraints into nested sums with strict inequalities, while restricting each index to odd integers is effected by averaging over signs $\pm$ of the corresponding arguments (since $\frac12(z^m-(-z)^m)$ selects odd $m$). Consequently, each sum over $k$ in~\eqref{eq:main} is $\pm\ii^q$ times a finite $\mathbb Q$-linear combination of multiple polylogarithms of weight $q$ and depth at most $q$, evaluated at products of the numbers $\pm\ii\,c_v^{\eps_v/2}$.
+
+\paragraph{A contour for all ordered configurations.}
+Group the quadrilaterals of a fixed $Q$ by their equal labels, in order of increasing label. In an admissible ordered partition let $n_j$ be the size of group $j$ and let $z_j$ be the product of its factors $\ii c_v^{\eps_v/2}$, multiplied by one of the two signs from the odd-index projection. For each such choice the corresponding polylogarithm can be written as $(-1)^d$ times the iterated integral
+\begin{equation}\label{eq:quad-contour}
+G_\gamma(0^{n_d-1},a_d,\dots,0^{n_1-1},a_1),\qquad
+a_j=(z_j\cdots z_d)^{-1},\qquad
+\gamma:\ 0\longrightarrow (1+\ii)/2\longrightarrow 1 .
+\end{equation}
+Here $G_\gamma(b_1,\dots,b_q)$ integrates $\prod_{j=1}^q dt_j/(t_j-b_j)$ over points on $\gamma$ ordered with $t_1$ nearest its end and $t_q$ nearest its start. The formula follows by expanding the kernels on the straight segment when the suffix products have modulus less than one, with the convention of Definition~\ref{def:mpl} (see also~\cite[Section 2]{DuhrGanglRhodes2012}). The contour in~\eqref{eq:quad-contour} gives the same value there. At a real configuration every nonzero letter is real or purely imaginary. The first letter is $0$ or the reciprocal of the signed argument of the root alone, which is purely imaginary. The last letter is nonzero. These endpoint conditions allow us to use the contour even when an inner letter equals $1$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../assets/quadrangulation-contour.pdf}
+\caption{An inner letter for the subpolygon $H=(0,1,2,7,8,9)$ as the configuration moves along $(x_0,1,2,\ldots,8,10)$. The positive letter $a=C(H)^{-1/2}$ lies inside the real segment at $x_0=-1$ and reaches $1$ at the i.i.d.\ configuration for $n=10$. The contour passes above a pole inside the segment. When the inner pole reaches $1$, the outer kernel stays bounded and the integral remains convergent.}\label{fig:contour}
+\end{figure}
 
 \begin{example}[Weight $q=1$: a single quadrilateral]\label{ex:q1}
 For $q=1$, the polygon $P$ is the quadrilateral $0123$, which has a single quadrangulation consisting solely of the even root $v=0123$ ($\eps_v=1$). Its cross-ratio is
@@ -367,12 +365,12 @@ U(0,1,2,4)=-\frac2\pi\arctan\frac1{\sqrt2}.
 \end{figure}
 
 \begin{remark}[Relation to Rudenko's hyperbolic formula]\label{rem:rudenko}
-Rudenko~\cite{Rudenko2023} proved a quadrangulation formula for volumes of hyperbolic orthoschemes, involving alternating multiple polylogarithms at square roots of cross-ratios, together with a stronger equality of framed mixed Hodge--Tate structures. Formula~\eqref{eq:main} is the spherical counterpart for the function $U$, which is a signed combination of spherical orthoscheme volumes. We do not use the results of~\cite{Rudenko2023}: the contribution of Theorem~\ref{thm:main} is a self-contained, elementary proof directly in the spherical setting that identifies the exact domain $\mathcal D$ of absolute convergence (Remark~\ref{rem:singular-domain}) and connects the quadrangulation expansion directly to Gaussian order statistics and expected maxima.
+Rudenko~\cite{Rudenko2023} develops the quadrangulation formula for projective orthoschemes and derives the hyperbolic volume formula via periods. The signed square roots of cross-ratios and the quadrangulation indexing in~\eqref{eq:main} have this precedent. Here $U$ is a signed combination of spherical orthoscheme volumes. Theorem~\ref{thm:main} supplies a direct Gaussian proof, an exact series convergence criterion, and the contour prescription in Figure~\ref{fig:contour}. The proof uses Gaussian conditioning and a combinatorial cancellation.
 \end{remark}
 
 \subsection{Expected maxima of Gaussian vectors}
 
-For independent standard Gaussian variables, only the values of $U$ at the integer configurations $(0,1,\dots,2q,2q+2)$ arise. Set $U_0\defeq1$, and for $q\ge1$ define
+Write $\Phi$ and $\varphi$ for the standard Gaussian distribution function and density. For independent standard Gaussian variables, only the values of $U$ at the integer configurations $(0,1,\dots,2q,2q+2)$ arise. Set $U_0\defeq1$, and for $q\ge1$ define
 \begin{equation}\label{eq:Uq}
 U_q\defeq U(0,1,\dots,2q,2q+2),\qquad w_0\defeq1,\qquad w_N\defeq\frac{2^{N-1}}{N!}\quad(N\ge1).
 \end{equation}
@@ -383,22 +381,24 @@ For every $n\ge2$ and independent standard Gaussian variables $G_1,\dots,G_n$,
 \begin{equation}\label{eq:iid}
 \EE[\max(G_1,\dots,G_n)]=\frac{n!}{2^{n-1}\sqrt\pi}\sum_{q=0}^{\lfloor n/2\rfloor-1}w_{n-2-2q}\,U_q.
 \end{equation}
-In particular, $\EE[\max(G_1,\dots,G_n)]$ equals $1/\sqrt\pi$ times a finite $\mathbb Q(\ii)[1/\pi]$-linear combination of multiple polylogarithms of weight at most $\lfloor n/2\rfloor-1$, whose arguments are, up to factors $\pm1$ and $\pm\ii$, square roots of positive rational numbers. For points outside $\mathcal D$, these polylogarithms are understood via the analytic continuations in Theorem~\ref{thm:main}, including the limit at a singular endpoint. For $n\ge10$, some terms have such a singularity. In this case, $\EE[\max(G_1,\dots,G_n)]$ is a limit of combinations of this form.
+Equivalently,
+\begin{equation}\label{eq:binomial}
+\EE[\max(G_1,\dots,G_n)]=\frac1{\sqrt\pi}\sum_{k=1}^{\lfloor n/2\rfloor}
+\Bigl(\binom n{2k}+\ind{\{n=2k\}}\Bigr)C_k,\qquad
+C_k\defeq\frac{(2k)!}{4^k}U_{k-1}.
+\end{equation}
+This is $1/\sqrt\pi$ times a finite $\mathbb Q(\ii)[1/\pi]$-linear combination of multiple polylogarithms of weight at most $\lfloor n/2\rfloor-1$, with arguments given by square roots of positive rational numbers times $\pm1$ or $\pm\ii$. Outside $\mathcal D$ the contour in~\eqref{eq:quad-contour} specifies the values. For example, at $(0,1,\dots,8,10)$ the subpolygon $0,1,2,7,8,9$ has $C(H)=1$, so an inner letter can equal $1$.
 \end{theorem}
 \end{mainresult}
 
 \begin{example}[Small $n$, the hexagon $q=2$, and explicit dilogarithms]\label{ex:hexagon}
-Multiplying out the weights $w_N$ in~\eqref{eq:iid} gives the equivalent binomial form
-\[
-\EE[\max(G_1,\dots,G_n)]=\frac1{\sqrt\pi}\sum_{k=1}^{\lfloor n/2\rfloor}\Bigl(\binom{n}{2k}+\ind{\{n=2k\}}\Bigr)\,C_k,\qquad C_k\defeq\frac{(2k)!}{4^k}\,U_{k-1},
-\]
-so each pair of sample sizes $n=2k,2k+1$ introduces exactly one new constant $C_k$ (with $C_1=\frac12$, $C_2=-\frac3\pi\arctan\frac1{\sqrt2}$, and $C_3=\frac{45}4 U_2$). Substituting $U_0=1$ and $U_1=-\frac2\pi\arctan\frac1{\sqrt2}$ (from Example~\ref{ex:q1}) recovers the classical elementary formulas for $n\le5$ (summarized in Table~\ref{tab:exact}).
+In~\eqref{eq:binomial}, the first three constants are $C_1=\frac12$, $C_2=-\frac3\pi\arctan\frac1{\sqrt2}$, and $C_3=\frac{45}4 U_2$. Substituting $U_0=1$ and $U_1=-\frac2\pi\arctan\frac1{\sqrt2}$ (from Example~\ref{ex:q1}) recovers the classical elementary formulas for $n\le5$ (summarized in Table~\ref{tab:exact}).
 
 The first constant of weight~$2$ is $U_2=U(0,1,2,3,4,6)$, corresponding to the three quadrangulations of the hexagon in Figure~\ref{fig:hexagon}. Labeling the even root by an odd integer $l$ and its child by an odd integer $k$, the admissibility rule~\eqref{eq:admissible} imposes $k\le l$ in all three cases. (For $q\ge3$, an odd quadrilateral such as $1234$ can itself have children, which are then subject to the strict inequality in~\eqref{eq:admissible}.) Since $(-1)^{(k+1)/2}(-1)^{(l+1)/2}=-(-1)^{(k+l)/2}$, reading the three panels of Figure~\ref{fig:hexagon} gives directly
 \begin{equation}\label{eq:U2}
 U_2=\frac4{\pi^2}\sum_{l}\ \sum_{k\le l}\frac{(-1)^{(k+l)/2}}{k\,l}\Bigl(3^{k/2-l}-3^{-k/2}-\bigl(\tfrac23\bigr)^{l/2}2^{-k/2}\Bigr),
 \end{equation}
-where $k$ and $l$ range over the odd positive integers. The configuration $(0,1,2,3,4,6)$ lies on $\partial\mathcal D$ because $c_{0345}=1$, and the outer sum over $l$ of the middle term $-3^{-k/2}$ converges conditionally (justified via Abel's theorem in the proof of Theorem~\ref{thm:iid}).
+where $k$ and $l$ range over the odd positive integers. The configuration $(0,1,2,3,4,6)$ lies on $\partial\mathcal D$ because $c_{0345}=1$, and the outer sum over $l$ of the term $-3^{-k/2}$ converges conditionally (justified via Abel's theorem in the proof of Theorem~\ref{thm:iid}).
 
 In weight~$2$, every hexagon double sum reduces explicitly to the classical single-variable dilogarithm $\Li_2$. Indeed, for any $a,b>0$ with $b\le1$ and $ab<1$, set
 \[
@@ -458,7 +458,7 @@ Let $\mathcal E$ be the set of all pairs $i<j$ such that no variable $X_k$ is al
 S_l\defeq\Var(Z\mid Y_{\sigma_1},\dots,Y_{\sigma_l}),\qquad
 \eps(\sigma)\defeq\prod_{l=1}^m\sgn\Cov(Y_{\sigma_l},Z\mid Y_{\sigma_1},\dots,Y_{\sigma_{l-1}}).
 \end{equation}
-We say that $\sigma$ is \emph{reduced} if the following holds for every $1\le l\le m$: the conditional variance of $Y_{\sigma_l}$ given $Y_{\sigma_1},\dots,Y_{\sigma_{l-1}}$ is positive, and no $Y_k$ with $k<\sigma_l$ and positive conditional variance has conditional correlation $1$ with $Y_{\sigma_l}$. Let $\mathcal S_{ij}$ be the set of all reduced sequences. If $\sigma$ is reduced, then $S_m=0$. These quantities have a geometric meaning. The event that all $Y_k$ are positive corresponds to a cone, and $Z$ corresponds to a fixed vector $\mathbf o$. This vector is projected successively onto the hyperplanes that correspond to $Y_{\sigma_1}=0$, $Y_{\sigma_2}=0$, and so on, and $S_l$ is the squared length of its $l$th projection. The successive projections span an orthoscheme cone, and $\eps(\sigma)$ is the sign with which this cone is counted (Lemma~\ref{lem:cone}). All quantities in~\eqref{eq:S} are explicit rational functions of the covariances of $(X_1,\dots,X_n)$.
+We say that $\sigma$ is \emph{reduced} if the following holds for every $1\le l\le m$: the conditional variance of $Y_{\sigma_l}$ given $Y_{\sigma_1},\dots,Y_{\sigma_{l-1}}$ is positive, and no $Y_k$ with $k<\sigma_l$ and positive conditional variance has conditional correlation $1$ with $Y_{\sigma_l}$. Let $\mathcal S_{ij}$ be the set of all reduced sequences. If $\sigma$ is reduced, then $S_m=0$. The event that all $Y_k$ are positive corresponds to a cone, and $Z$ corresponds to a fixed vector $\mathbf o$. This vector is projected successively onto the hyperplanes that correspond to $Y_{\sigma_1}=0$, $Y_{\sigma_2}=0$, and so on, and $S_l$ is the squared length of its $l$th projection. The successive projections span an orthoscheme cone, and $\eps(\sigma)$ is the sign with which this cone is counted (Lemma~\ref{lem:cone}). All quantities in~\eqref{eq:S} are explicit rational functions of the covariances of $(X_1,\dots,X_n)$.
 
 If the covariance matrix of $(X_1-X_n,\dots,X_{n-1}-X_n)$ is nonsingular, then $r=n-1$, the set $\mathcal E$ contains all pairs $i<j$, and $\mathcal S_{ij}$ is the set of all $(n-2)!$ orderings of $\{1,\dots,n\}\setminus\{i,j\}$.
 
@@ -472,11 +472,11 @@ where the inner sum equals $1$ if $m=0$, and where for $x_0<\dots<x_m$ and $x_{m
 \begin{equation}\label{eq:V}
 V(x_0,\dots,x_m)\defeq2^{-m}\sum_{\mathcal I}\ \prod_{\{a+1,\dots,a+2q\}\in\mathcal I}U(x_a,x_{a+1},\dots,x_{a+2q+1}),
 \end{equation}
-and $\mathcal I$ runs over all collections of pairwise disjoint, non-adjacent intervals of even length in $\{1,\dots,m\}$. Consequently, $\EE[\max(X_1,\dots,X_n)]$ is a finite linear combination of the numbers $\sqrt{D_{ij}}$ whose coefficients are polynomials in multiple polylogarithms of total weight at most $\lfloor(r-1)/2\rfloor\le\lfloor n/2\rfloor-1$, evaluated at algebraic functions of the covariances and divided by powers of $\pi$.
+The sum is over disjoint, non-adjacent intervals of even length in $\{1,\dots,m\}$, including the empty collection. The coefficients of $\sqrt{D_{ij}}$ are polynomials in multiple polylogarithms of total weight at most $\lfloor(r-1)/2\rfloor$, evaluated at algebraic functions of the covariances, with powers of $\pi$ in the denominators.
 \end{theorem}
 \end{mainresult}
 
-As in Theorem~\ref{thm:main}, the sum is understood as a limit if the arguments fall on a singularity. The variables in Theorem~\ref{thm:general} are centered. With different means, the cones that appear in the proof become translated polyhedra, which are not invariant under dilations, and the formula does not apply. For the same reason, the distribution function $\PP(\max_i X_i\le t)=\PP(X_1\le t,\dots,X_n\le t)$ admits a multiple-polylogarithm formula via Lemma~\ref{lem:cone} and Theorem~\ref{thm:main} at the centered threshold $t=0$, whereas for $t\ne0$ the shifted orthant is no longer a cone (for independent standard variables the distribution is directly $\Phi(t)^n$, and Theorem~\ref{thm:moments} below yields all moments of the maximum in the general dependent setting).
+The variables in Theorem~\ref{thm:general} are centered. With different means, the cones that appear in the proof become translated polyhedra, which are not invariant under dilations, and the formula does not apply. For the same reason, the distribution function $\PP(\max_i X_i\le t)=\PP(X_1\le t,\dots,X_n\le t)$ admits a multiple-polylogarithm formula via Lemma~\ref{lem:cone} and Theorem~\ref{thm:main} at the centered threshold $t=0$, whereas for $t\ne0$ the shifted orthant is no longer a cone (for independent standard variables the distribution is directly $\Phi(t)^n$, and Theorem~\ref{thm:moments} below yields all moments of the maximum in the general dependent setting).
 
 Formula~\eqref{eq:general} is the classical sum over the edges of a polytope, with the external angles expressed by polylogarithms. Write $X_i-X_n=\langle\mathbf a_i,\mathbf G\rangle$ with $\mathbf a_i\in\R^r$ and a standard Gaussian vector $\mathbf G$ in $\R^r$. The pairs in $\mathcal E$ whose inner sum in~\eqref{eq:general} is positive are the edges of the polytope with vertices among $\mathbf a_1,\dots,\mathbf a_n$, the number $\sqrt{D_{ij}}$ is the length of the edge, and the inner sum is the fraction of the hyperplane orthogonal to the edge that is occupied by the normal cone of the edge (Figure~\ref{fig:edges}). The rank $r$, and not the number $n$ of variables, determines the weight.
 
@@ -492,21 +492,15 @@ where $L$ is the perimeter of the convex hull of $\mathbf a_1,\dots,\mathbf a_n$
 \end{example}
 
 \begin{example}[Worked correlated case: four-point Brownian motion]\label{ex:brownian4}
-To illustrate Theorem~\ref{thm:general} explicitly when $r=3$ ($m=2$), consider a standard Brownian motion sampled at times $0,1,2,3$: $(X_0,X_1,X_2,X_3)=(0,B_1,B_2,B_3)$, so that $\Cov(X_i,X_j)=\min(i,j)$ and $D_{ij}=|i-j|$. For $m=2$, formula~\eqref{eq:V} together with~\eqref{eq:q1} (and $x_3=\infty$) simplifies to the elementary expression
+Consider a standard Brownian motion sampled at times $0,1,2,3$. Then $D_{ij}=|i-j|$. For instance, conditioning on $B_1=0$ gives covariance $\bigl(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\bigr)$ for $(-B_2,-B_3)$, so the associated orthant probability is $\tfrac14+(2\pi)^{-1}\arcsin(1/\sqrt2)=\tfrac38$. The six conditional probabilities in the pair formula are
 \[
-V(0,S_1,S_0)=\frac14\bigl(1+U(0,S_1,S_0,\infty)\bigr)=\frac14\Bigl(1-\frac2\pi\arctan\sqrt{\frac{S_1}{S_0-S_1}}\Bigr).
+\begin{array}{c|cccccc}
+(i,j)&(0,1)&(0,2)&(0,3)&(1,2)&(1,3)&(2,3)\\
+\hline
+\PP(\mathbf Y>0)&3/8&1/4&1/3&1/4&1/4&3/8 .
+\end{array}
 \]
-Take unit weights $\lambda_k=1$ for every pair $(i,j)$, so $Z=\sum_{k\notin\{i,j\}}Y_k$. For the pair $(0,1)$ ($D_{01}=1$), conditioning on $X_0=X_1$ sets $B_1=0$, so the remaining differences $(Y_2,Y_3)=(-B_2,-B_3)$ have conditional covariance matrix $\bigl(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\bigr)$ and $S_0=\Var(Y_2+Y_3)=5$.
-\begin{itemize}
-\item For $\sigma=(2,3)$: $\Cov(Y_2,Z)=2>0$, $S_1=\Var(Z\mid Y_2)=5-\frac{2^2}1=1$, $\Cov(Y_3,Z\mid Y_2)=1>0$, so $\eps(2,3)=+1$ and $V(0,1,5)=\frac14(1-\frac2\pi\arctan\frac12)$.
-\item For $\sigma=(3,2)$: $\Cov(Y_3,Z)=3>0$, $S_1=\Var(Z\mid Y_3)=5-\frac{3^2}2=\frac12$, $\Cov(Y_2,Z\mid Y_3)=\frac12>0$, so $\eps(3,2)=+1$ and $V(0,\frac12,5)=\frac14(1-\frac2\pi\arctan\frac13)$.
-\end{itemize}
-Using $\arctan\frac12+\arctan\frac13=\frac\pi4$, the inner sum for $(0,1)$ equals $\frac12-\frac1{2\pi}\cdot\frac\pi4=\frac38$. The same calculation gives $\frac38$ for $(2,3)$ ($D=1$), $\frac14$ for $(0,2)$ and $(1,3)$ ($D=2$; $S_0=\frac32$, $S_1\in\{1,\frac12\}$), $\frac13$ for $(0,3)$ ($D=3$; $S_0=2$, $S_1=\frac12$), and $\frac14$ for $(1,2)$ ($D=1$; $S_0=2$, $S_1=1$). Summing the six edges in~\eqref{eq:general} yields
-\[
-\EE[\max(0,B_1,B_2,B_3)]
-=\frac1{\sqrt{2\pi}}\Bigl(2\cdot\frac38+2\cdot\frac{\sqrt2}4+\frac{\sqrt3}3+\frac14\Bigr)
-=\frac1{\sqrt{2\pi}}\Bigl(1+\frac1{\sqrt2}+\frac1{\sqrt3}\Bigr)\approx0.911367.
-\]
+Substituting gives $\EE[\max(0,B_1,B_2,B_3)]=(1+1/\sqrt2+1/\sqrt3)/\sqrt{2\pi}\approx0.911367$. This agrees with Spitzer's identity for the equally spaced grid, which gives $\EE[\max_{0\le j\le m}B_{jh}]=\sqrt{h/(2\pi)}\sum_{j=1}^m j^{-1/2}$~\cite{JanssenVanLeeuwaarden2009}. The pair formula also applies to irregular grids.
 \end{example}
 
 \begin{figure}[ht]
@@ -543,6 +537,19 @@ Using $\arctan\frac12+\arctan\frac13=\frac\pi4$, the inner sum for $(0,1)$ equal
 
 Suppose that $\Var X_i>0$ for all $i$ and that $X_i\ne\pm X_j$ with positive probability for all $i\ne j$. If the vector $(X_1,\dots,X_n)$ has rank $r_0\ge1$, then the differences of the $2n$ variables $\pm X_1,\dots,\pm X_n$ also have rank $r_0$, because $X_i-(-X_i)=2X_i$. Theorem~\ref{thm:general} therefore gives $\EE[\max(|X_1|,\dots,|X_n|)]$ with polylogarithms of weight at most $\lfloor(r_0-1)/2\rfloor$.
 
+\begin{example}[Independent absolute Gaussian maxima]\label{ex:absolute}
+For $n\ge2$ and independent standard Gaussian variables $G_i$, write $A_n=\max_{i\le n}|G_i|$. Integration by parts with $2\Phi(x)-1$ on $x>0$ gives
+\[
+\EE[A_n]=4n(n-1)\int_0^\infty \varphi(x)^2(2\Phi(x)-1)^{n-2}\,dx
+=\frac{2^{n-1}n!}{\sqrt\pi}\,V(0,2,3,\dots,n).
+\]
+Indeed, $\varphi^2$ is $1/(2\sqrt\pi)$ times the density of an independent $\Gamma\sim\mathcal N(0,1/2)$. In the integral, $\Gamma>0$ and all $n-2$ other variables lie between $-\Gamma$ and $\Gamma$. Choosing their signs and ordering their magnitudes contributes the factor $2^{n-2}(n-2)!$. The resulting ordered positive cone has precisions $(2,1,\dots,1)$. For example, the two nonempty intervals in~\eqref{eq:V} for $n=4$ give
+\[
+\EE[A_4]=\frac{24}{\sqrt\pi}\Bigl(\frac12-\frac2\pi\arctan\frac1{\sqrt2}\Bigr)
+\approx1.464728 .
+\]
+\end{example}
+
 In~\eqref{eq:V}, the empty collection $\mathcal I=\emptyset$ contributes $1$, and by Lemma~\ref{lem:blocks} the quantity $V(x_0,\dots,x_m)$ equals the ordering probability $\PP(N_1>\dots>N_m>0)$ for independent centered Gaussian variables with variances $1/(x_i-x_{i-1})$. For direct numerical evaluation, the following positive-term expansion avoids both analytic continuation and alternating cancellations, and it converges for every $x_0<\dots<x_m$. We use the convention $(-1)!!\defeq0!!\defeq1$.
 
 \begin{proposition}[Positive series]\label{prop:series}
@@ -563,7 +570,11 @@ For instance, when $n=4$ ($m=2$, $r_1=\frac23$, $\kappa_2=(2\pi)^{-1}$), Proposi
 whose partial sums approach $1.029375\dots$ monotonically from below.
 
 \begin{remark}[Numerical behavior outside $\mathcal D$]\label{rem:singular-domain}
-For independent standard Gaussian variables, the configuration $(0,1,\dots,2q,2q+2)$ lies strictly inside $\mathcal D$ for $q=1$ ($n=4,5$), on the boundary $\partial\mathcal D$ for $q=2$ ($n=6,7$), and strictly outside $\overline{\mathcal D}$ for every $q\ge3$ (i.e., $n\ge8$; already at $q=3$ one has $C(0,3,4,7)=\frac{3\cdot4}{1\cdot8}=\frac32>1$). Thus, for $n\ge8$, the quadrangulation series~\eqref{eq:main} diverges and requires analytic continuation. More generally, the series converges absolutely only on $\mathcal D$. If $c(0,a,b,2q+1)\ge1$ for some odd $a<b$ with $b$ even, take a quadrangulation with this root, fix admissible labels of the other quadrilaterals, and let the label $K$ of the root tend to infinity. The terms are of the order of $c(0,a,b,2q+1)^{K/2}/K$ in absolute value, and their sum is infinite. The number of quadrangulations $\frac1{2q+1}\binom{3q}q$ also grows rapidly. By contrast, Proposition~\ref{prop:series} expresses $V(x_0,\dots,x_m)$ as a convergent series of positive terms for all $x_0<\dots<x_m$, which makes it simpler for direct numerical evaluation outside $\mathcal D$.
+For independent standard Gaussian variables, the configuration $(0,1,\dots,2q,2q+2)$ lies strictly inside $\mathcal D$ for $q=1$ ($n=4,5$), on the boundary $\partial\mathcal D$ for $q=2$ ($n=6,7$), and strictly outside $\overline{\mathcal D}$ for every $q\ge3$ (i.e., $n\ge8$; already at $q=3$ one has $C(0,3,4,7)=\frac{3\cdot4}{1\cdot8}=\frac32>1$). Thus, for $n\ge8$, the quadrangulation series~\eqref{eq:main} diverges and requires analytic continuation. More generally, the series converges absolutely only on $\mathcal D$. If $c(0,a,b,2q+1)\ge1$ for some odd $a<b$ with $b$ even, take a quadrangulation with this root, fix admissible labels of the other quadrilaterals, and let the label $K$ of the root tend to infinity. The terms are of the order of $c(0,a,b,2q+1)^{K/2}/K$ in absolute value, and their sum is infinite. The contour in~\eqref{eq:quad-contour} applies to every such configuration. Proposition~\ref{prop:series} gives a second way to evaluate each $V$ using positive terms. The outer sum in~\eqref{eq:general} can still have cancellations.
+\end{remark}
+
+\begin{remark}[Classical polylogarithms in weight three]
+Rudenko's depth reduction theorem~\cite[Theorem 1.1]{Rudenko2023} expresses weight-three multiple polylogarithms in terms of classical trilogarithms and products of functions of lower weight. Thus the independent means at $n=8,9$ also admit classical-polylogarithm representations. Kellerhals~\cite{Kellerhals1995} already gave trilogarithmic volume formulas in dimension five and indicated the continuation to the spherical case. A compact, specialized trilogarithm expression for the constant $U_3$ remains to be worked out here. Formula~\eqref{eq:quad-contour} provides a direct value.
 \end{remark}
 
 \subsection{Order statistics and higher moments}
@@ -591,7 +602,7 @@ Here $B'\subseteq B$ contains exactly one index from each class of variables $Y_
 \end{theorem}
 \end{mainresult}
 
-The formula for the variance of the maximum follows from $p=1$ and $p=2$. The square of the expected maximum is a polynomial of total weight at most $2\lfloor(r-1)/2\rfloor$, so the total weight in the variance can exceed $\lfloor r/2\rfloor$. For the maximum, the sum~\eqref{eq:perm} can be replaced by the sum of the $n$ terms $M(X_i,\dots,X_i\,;(X_i-X_k)_{k\ne i})$. If some of the variables coincide almost surely, then the order statistics are determined by the order of the distinct variables, and~\eqref{eq:perm} holds with permutations of the distinct variables.
+The formula for the variance of the maximum follows from $p=1$ and $p=2$. The square of the expected maximum is a polynomial of total weight at most $2\lfloor(r-1)/2\rfloor$, so the total weight in the variance can exceed $\lfloor r/2\rfloor$. For the maximum, the sum~\eqref{eq:perm} can be replaced by the sum of the $n$ terms $M(X_i,\dots,X_i\,;(X_i-X_k)_{k\ne i})$. If variables coincide almost surely, sum over permutations of the distinct values and read off each requested rank after repeating every value according to its multiplicity. For example, the second order statistic of $(X,X,Y)$ is $X$. If all the variables coincide, their product moment is the ordinary Gaussian moment of the common variable.
 
 For independent standard Gaussian variables, every conditioning step leads to an integral of the same form, and the arguments are again square roots of rational numbers. For integers $s\ge1$ and $N\ge0$, put
 \begin{equation}\label{eq:K}
@@ -645,6 +656,27 @@ $8$ & $1.423600$ & $2.399535$ & $0.372897$ & $3$ & $2$\\
 \end{tabular}
 \end{table}
 
+\paragraph{Elliptically distributed vectors.}
+In the standard radial representation of an elliptical law~\cite{CambanisHuangSimons1981}, let $\mathbf U$ be uniform on $S^{d-1}$, let $R\ge0$ be independent of $\mathbf U$, and write $\mathbf X=R A\mathbf U$ with a fixed matrix $A$. For any order-statistic product of degree $p$, its moment is the corresponding Gaussian moment for $A\mathbf G$ multiplied by
+\begin{equation}\label{eq:radial}
+\frac{\EE[R^p]}{2^{p/2}\Gamma((d+p)/2)/\Gamma(d/2)} ,
+\end{equation}
+provided $\EE[R^p]<\infty$. Indeed, order statistics commute with multiplication by a nonnegative scalar, and a standard Gaussian vector has the polar representation $\mathbf G\stackrel d=\chi_d\mathbf U$ with independent radius and direction. In particular, if $\mathbf X$ has the multivariate Student distribution obtained by multiplying $A\mathbf G$ by the independent scale $(\nu/S)^{1/2}$ with $S\sim\chi_\nu^2$, the factor is $(\nu/2)^{p/2}\Gamma((\nu-p)/2)/\Gamma(\nu/2)$ for $p<\nu$. Afonja~\cite{Afonja1972} treated moments of the maximum in this Student model. Formula~\eqref{eq:radial} transfers the order-statistic product moments to any independent radial law.
+
+For example, let the rows of $A$ be $n$ equally spaced directions on the unit circle. The angular distance to the nearest row is uniform on $[0,\pi/n]$. The maximum has moment $\EE[R^p]\frac n\pi\int_0^{\pi/n}\cos^p(t)\,dt$, an elementary expression for each integer $p\ge1$ with finite $\EE[R^p]$. If $\EE[R^2]=2$, all the radial laws have the same covariance matrix $AA^\mathsf T$, and the first two moments of the maximum $M_n$ are
+\[
+\EE[M_n]=\EE[R]\frac{\sin(\pi/n)}{\pi/n},
+\qquad
+\EE[M_n^2]=1+\frac{\sin(2\pi/n)}{2\pi/n}.
+\]
+Figure~\ref{fig:elliptical} compares three choices of radius.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../assets/elliptical-maxima.pdf}
+\caption{Exact means and variances for three radial laws with the same covariance matrix at each $n$. The radii are $\sqrt{2}$, $\chi_2$, and $\chi_2/\sqrt{S}$ with $S\sim\chi_3^2$ independent of $\chi_2$ (a covariance-normalized multivariate Student law). Their respective mean radii are $\sqrt{2}$, $\sqrt{\pi/2}$, and $1$. The second moment of the maximum is shared, so the different means also produce different variances.}\label{fig:elliptical}
+\end{figure}
+
 \subsection{Optimality of the weight}
 
 We now consider the moments $\EE[X_{(k)}^p]$ of one order statistic as functions of the covariances. If $r=n-1$, the bounds on the weight in Theorems~\ref{thm:general} and~\ref{thm:moments} cannot be improved for them, except when the moment vanishes. This is not true for all product moments. For example, $X_{(1)}X_{(2)}X_{(3)}X_{(4)}=X_1X_2X_3X_4$ for $n=4$, and the expectation of this product is a polynomial in the covariances, of weight $0$, whereas the bound for $r=3$ is $1$.
@@ -663,11 +695,11 @@ Let $1\le k\le n$ and $p\ge1$, and put $w\defeq\lfloor(n-1)/2\rfloor$ if $p$ is 
 \end{theorem}
 \end{mainresult}
 
-In particular, on no open set is $\EE[X_{(k)}^p]$ a combination, with algebraic functions as coefficients, of products of multiple polylogarithms of total weight at most $w-1$ as above. Since Theorem~\ref{thm:moments} gives such a combination with total weight at most $w$, the weight $w$ is optimal. In the excluded case, $X_{(k)}$ is the median of an odd number of variables, and $\EE[X_{(k)}^p]=0$ for every odd $p$ by symmetry. For $p=1$ and $k=n$, the theorem states that the weight $\lfloor n/2\rfloor-1$ is necessary for the expected maximum of $n\ge4$ variables. For instance, the expected maximum of six variables, as a function of their covariances, is not a finite sum of terms $a$, $a\log b$, and $a\arctan b$ with algebraic functions $a$ and $b$. The theorem concerns functions of the covariances. It gives no information on a single value such as $U_2$.
+In particular, on no open set is $\EE[X_{(k)}^p]$ a combination, with algebraic functions as coefficients, of products of multiple polylogarithms of total weight at most $w-1$ as above. Together with the upper bound of Theorem~\ref{thm:moments}, this proves optimality in weight for such formulas on open sets. In the excluded case, $X_{(k)}$ is the median of an odd number of variables, and $\EE[X_{(k)}^p]=0$ for every odd $p$ by symmetry. For $p=1$ and $k=n$, the theorem states that the weight $\lfloor n/2\rfloor-1$ is necessary for the expected maximum of $n\ge4$ variables. For instance, the expected maximum of six variables, as a function of their covariances, is not a finite sum of terms $a$, $a\log b$, and $a\arctan b$ with algebraic functions $a$ and $b$. The theorem concerns functions of the covariances. It gives no information on a single value such as $U_2$.
 
 \subsection{Asymptotic behavior, structural regimes, and proof strategy}
 
-Theorem~\ref{thm:optimal} shows that for full-rank Gaussian vectors ($r=n-1$), exact closed forms inevitably require polylogarithms of weight $\lfloor n/2\rfloor-1$, while the number of quadrangulations $\frac1{2q+1}\binom{3q}q$ grows exponentially with $q=\lfloor n/2\rfloor-1$ (reaching $12$ at $n=8$, $55$ at $n=10$, and more than $1.4\times10^6$ at $n=22$). For large $n$, it is therefore essential to separate the regimes where exact closed forms remain simple from those where asymptotics or numerical evaluation take over. The next proposition collects the governing large-$n$ laws across independent, equicorrelated, and low-rank structures.
+The number of quadrangulations in the weight-$q$ formula grows exponentially with $q$. In the independent case the largest polygon for sample size $n$ has $q=\lfloor n/2\rfloor-1$, giving $12$ quadrangulations at $n=8$, $55$ at $n=10$, and $1\,430\,715$ at $n=22$. At fixed rank the size of each polygon is bounded, while the number of edges and cones can grow with $n$. The next proposition records some useful comparisons in these regimes.
 
 \begin{proposition}[Large-$n$ asymptotics and structural regimes]\label{prop:asymp}
 Let $(X_1,\dots,X_n)$ be a centered jointly Gaussian vector, and let $G_1,\dots,G_n$ be independent standard Gaussian variables.
@@ -681,9 +713,10 @@ Let $(X_1,\dots,X_n)$ be a centered jointly Gaussian vector, and let $G_1,\dots,
 \EE[\max(G_1,\dots,G_n)]=\sqrt{2\log n}-\frac{\log(4\pi\log n)-2\gamma}{2\sqrt{2\log n}}+o\!\left(\frac1{\sqrt{\log n}}\right),
 \end{equation}
 where $\gamma\approx0.577216$ is the Euler--Mascheroni constant.
-\item[\textup{(iii)}] \emph{Equicorrelated scaling.} If $\Var(X_i)=1$ and $\Cov(X_i,X_j)=\rho\in\cointerval01$ for all $i\ne j$, then for every $n\ge2$,
+\item[\textup{(iii)}] \emph{Equicorrelated scaling.} If $\Var(X_i)=1$ and $\Cov(X_i,X_j)=\rho$ for all $i\ne j$, with $-1/(n-1)\le\rho\le1$, then for every $n\ge2$,
 \begin{equation}\label{eq:equicorr}
-\EE[\max(X_1,\dots,X_n)]=\sqrt{1-\rho}\,\EE[\max(G_1,\dots,G_n)].
+\EE[\max_i X_i]=\sqrt{1-\rho}\,\EE[\max_i G_i],
+\qquad \Var(\max_i X_i)=\rho+(1-\rho)\Var(\max_i G_i).
 \end{equation}
 \item[\textup{(iv)}] \emph{Low-rank saturation.} If $X_i=\langle\mathbf a_i,\mathbf G\rangle$ with $\mathbf G\sim\mathcal N(\mathbf0,\mathbf I_r)$ and $\|\mathbf a_i\|\le1$, then for every $n\ge2$,
 \begin{equation}\label{eq:lowrank-bound}
@@ -701,11 +734,11 @@ where $\gamma\approx0.577216$ is the Euler--Mascheroni constant.
 \[
 \exp\bigl(\lambda\,\EE[\max_i X_i]\bigr)\le\EE\bigl[\exp(\lambda\max_i X_i)\bigr]\le\sum_{i=1}^n\EE[e^{\lambda X_i}]\le n\,e^{\lambda^2\sigma^2/2},
 \]
-so $\EE[\max_i X_i]\le\frac{\log n}\lambda+\frac{\lambda\sigma^2}2$; setting $\lambda=\sqrt{2\log n}/\sigma$ yields~\eqref{eq:ub}.
+so $\EE[\max_i X_i]\le\frac{\log n}\lambda+\frac{\lambda\sigma^2}2$; setting $\lambda=\sqrt{2\log n}/\sigma$ gives~\eqref{eq:ub} when $\sigma>0$. When $\sigma=0$, all variables vanish almost surely.
 
 \emph{(ii)} Let $M_n\defeq\max(G_1,\dots,G_n)$ and $\overline\Phi(x)\defeq1-\Phi(x)$. For $n\ge3$, define $b_n>0$ uniquely by $n\overline\Phi(b_n)=1$. By Mills' ratio $\overline\Phi(x)=\frac{\varphi(x)}x(1+O(x^{-2}))$ as $x\to\infty$, taking logarithms gives $\frac12b_n^2+\log b_n+\frac12\log(2\pi)=\log n+O((\log n)^{-1})$, whence
 \[
-b_n=\sqrt{2\log n}-\frac{\log(4\pi\log n)}{2\sqrt{2\log n}}+O\!\left(\frac{\log\log n}{(\log n)^{3/2}}\right).
+b_n=\sqrt{2\log n}-\frac{\log(4\pi\log n)}{2\sqrt{2\log n}}+O\!\left(\frac{(\log\log n)^2}{(\log n)^{3/2}}\right).
 \]
 Set $x_n(u)\defeq b_n+u/b_n$. For every fixed $u\in\R$, $n\overline\Phi(x_n(u))\to e^{-u}$, so $\PP(b_n(M_n-b_n)\le u)=(1-\overline\Phi(x_n(u)))^n\to\exp(-e^{-u})$. To pass to the expectation via dominated convergence in
 \[
@@ -725,12 +758,16 @@ since $\frac{x}{x^2+1}\ge\frac1{2b_n}$ and $b_n^2-x^2\ge b_n(b_n-x)=v$. Thus $\P
 \]
 Dividing by $b_n=\sqrt{2\log n}+O(\frac{\log\log n}{\sqrt{\log n}})$ gives $\EE[M_n]=b_n+\frac{\gamma+o(1)}{b_n}$, which is~\eqref{eq:asymp-iid}.
 
-\emph{(iii)} Writing $X_i=\sqrt{1-\rho}\,G_i+\sqrt\rho\,Z$ with $Z\sim\mathcal N(0,1)$ independent of $(G_1,\dots,G_n)$ gives $\max_i X_i=\sqrt{1-\rho}\,\max_i G_i+\sqrt\rho\,Z$, and taking expectations yields~\eqref{eq:equicorr}.
+\emph{(iii)} Let $\bar G=n^{-1}\sum_iG_i$ and take $Z\sim\mathcal N(0,1)$ independent of the $G_i$. The vector with entries
+\[
+\sqrt{1-\rho}\,(G_i-\bar G)+\sqrt{\frac{1+(n-1)\rho}{n}}\,Z
+\]
+has the required covariance. Its maximum is the sum of the common Gaussian term and $\sqrt{1-\rho}(\max_i G_i-\bar G)$. The sample mean $\bar G$ is independent of the vector of residuals, so $\Var(\max_i G_i-\bar G)=\Var(\max_i G_i)-1/n$. This gives both formulas.
 
 \emph{(iv)} By Cauchy--Schwarz, $\max_i\langle\mathbf a_i,\mathbf G\rangle\le\|\mathbf G\|$, whose expectation is the mean of a $\chi_r$ variable, giving~\eqref{eq:lowrank-bound}. For $n\ge3$ equally spaced unit vectors on $S^1$, the convex hull is a regular $n$-gon of perimeter $L=2n\sin(\pi/n)$, and Example~\ref{ex:rank} gives~\eqref{eq:circle} (which also holds for $n=2$ since $D_{12}=4$).
 \end{proof}
 
-Figures~\ref{fig:regimes} and~\ref{fig:example} compare these regimes quantitatively across $2\le n\le100\,000$. In Figure~\ref{fig:regimes} (independent variables), the shaded bands mark the exact transition points of the theory: elementary formulas ($n\le5$), classical dilogarithms ($n=6,7$), and higher-weight multiple polylogarithms requiring analytic continuation ($n\ge8$). While the universal bound $\sqrt{2\log n}$ remains $9.5\%$ above the exact value even at $n=100\,000$ ($4.798$ versus $4.384$), the two-term asymptotic~\eqref{eq:asymp-iid} tracks the exact curve closely across the entire higher-weight region, with relative error dropping below $2.0\%$ at $n=100$, $0.94\%$ at $n=1\,000$, and $0.37\%$ at $n=100\,000$.
+Figures~\ref{fig:regimes} and~\ref{fig:example} compare these regimes quantitatively across $2\le n\le100\,000$. In Figure~\ref{fig:regimes}, the shaded bands mark the maximum weight in Theorem~\ref{thm:iid}: at most one for $n\le5$, two for $n=6,7$, and $\lfloor n/2\rfloor-1$ thereafter. While the universal bound $\sqrt{2\log n}$ remains $9.5\%$ above the exact value even at $n=100\,000$ ($4.798$ versus $4.384$), the two-term asymptotic~\eqref{eq:asymp-iid} tracks the exact curve closely across the entire higher-weight region, with relative error dropping below $2.0\%$ at $n=100$, $0.94\%$ at $n=1\,000$, and $0.37\%$ at $n=100\,000$.
 
 \begin{figure}[htbp]
 \centering
@@ -749,7 +786,7 @@ Figures~\ref{fig:regimes} and~\ref{fig:example} compare these regimes quantitati
   \node[anchor=south, font=\tiny, text=seriesthree!75!black, align=center] at (axis cs:3.1,2.25) {$n\le5$\\elem.};
   \node[anchor=west, font=\tiny, text=seriestwo!85!black] (li2lbl) at (axis cs:20,1.28) {$n=6,7$: $\Li_2$};
   \draw[-{Stealth[length=1.4mm]}, seriestwo!85!black, line width=.5pt] (li2lbl.west) -- (axis cs:6.8,1.15);
-  \node[anchor=south, font=\tiny, text=black!65, align=center] at (axis cs:3200,0.18) {$n\ge8$: weight $\ge3$, series diverges\\(analytic cont.\ / asymptotics)};
+  \node[anchor=south, font=\tiny, text=black!65, align=center] at (axis cs:1500,0.18) {$n\ge8$: weight $\ge3$ in this expansion\\(contour evaluation)};
   % Curves
   \addplot[reference] coordinates {(2,1.1774) (3,1.4823) (4,1.6651) (5,1.7941) (6,1.8930) (7,1.9728) (8,2.0393) (10,2.1460) (15,2.3273) (20,2.4477) (30,2.6081) (50,2.7971) (100,3.0349) (200,3.2552) (500,3.5255) (1000,3.7169) (2000,3.8989) (5000,4.1273) (10000,4.2919) (20000,4.4505) (50000,4.6518) (100000,4.7985)};
   \addplot[seriestwo, series, densely dashed, line width=1.1pt] coordinates {(2,0.7485) (3,0.9862) (4,1.1537) (5,1.2779) (6,1.3754) (7,1.4551) (8,1.5223) (10,1.6309) (15,1.8175) (20,1.9424) (30,2.1096) (50,2.3072) (100,2.5565) (200,2.7877) (500,3.0712) (1000,3.2718) (2000,3.4623) (5000,3.7010) (10000,3.8729) (20000,4.0382) (50000,4.2479) (100000,4.4005)};
@@ -770,10 +807,10 @@ Figures~\ref{fig:regimes} and~\ref{fig:example} compare these regimes quantitati
   \legend{$\sqrt{2\log n}$, two-term~\eqref{eq:asymp-iid}}
 \end{axis}
 \end{tikzpicture}
-\caption{Independent standard Gaussian variables: exact values, theoretical regimes, and accuracy of the large-$n$ asymptotics in Proposition~\ref{prop:asymp}. Left: shaded bands locate the elementary regime ($n\le5$), the dilogarithmic regime ($n=6,7$), and the higher-weight regime ($n\ge8$). Right: relative error of the coarse bound $\sqrt{2\log n}$ versus the sharp two-term expansion~\eqref{eq:asymp-iid}.}\label{fig:regimes}
+\caption{Independent standard Gaussian variables: numerical evaluation of the exact means and accuracy of the large-$n$ asymptotics. Left: shaded bands mark the weight used by the formulas in Theorem~\ref{thm:iid}. Right: relative error of the coarse bound $\sqrt{2\log n}$ versus the sharp two-term expansion~\eqref{eq:asymp-iid}.}\label{fig:regimes}
 \end{figure}
 
-Figure~\ref{fig:example} contrasts all correlation and rank structures (left) with the combinatorial barrier that limits full-rank exact formulas (right). Under decaying $\mathrm{AR}(1)$ correlation $\rho^{|i-j|}$, dependence delays initial growth but the curve catches up to the independent benchmark (for $\rho=0.9$, the gap shrinks from $0.76$ at $n=10$ to $0.10$ at $n=100\,000$). Under constant equicorrelation $\rho=\frac12$, the exact $\frac1{\sqrt2}$ scaling~\eqref{eq:equicorr} maintains a permanently growing gap. By contrast, fixed-rank factor models ($r=2$ unit circle~\eqref{eq:circle} and $r=3$ Fibonacci points on $S^2$, computed exactly via Theorem~\ref{thm:general}) remain bounded by $\sqrt{\pi/2}$ and $\sqrt{8/\pi}$ as $n\to\infty$, and their closed-form weight never exceeds $\lfloor(r-1)/2\rfloor=1$. In full rank ($r=n-1$), however, the right panel shows why direct quadrangulation formulas become infeasible for large $n$: the Fuss--Catalan count $\frac1{2q+1}\binom{3q}q$ crosses $10^4$ at $n=18$ and $1.4\times10^6$ at $n=22$, while the required minimal weight grows linearly as $\lfloor n/2\rfloor-1$.
+Figure~\ref{fig:example} contrasts all correlation and rank structures (left) with the combinatorial barrier that limits full-rank exact formulas (right). Under decaying $\mathrm{AR}(1)$ correlation $\rho^{|i-j|}$, dependence delays initial growth but the curve catches up to the independent benchmark (for $\rho=0.9$, the gap shrinks from $0.76$ at $n=10$ to $0.10$ at $n=100\,000$). Under constant equicorrelation $\rho=\frac12$, the exact $\frac1{\sqrt2}$ scaling~\eqref{eq:equicorr} maintains a permanently growing gap. By contrast, fixed-rank factor models ($r=2$ unit circle~\eqref{eq:circle} and $r=3$ Fibonacci points on $S^2$, computed exactly via Theorem~\ref{thm:general}) remain bounded by $\sqrt{\pi/2}$ and $\sqrt{8/\pi}$ as $n\to\infty$, and their closed-form weight never exceeds $\lfloor(r-1)/2\rfloor=1$. In full rank ($r=n-1$), however, the right panel shows why direct quadrangulation formulas become infeasible for large $n$: the Fuss--Catalan count $\frac1{2q+1}\binom{3q}q$ crosses $10^4$ at $n=18$ and $1.4\times10^6$ at $n=22$. These counts are for the largest polygon in the independent-variable formula.
 
 \begin{figure}[htbp]
 \centering
@@ -797,24 +834,18 @@ Figure~\ref{fig:example} contrasts all correlation and rank structures (left) wi
 \end{axis}
 \begin{axis}[illustration, at={(left.outer east)}, anchor=outer west, xshift=4mm,
   width=7.1cm, height=6.4cm,
-  title={Full-rank combinatorial barrier},
+  title={Quadrangulations per polygon},
   xlabel={number $n$ of variables ($n=2q+2$)}, ylabel={number of quadrangulations},
   ymode=log, xmin=3, xmax=31, ymin=0.6, ymax=5e9,
   xtick={4,6,8,10,14,18,22,26,30},
   legend style={at={(0.03,0.97)}, anchor=north west, fill=white, fill opacity=0.9, font=\scriptsize}]
-  % Shaded infeasible zone
-  \fill[red!6] (axis cs:16,0.6) rectangle (axis cs:31,5e9);
-  \draw[seriestwo!85!black, dotted, line width=.7pt] (axis cs:8,0.6) -- (axis cs:8,5e9);
-  \draw[red!70!black, dashed, line width=.7pt] (axis cs:16,0.6) -- (axis cs:16,5e9);
   \addplot[seriesone, series, mark=*, mark size=1.6pt] coordinates {(4,1) (6,3) (8,12) (10,55) (12,273) (14,1428) (16,7752) (18,43263) (20,246675) (22,1430715) (24,8414640) (26,50067108) (28,300830572) (30,1822766520)};
   \addplot[seriesthree, series, densely dashed, line width=1.1pt] coordinates {(4,1) (30,1)};
   \addplot[violet!80!black, series, dashdotted, line width=1.1pt] coordinates {(4,3) (30,3)};
-  \node[anchor=south west, font=\tiny, text=seriestwo!85!black, align=left] at (axis cs:8.3,1.2e4) {$n\ge8$: outside $\overline{\mathcal D}$\\(analytic cont.)};
-  \node[anchor=north east, font=\tiny, text=red!75!black, align=right] at (axis cs:30.3,4e3) {$n\ge16$: $>7\,700$ terms\\($>1.4\times10^6$ at $n=22$)};
-  \legend{full rank ($r=n-1$), {low rank $r\le3$ (wt.\ $\le1$)}, {low rank $r\le5$ (wt.\ $\le2$)}}
+  \legend{i.i.d.\ formula (largest polygon), {bound per polygon for $r\le3$}, {bound per polygon for $r\le5$}}
 \end{axis}
 \end{tikzpicture}
-\caption{Structure comparison and complexity barrier. Left: expected maximum across independent, $\mathrm{AR}(1)$, equicorrelated, and low-rank ($r=2$ unit circle, $r=3$ Fibonacci sphere) Gaussian vectors; full-rank models grow logarithmically whereas fixed-rank factor models saturate. Right: exponential growth of the number of quadrangulations in full rank versus constant complexity in low-rank models (each quadrangulation of weight $q=\lfloor n/2\rfloor-1$ contributes one $q$-fold polylogarithm term).}\label{fig:example}
+\caption{Structure comparison and complexity barrier. Left: expected maximum across independent, $\mathrm{AR}(1)$, equicorrelated, and low-rank ($r=2$ unit circle, $r=3$ Fibonacci sphere) Gaussian vectors; the full-rank examples grow on the $\sqrt{\log n}$ scale and the fixed-rank examples remain bounded. Right: the number of quadrangulations of the largest polygon in the independent formula, with fixed-rank bounds per polygon. Each quadrangulation contributes a combination of iterated integrals.}\label{fig:example}
 \end{figure}
 
 The remainder of the paper is organized into four sections, whose logical dependencies are summarized in Figure~\ref{fig:scheme}. In Section~\ref{sec:quadrangulation}, we prove Theorem~\ref{thm:main} by differentiating with respect to the single variable $x_0$: on the probabilistic side, only $\operatorname{Corr}(N_1-N_2,N_2-N_3)$ varies, reducing $\partial U/\partial x_0$ to a lower-order function via Plackett's identity (Lemma~\ref{lem:dU}); on the combinatorial side, differentiating eliminates $1/k_v$ and produces geometric sums whose boundary contributions cancel identically across quadrangulations (Lemmas~\ref{lem:convergence} and~\ref{lem:cancel}), while both sides vanish as $x_0\uparrow x_1$. In Section~\ref{sec:maximum}, we factor ordering probabilities into even-length blocks of $U$ (Lemma~\ref{lem:blocks}), combine this with Afonja's reduction (Lemma~\ref{lem:afonja}) and an inductive orthant dissection into orthoschemes (Lemma~\ref{lem:cone}) to prove Theorems~\ref{thm:iid} and~\ref{thm:general}, and finally establish Proposition~\ref{prop:series} by iterated one-dimensional integration. In Section~\ref{sec:moments}, we prove Theorem~\ref{thm:moments} and Proposition~\ref{prop:iidmoments} by Gaussian integration by parts on cones. In Section~\ref{sec:optimal}, we prove Theorem~\ref{thm:optimal}. The proof follows the moments along closed paths in the space of complex covariance matrices. Each closed path lowers the weight by one, and $w$ well-chosen paths change the moment of order $p$ by a nonzero algebraic function.
@@ -1044,12 +1075,26 @@ since the first logarithm is independent of $j_3$ and the second is independent 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 We prove that $U=(2/\pi)^qF$ on $\mathcal D$ by induction on $q$. For $q=0$ both sides equal $1$. For $q\ge1$ and $(x_0,\dots,x_{2q+1})\in\mathcal D$, Lemma~\ref{lem:convergence} guarantees that $(x_0',x_1,\dots,x_{2q+1})\in\mathcal D$ for all $x_0'\in\cointerval{x_0}{x_1}$ and that $(x_0',x_3,\dots,x_{2q+1})\in\mathcal D$ (when $q\ge2$). By Lemmas~\ref{lem:dU} and~\ref{lem:cancel} together with the induction hypothesis, $U$ and $(2/\pi)^qF$ have the same derivative with respect to $x_0'$ throughout $\cointerval{x_0}{x_1}$, and both vanish as $x_0'\uparrow x_1$. Therefore they are equal. Every summand in~\eqref{eq:main} is real because $k_v$ is odd, so $\ii^{k_v+1}=\pm1$.
 
-To justify the analytic continuation statement, observe first that $\mathcal D$ is nonempty. Taking $x_{2q+1}=\infty$ and choosing $x_0<x_1<\dots<x_{2q}$ so that $x_{i+1}-x_i>x_i-x_0$ for all $1\le i<2q$, every numerator factor $[j_{2i}j_{2i+1}]$ ($0\le i<p$) in~\eqref{eq:C} satisfies $[j_{2i}j_{2i+1}]\le x_{j_{2i+1}}-x_0<[j_{2i+1}j_{2i+2}]$, so $C<1$. Because the cross-ratios $c_v$ and the alternating products $C$ are invariant under M\"obius transformations, $\mathcal D$ also contains configurations with finite $x_{2q+1}$. The real parameter space $\{x_0<\dots<x_{2q+1}\}$ is convex, and $U$ is real-analytic on it because the correlation matrix of $(Z_1,\dots,Z_{2q})$ is nonsingular and depends analytically on $(x_0,\dots,x_{2q+1})$; hence $U$ extends holomorphically to a simply connected complex neighborhood of the real configurations. For each quadrangulation $Q$, the inner sum over $k$ is a finite linear combination of multiple polylogarithms evaluated at algebraic functions, which admits analytic continuation along every path avoiding an algebraic singularity hypersurface. By the identity theorem, formula~\eqref{eq:main} continues to hold along any common path starting in $\mathcal D$, remaining within this complex neighborhood, and avoiding those singularities. If the endpoint of the path is a singularity, the identity holds at all nearby points outside the hypersurface. Since $U$ is continuous at the endpoint, the sum over $Q$ converges there to the value of $U$. We make no claim on the limits of the individual summands. This case occurs for the configuration $(0,1,\dots,8,10)$, which is needed for every $n\ge10$: the subpolygon with vertices $0,1,2,7,8,9$ has the alternating product $C=1$, and it consists of two quadrilaterals, so that the corresponding product of arguments equals $-1$.
+We now justify~\eqref{eq:quad-contour}. The set $\mathcal D$ is nonempty for finite $x_{2q+1}$ and for $x_{2q+1}=\infty$. For the latter, choose $x_{i+1}-x_i>x_i-x_0$ for $1\le i<2q$ and apply the $p=1$ criterion. The finite case follows by taking $x_{2q+1}$ sufficiently large.
+
+For an admissible ordered partition, the union $H_j$ of groups $j,\dots,d$ is a connected subtree containing the root. Lemma~\ref{lem:convergence} gives
+\[
+a_j=\xi_j C(H_j)^{-1/2},\qquad \xi_j\in\{1,-1,\ii,-\ii\},
+\]
+with the square root positive on the real slice. If $b$ is the first vertex of $H_j$ after $0$, then for fixed $x_1,\dots,x_{2q+1}$ the dependence on $z=x_0$ is
+\[
+C(H_j)=A_j\frac{x_b-z}{x_{2q+1}-z}\quad\text{or}\quad C(H_j)=A_j(x_b-z)
+\]
+for finite and infinite $x_{2q+1}$, respectively, with $A_j>0$. Hence $\operatorname{Im}C(H_j)>0$ when $\operatorname{Im}z<0$. A letter that is positive on the real slice then lies below the real axis. The other nonzero letters remain close to the negative real or imaginary axes.
+
+Connect a point of $\mathcal D$ to the desired real tuple by a compact path of strictly ordered points, with $x_{2q+1}$ of the same type (finite or infinite) throughout. Translate $x_0$ on this path by $-\ii\delta$ with $\delta>0$ sufficiently small. Along the translated path all letters stay off the interior of $\gamma$: for positive letters use the preceding sign, and for the others use compactness, since their real-slice values are bounded away from $0$. The contour integrals are holomorphic locally along the translated path. At its starting point they agree with the series, since all nonzero letters are outside the unit disc for small $\delta$ and $\gamma$ can be deformed to $[0,1]$ there. The function $U$ is real analytic on the ordered domain, by nonsingularity of the covariance of the differences. Equivalently, the Gaussian density integral extends holomorphically to a neighborhood of each compact real path under consideration. The identity therefore holds along the translated path by analytic continuation.
+
+Finally let $\delta\downarrow0$. At the starting endpoint of $\gamma$, the last letter is nonzero, so its integral on a short initial segment is $O(|t|)$. Successive inner integrals preserve this bound, even for letters equal to zero. At the final endpoint, the worst kernel for a positive letter is bounded by $1/\operatorname{Im}t=O(|1-t|^{-1})$ along the last segment, uniformly in $\delta$. Successive inner integrals thus grow at most as powers of $1+|\log|1-t||$. The kernel for the outermost letter is bounded at $1$, so these logarithmic bounds are integrable. This proves absolute convergence and gives a common integrable bound as $\delta\downarrow0$. Dominated convergence gives the claimed equality term by term, including when an inner letter equals $1$.
 \end{proof}
 
 \section{The expected maximum}\label{sec:maximum}
 
-We now connect the quadrangulation formula of Section~\ref{sec:quadrangulation} to expected maxima of Gaussian vectors in three steps. First, Lemma~\ref{lem:blocks} expands the ordering probability $\PP(N_1>\dots>N_{m+1})$ into products of the signed expectations $U$ over non-adjacent intervals of even length, using the independence of non-adjacent differences $Z_i=N_i-N_{i+1}$ and symmetry of odd-length blocks. Second, formula~\eqref{eq:afonja}, which is Afonja's reduction for nonsingular matrices and a classical formula for polytopes in general, expresses $\EE[\max(X_1,\dots,X_n)]$ in terms of Gaussian orthant probabilities of rank $r-1$; in the i.i.d.\ case, exchangeability immediately reduces these probabilities to a single ordering probability, proving Theorem~\ref{thm:iid}. Third, for general dependent Gaussian vectors, Lemma~\ref{lem:cone} dissects an arbitrary polyhedral cone into signed orthoscheme cones by successively projecting a vector onto the facet hyperplanes; interpreting the squared lengths of the projected vectors as conditional variances yields Theorem~\ref{thm:general}. Finally, iterating an elementary one-dimensional Gaussian tail expansion yields the positive series of Proposition~\ref{prop:series}.
+We now connect the quadrangulation formula of Section~\ref{sec:quadrangulation} to expected maxima of Gaussian vectors. First, Lemma~\ref{lem:blocks} expands the ordering probability $\PP(N_1>\dots>N_{m+1})$ into products of the signed expectations $U$ over non-adjacent intervals of even length, using the independence of non-adjacent differences $Z_i=N_i-N_{i+1}$ and symmetry of odd-length blocks. Second, formula~\eqref{eq:afonja}, which is Afonja's reduction for nonsingular matrices and a classical formula for polytopes in general, expresses $\EE[\max(X_1,\dots,X_n)]$ in terms of Gaussian orthant probabilities of rank $r-1$; in the i.i.d.\ case, exchangeability immediately reduces these probabilities to a single ordering probability, proving Theorem~\ref{thm:iid}. Third, for general dependent Gaussian vectors, Lemma~\ref{lem:cone} dissects an arbitrary polyhedral cone into signed orthoscheme cones by successively projecting a vector onto the facet hyperplanes; interpreting the squared lengths of the projected vectors as conditional variances yields Theorem~\ref{thm:general}. Finally, iterating an elementary one-dimensional Gaussian tail expansion yields the positive series of Proposition~\ref{prop:series}.
 
 \begin{lemma}\label{lem:blocks}
 Let $m\ge1$ and $x_0<\dots<x_m<x_{m+1}\le\infty$, and let $N_1,\dots,N_{m+1}$ be as in~\eqref{eq:U}. Then $\PP(N_1>N_2>\dots>N_{m+1})$ equals the right-hand side of~\eqref{eq:V}.
@@ -1291,18 +1336,24 @@ If $m$ is odd, then $|g(k-2)-g(k-1)|=\bigl|\binom{m-1}{k-3}-\binom{m-1}{k-1}\big
 Hence $c_1\ne0$ or $c_{12}\ne0$ if $h$ is sufficiently small. If $p$ is even, this contradicts~\eqref{eq:relation}, since the polynomials $\Sigma_{11}^{p/2},\dots,\Sigma_{nn}^{p/2}$ are linearly independent. If $p$ is odd, then $H_{ij}\sqrt{D_{ij}}$ is a rational function of $\boldsymbol\Sigma$, and $H_{12}\ne0$, because $H_{12}>0$ at every diagonal matrix in $\Omega$. The polynomials $D_{ij}=\Sigma_{ii}+\Sigma_{jj}-2\Sigma_{ij}$, $i<j$, are linear and pairwise not proportional. Therefore no product of a nonempty set of them is a square, and the functions $\sqrt{D_{ij}}$ are linearly independent over the field of rational functions. This contradicts~\eqref{eq:relation}.
 \end{proof}
 
+\section*{Scope of the results}
+
+The contour prescription proves convergence of each term at ordered real configurations, including the endpoint case in Figure~\ref{fig:contour}. The numerical comparisons check selected configurations and illustrate cancellation in finite-precision arithmetic. Theorem~\ref{thm:optimal} is a lower bound for functions on open sets of covariance matrices. Minimal weight for the individual i.i.d.\ constants remains unresolved by this argument. The moment formulas and radial transfer here concern centered joint laws. Distinct Gaussian means and distribution functions at general thresholds require integrating over translated polyhedra.
+
 \section*{Declarations}
 
 \paragraph{Code and data availability.} No data were used. The manuscript source and the following programs are available in the folder \texttt{verification} at \url{https://github.com/AdrienPortier/gaussian-maximum-polylogarithms}. The proofs do not depend on them.
 \begin{itemize}
 \item \texttt{check\_polylog.py} compares~\eqref{eq:main} for $q\le4$, \eqref{eq:iid} for $n\le9$, and~\eqref{eq:series} with quadrature, and~\eqref{eq:general} with elementary cases and simulation.
+\item \texttt{check\_contour.py} compares~\eqref{eq:quad-contour} with independent Gaussian quadrature, including the endpoint configuration for $n=10$ and $n=11$.
 \item \texttt{check\_moments.py} compares~\eqref{eq:iidmoments} for $n\le8$ and $p\le4$ with quadrature, \eqref{eq:general} for singular covariance matrices and~\eqref{eq:reduction} with simulation, and Lemma~\ref{lem:variation} for $m=4$ with a numerical continuation of~\eqref{eq:plackett}. It also computes Table~\ref{tab:variance}.
 \item \texttt{make\_figure.py} computes the values in Figure~\ref{fig:example}.
+\item \texttt{make\_extension\_figures.py} reproduces Figures~\ref{fig:contour} and~\ref{fig:elliptical} from their analytic formulas.
 \end{itemize}
 
 \paragraph{Funding.} This work received no external funding.
 
-\paragraph{Use of AI tools.} An AI assistant (Claude Opus 5.5) assisted with the proofs, the program, and the text. The final validation of the proofs and of the text is the responsibility of the author.
+\paragraph{Use of AI tools.} Claude Opus 5.5 assisted with the original proofs, code, and text. OpenAI Codex assisted with the contour argument, the additional examples and figures, and the revision. The author is responsible for validation of the manuscript.
 
 \begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
 
@@ -1326,10 +1377,20 @@ R.~C.~Bose and S.~S.~Gupta,
 \emph{Moments of order statistics from a normal population},
 Biometrika \textbf{46} (1959), no.~3--4, 433--440.
 
+\bibitem{CambanisHuangSimons1981}
+S.~Cambanis, S.~Huang, and G.~Simons,
+\emph{On the theory of elliptically contoured distributions},
+J. Multivariate Anal. \textbf{11} (1981), no.~3, 368--385.
+
 \bibitem{Coxeter1935}
 H.~S.~M.~Coxeter,
 \emph{The functions of Schl\"afli and Lobatschefsky},
 Quart. J. Math. \textbf{6} (1935), no.~1, 13--29.
+
+\bibitem{DuhrGanglRhodes2012}
+C.~Duhr, H.~Gangl, and J.~R. Rhodes,
+\emph{From polygons and symbols to polylogarithmic functions},
+J. High Energy Phys. \textbf{2012} (2012), no.~10, 075.
 
 \bibitem{Godwin1949}
 H.~J.~Godwin,
@@ -1340,6 +1401,11 @@ Ann. Math. Statist. \textbf{20} (1949), no.~2, 279--285.
 A.~Goncharov,
 \emph{Volumes of hyperbolic manifolds and mixed Tate motives},
 J. Amer. Math. Soc. \textbf{12} (1999), no.~2, 569--618.
+
+\bibitem{JanssenVanLeeuwaarden2009}
+A.~J.~E.~M. Janssen and J.~S.~H. van Leeuwaarden,
+\emph{Equidistant sampling for the maximum of a Brownian motion with drift on a finite horizon},
+Electron. Commun. Probab. \textbf{14} (2009), 143--150.
 
 \bibitem{Jones1948}
 H.~L.~Jones,
@@ -1355,6 +1421,11 @@ arXiv:1706.08092.
 Z.~Kabluchko and D.~Zaporozhets,
 \emph{Absorption probabilities for Gaussian polytopes and regular spherical simplices},
 Adv. in Appl. Probab. \textbf{52} (2020), no.~2, 588--616.
+
+\bibitem{Kellerhals1995}
+R.~Kellerhals,
+\emph{Volumes in hyperbolic 5-space},
+Geom. Funct. Anal. \textbf{5} (1995), no.~4, 640--667.
 
 \bibitem{KLZ2017}
 Z.~Kabluchko, A.~E.~Litvak, and D.~Zaporozhets,

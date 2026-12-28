@@ -11,6 +11,8 @@
 # Compiled PDFs (rebuilt from the sources); the manuscript stays tracked
 *.pdf
 !paper/gaussian-maximum-polylogarithms.pdf
+!assets/quadrangulation-contour.pdf
+!assets/elliptical-maxima.pdf
 
 # Python
 __pycache__/
