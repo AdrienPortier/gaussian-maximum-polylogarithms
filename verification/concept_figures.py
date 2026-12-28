@@ -13,8 +13,8 @@ from matplotlib.patches import Polygon, FancyArrowPatch
 plt.rcParams.update({'font.family': 'serif', 'font.size': 11, 'text.usetex': True,
                      'text.latex.preamble': r'\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath}'})
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets')
-ROOT_FILL, EVEN_FILL, INK, GREY = '#b8d0eb', '#eef3f8', '#1f2328', '#57606a'
-HATCH_EDGE, STRICT_COL = '#8c959f', '#d95f02'
+ROOT_FILL, EVEN_FILL, INK, GREY = '#d3e5f9', '#f3f6fa', '#1f2328', '#57606a'
+HATCH_EDGE, STRICT_COL = '#9aa3ad', '#f47230'
 
 
 def quadrangulations(i, j):

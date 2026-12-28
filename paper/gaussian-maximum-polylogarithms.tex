@@ -11,14 +11,16 @@
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,patterns}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17, illustration/.style={
-  width=7.6cm, height=5.6cm, axis lines=left, axis line style={black!45,-}, tick style={black!45},
+  width=7.4cm, height=5.8cm, axis lines=left, axis line style={black!45,-}, tick style={black!45},
   grid=major, major grid style={black!10, line width=.4pt}, scaled ticks=false,
   tick label style={font=\footnotesize, /pgf/number format/fixed}, label style={font=\small}, title style={font=\small},
-  legend style={draw=none, fill=none, font=\footnotesize}, legend cell align=left}}
+  legend style={draw=black!16, fill=white, fill opacity=0.94, rounded corners=1.5pt, inner sep=2.5pt, font=\scriptsize}, legend cell align=left}}
 \definecolor{seriesone}{HTML}{257DE0}
 \definecolor{seriestwo}{HTML}{F47230}
 \definecolor{seriesthree}{HTML}{00B894}
-\tikzset{series/.style={line width=1.1pt, line join=round, line cap=round}, reference/.style={black!60, line width=.8pt, dash pattern=on 4pt off 2.7pt}}
+\definecolor{seriesfour}{HTML}{5B4B8A}
+\definecolor{seriesfive}{HTML}{A63A50}
+\tikzset{series/.style={line width=1.2pt, line join=round, line cap=round}, reference/.style={black!55, line width=.85pt, dash pattern=on 4pt off 2.7pt}}
 \usepackage{hyperref}
 
 \definecolor{linkcolor}{HTML}{0F4F9E}
@@ -73,9 +75,18 @@
 \maketitle
 
 \begin{abstract}
-Let $X_1,\dots,X_n$ be centered, jointly Gaussian variables, and let $r$ be the covariance rank of their differences. We express the expected maximum as a finite combination of multiple polylogarithms of weight at most $\lfloor(r-1)/2\rfloor$ when $r\ge1$. For independent standard Gaussian variables, the mean has a binomial expansion whose coefficients are independent of $n$. The cases $n=6$ and $n=7$ reduce to classical dilogarithms.
+We establish explicit formulas for the expected maximum $\EE[\max(X_1,\dots,X_n)]$---and for all product moments of the order statistics---of $n$ centered, jointly Gaussian variables with an arbitrary (possibly singular) covariance matrix. For independent standard Gaussian variables $G_1,\dots,G_n$, classical elementary formulas stop at $n=5$; for every $n\ge2$ we prove the binomial expansion
+\[
+\EE[\max(G_1,\dots,G_n)]=\frac1{\sqrt\pi}\sum_{k=1}^{\lfloor n/2\rfloor}\Bigl(\binom{n}{2k}+\ind{\{n=2k\}}\Bigr)C_k,
+\]
+with $C_1=\frac12$, $C_2=-\frac3\pi\arctan\frac1{\sqrt2}$, and, as the first non-elementary closed forms ($n=6,7$),
+\begin{align*}
+\EE[\max(G_1,\dots,G_6)]&=\frac{45}{2\sqrt\pi}\Bigl(\frac13-\frac2\pi\arctan\frac1{\sqrt2}+U_2\Bigr),\\
+\EE[\max(G_1,\dots,G_7)]&=\frac{315}{4\sqrt\pi}\Bigl(\frac2{15}-\frac4{3\pi}\arctan\frac1{\sqrt2}+U_2\Bigr),
+\end{align*}
+where $U_2$ is evaluated explicitly by the classical dilogarithm $\Li_2$. More generally, each $C_k$ is given by multiple polylogarithms of \emph{weight} $k-1$ ($1$ for $\log$ and $\arctan$, $2$ for $\Li_2$). For arbitrary covariances whose differences have rank $r\le n-1$, the weight is at most $\lfloor(r-1)/2\rfloor$ for the expected maximum (and $\lfloor r/2\rfloor$ for even moments), so fixed-rank models keep bounded weight for all $n$ (e.g., $L/(2\sqrt{2\pi})$ at rank $2$, where $L$ is the perimeter of the convex hull, and $\frac{n\sin(\pi/n)}{\sqrt{2\pi}}\to\sqrt{\pi/2}$ on the unit circle). A radial factor transfers all order-statistic product moments to elliptical laws, and in full rank $r=n-1$ a monodromy argument proves that the weight bound is optimal as a function of the covariance matrix (except for odd moments of an odd-sample median).
 
-The main identity evaluates a product of signs of consecutive differences of independent Gaussian variables. Its terms are indexed by quadrangulations of a polygon. We determine the domain of absolute convergence and give a common contour that defines each term at every ordered real configuration. The same identity yields moments and product moments of Gaussian order statistics, including singular covariance matrices. For an individual order statistic, a monodromy argument proves that the weight bound is optimal as a function of the covariance matrix, apart from the odd moments of an odd-sample median.
+The main tool is a self-contained spherical quadrangulation formula (a Gaussian counterpart of Rudenko's hyperbolic formula) for $\EE[\prod_{i=1}^{2q}\sgn(N_i-N_{i+1})]$, with its exact domain of absolute convergence and a single explicit contour evaluating every term at every ordered real configuration, including endpoint poles. For large $n$, we complement the exact formulas with an always-convergent positive-term series and with sharp asymptotics, including $\EE[\max(G_1,\dots,G_n)]=\sqrt{2\log n}-\frac{\log(4\pi\log n)-2\gamma}{2\sqrt{2\log n}}+o((\log n)^{-1/2})$.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Expected maximum, Gaussian vector, order statistics, variance of the maximum, orthant probability, multiple polylogarithm, orthoscheme, Schl\"afli function, cross-ratio.
@@ -111,20 +122,23 @@ Afonja~\cite{Afonja1972} reduced the expected maximum of affinely independent ce
 
 Our contribution starts from a self-contained proof of a quadrangulation formula (Theorem~\ref{thm:main}) for signed Gaussian orthant expectations $U(x_0,\dots,x_{2q+1})$. It combines Plackett's differential identity~\cite{Plackett1954} with a cancellation across polygon dissections. The proof gives the exact domain $\mathcal D$ of absolute convergence and a common contour that defines each term at every ordered real configuration. The Gaussian applications use this same formula for the expected maximum, arbitrary covariance matrices including singular ones, and product moments of order statistics. Table~\ref{tab:known} summarizes the comparison with earlier results.
 
-\begin{table}[ht]
-\centering\small
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}*{2}{>{\raggedright\arraybackslash}p{5.8cm}}@{}}
+\begin{table}[htbp]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.7cm}@{}}
 \toprule
-Question & Earlier results & This paper\\
+Setting & Earlier literature & Gap left open & This paper\\
 \midrule
-Orthoscheme calculations & Spherical Schl\"afli integrals~\cite{Aomoto1977} and quadrangulations for projective orthoschemes with a hyperbolic volume formula~\cite{Rudenko2023} & Direct quadrangulation identity for $U$, exact absolute-convergence domain, and one contour for all real configurations (Theorem~\ref{thm:main})\\\addlinespace[2pt]
-Gaussian expected maximum & Orthant reduction~\cite{Afonja1972} and edge-angle formula for Gaussian mean width~\cite{KabluchkoZaporozhets2017} & Binomial expansion in the i.i.d.\ case and explicit polylogarithmic edge angles of weight at most $\lfloor(r-1)/2\rfloor$ (Theorems~\ref{thm:iid} and~\ref{thm:general})\\\addlinespace[2pt]
-Order-statistic moments & Normal samples and spherical simplex contents~\cite{Ruben1954,BoseGupta1959} & Product moments for all centered Gaussian covariances and a sharp weight bound for single-statistic moments as functions of the full covariance (Theorems~\ref{thm:moments} and~\ref{thm:optimal})\\\addlinespace[2pt]
-Elliptical models & The radial representation~\cite{CambanisHuangSimons1981} and maximum moments for the multivariate Student law~\cite{Afonja1972} & Transfer of the Gaussian product-moment formulas to arbitrary integrable radial laws via~\eqref{eq:radial}\\
+Independent max, $n\le5$ & Elementary $\arctan$ formulas~\cite{Jones1948,Godwin1949,Afonja1972} & Stops at $n=5$ ($S^2$ triangles) & Recovered cleanly as weight $\le1$ (Example~\ref{ex:hexagon}, Table~\ref{tab:exact})\\\addlinespace[2pt]
+Independent max, $n=6,7$ & 4D orthant reduction~\cite{Afonja1972}; $S^3$ orthoscheme volume by $\Li_2$~\cite{Coxeter1935} & No explicit closed form in Gaussian maxima literature & Explicit closed form in classical $\Li_2$ inside the unit disc (Example~\ref{ex:hexagon}, \eqref{eq:S-dilog}--\eqref{eq:U2-dilog})\\\addlinespace[2pt]
+Independent max, $n\ge8$ & Orthant probabilities~\cite{Afonja1972}; spherical simplex contents~\cite{Ruben1954} & No unified expansion across all $n$; series diverges for $n\ge8$ & Binomial expansion in $n$-independent constants $C_k$ (Theorem~\ref{thm:iid}), contour~\eqref{eq:quad-contour}, positive series (Prop.~\ref{prop:series}), and sharp asymptotics (Prop.~\ref{prop:asymp})\\\addlinespace[2pt]
+Correlated / singular covariances & Nonsingular orthant reduction~\cite{Afonja1972}; edge--angle mean width~\cite{KabluchkoZaporozhets2017,KLZ2017}; orthoscheme dissections~\cite{Abrahamson1964,MiwaHayterKuriki2003} & External angles remain unevaluated orthant probabilities & Explicit polylogarithmic edge-angle formula valid for singular covariances, weight $\le\lfloor(r-1)/2\rfloor$ depending only on rank $r$ (Theorem~\ref{thm:general})\\\addlinespace[2pt]
+Orthoscheme quadrangulation formula & Schl\"afli integrals~\cite{Aomoto1977}; trilogarithms in $\mathbb H^5$~\cite{Kellerhals1995}; hyperbolic / projective quadrangulations~\cite{Goncharov1999,Rudenko2023} & Hyperbolic/motive setting; no Gaussian convergence domain or real-slice contour & Self-contained Gaussian proof via Plackett~\cite{Plackett1954}, real series, exact domain $\mathcal D$, and single contour $\gamma$ handling endpoint poles (Theorem~\ref{thm:main})\\\addlinespace[2pt]
+Order-statistic moments \& optimality & Low moments and hyperspherical contents for i.i.d.\ samples~\cite{Jones1948,Godwin1949,Ruben1954,BoseGupta1959} & No general covariance formula; no weight lower bound & All product moments for any centered covariance (Theorem~\ref{thm:moments}, Prop.~\ref{prop:iidmoments}) and matching monodromy lower bound in full rank (Theorem~\ref{thm:optimal})\\\addlinespace[2pt]
+Elliptical / radial models & Radial representation~\cite{CambanisHuangSimons1981}; multivariate Student maximum~\cite{Afonja1972} & Treated case by case & Direct transfer of all Gaussian product moments to arbitrary integrable radial laws via~\eqref{eq:radial}\\
 \bottomrule
 \end{tabular}
-\caption{Earlier ingredients and the results they support in this paper. The weight lower bound applies to functions on open sets of covariance matrices.}\label{tab:known}
+\caption{Detailed comparison with the literature across the seven main settings treated in this paper. The weight counts iterated integrations ($1$ for $\log$/$\arctan$, $2$ for $\Li_2$); the lower bound in Theorem~\ref{thm:optimal} applies to functions on open sets of covariance matrices.}\label{tab:known}
 \end{table}
 
 \subsection{Quadrangulations and ordered Gaussian variables}
@@ -231,8 +245,39 @@ Here $G_\gamma(b_1,\dots,b_q)$ integrates $\prod_{j=1}^q dt_j/(t_j-b_j)$ over po
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{../assets/quadrangulation-contour.pdf}
-\caption{An inner letter for the subpolygon $H=(0,1,2,7,8,9)$ as the configuration moves along $(x_0,1,2,\ldots,8,10)$. The positive letter $a=C(H)^{-1/2}$ lies inside the real segment at $x_0=-1$ and reaches $1$ at the i.i.d.\ configuration for $n=10$. The contour passes above a pole inside the segment. When the inner pole reaches $1$, the outer kernel stays bounded and the integral remains convergent.}\label{fig:contour}
+\begin{tikzpicture}
+\begin{axis}[illustration, name=left, width=7.4cm, height=5.8cm,
+  title={A pole reaches the endpoint},
+  xlabel={leftmost point $x_0$}, ylabel={letter $a=C(H)^{-1/2}$},
+  xmin=-2.1, xmax=0.72, ymin=0.54, ymax=1.72,
+  xtick={-2,-1,0,0.5}]
+  \addplot[reference] coordinates {(-2.1,1) (0.72,1)};
+  \addplot[seriestwo, series] coordinates {(-2.000,0.6325) (-1.940,0.6373) (-1.880,0.6423) (-1.819,0.6475) (-1.759,0.6528) (-1.699,0.6584) (-1.639,0.6641) (-1.578,0.6701) (-1.518,0.6763) (-1.458,0.6828) (-1.398,0.6895) (-1.337,0.6964) (-1.277,0.7037) (-1.217,0.7113) (-1.157,0.7192) (-1.097,0.7275) (-1.036,0.7362) (-0.976,0.7453) (-0.916,0.7548) (-0.856,0.7649) (-0.795,0.7754) (-0.735,0.7866) (-0.675,0.7983) (-0.615,0.8108) (-0.555,0.8240) (-0.494,0.8380) (-0.434,0.8530) (-0.374,0.8690) (-0.314,0.8861) (-0.253,0.9045) (-0.193,0.9243) (-0.133,0.9457) (-0.073,0.9690) (-0.012,0.9944) (0.048,1.0223) (0.108,1.0531) (0.168,1.0872) (0.228,1.1254) (0.289,1.1684) (0.349,1.2175) (0.409,1.2740) (0.469,1.3401) (0.530,1.4188) (0.590,1.5146) (0.650,1.6345)};
+  \addplot[only marks, mark=*, mark size=2.3pt, draw=white, fill=seriestwo] coordinates {(-1,0.7416) (0,1)};
+  \node[below=3pt, font=\footnotesize] at (axis cs:-1,0.7416) {$x_0=-1$};
+  \node[anchor=east, font=\footnotesize] (x0lbl) at (axis cs:-0.25,1.32) {$x_0=0$ ($n=10$)};
+  \draw[seriestwo, line width=.65pt] (x0lbl.east) -- (axis cs:-0.04,1.03);
+\end{axis}
+\begin{axis}[illustration, at={(left.outer east)}, anchor=outer west, xshift=5mm,
+  width=7.1cm, height=5.8cm,
+  title={One contour for both configurations},
+  xlabel={$\operatorname{Re} t$}, ylabel={$\operatorname{Im} t$},
+  xmin=-0.12, xmax=1.35, ymin=-0.20, ymax=0.66,
+  xtick={0,0.5,1}, ytick={0,0.25,0.5}]
+  \draw[black!35, line width=.6pt] (axis cs:-0.12,0) -- (axis cs:1.35,0);
+  \draw[black!35, line width=.6pt] (axis cs:0,-0.20) -- (axis cs:0,0.66);
+  \draw[seriesone, line width=1.4pt] (axis cs:0,0) -- (axis cs:0.5,0.5) -- (axis cs:1,0);
+  \draw[-{Stealth[length=2.3mm]}, seriesone, line width=1.2pt] (axis cs:0.20,0.20) -- (axis cs:0.32,0.32);
+  \draw[-{Stealth[length=2.3mm]}, seriesone, line width=1.2pt] (axis cs:0.68,0.32) -- (axis cs:0.80,0.20);
+  \node[above=2pt, font=\small, text=seriesone] at (axis cs:0.52,0.50) {$\gamma$};
+  \fill[seriesone] (axis cs:0,0) circle (2pt);
+  \fill[seriestwo, draw=white, line width=.6pt] (axis cs:0.7416,0) circle (2.6pt);
+  \fill[white, draw=seriestwo, line width=1.2pt] (axis cs:1,0) circle (2.8pt);
+  \node[below=4pt, font=\footnotesize, text=seriestwo!90!black] at (axis cs:0.68,0) {$a(-1)$};
+  \node[below=4pt, font=\footnotesize, text=seriestwo!90!black] at (axis cs:1.08,0) {$a(0)=1$};
+\end{axis}
+\end{tikzpicture}
+\caption{An inner letter for the subpolygon $H=(0,1,2,7,8,9)$ as the configuration moves along $(x_0,1,2,\ldots,8,10)$. The positive letter $a=C(H)^{-1/2}$ lies inside the real segment at $x_0=-1$ and reaches $1$ at the i.i.d.\ configuration for $n=10$. The contour $\gamma$ passes above any pole inside the segment; when the inner pole reaches $1$, the outer kernel stays bounded and the integral remains convergent.}\label{fig:contour}
 \end{figure}
 
 \begin{example}[Weight $q=1$: a single quadrilateral]\label{ex:q1}
@@ -262,12 +307,12 @@ U(0,1,2,4)=-\frac2\pi\arctan\frac1{\sqrt2}.
 \begin{tikzpicture}[font=\small]
 % Panel (a): one hexagon quadrangulation and its tree
 \begin{scope}[shift={(0,0)}]
-  \node[anchor=west, font=\bfseries\small] at (-2.2,2.15) {(a) Quadrangulation and tree ($q=2$)};
+  \node[anchor=west, font=\small] at (-2.2,2.15) {(a) Quadrangulation and tree ($q=2$)};
   \foreach \i/\w in {0/240,1/180,2/120,3/60,4/0,5/300} \coordinate (p\i) at (\w:1.45);
-  \fill[seriesone!22] (p0)--(p1)--(p4)--(p5)--cycle;
+  \fill[seriesone!20] (p0)--(p1)--(p4)--(p5)--cycle;
   \fill[pattern=north east lines, pattern color=black!35] (p1)--(p2)--(p3)--(p4)--cycle;
   \draw[black!80, line width=.7pt] (p0)--(p1)--(p2)--(p3)--(p4)--(p5);
-  \draw[black, line width=2.1pt, line cap=round] (p5)--(p0);
+  \draw[black, line width=2.0pt, line cap=round] (p5)--(p0);
   \draw[seriesone, line width=1.15pt] (p1)--(p4);
   \foreach \i/\w in {0/240,1/180,2/120,3/60,4/0,5/300} \node at (\w:1.75) {$\i$};
   \coordinate (croot) at (0,-0.63);
@@ -280,7 +325,7 @@ U(0,1,2,4)=-\frac2\pi\arctan\frac1{\sqrt2}.
   \node[fill=white, inner sep=1.5pt, rounded corners=1pt, font=\footnotesize] at (0.80,0.63) {child, $k$};
   \node[fill=white, inner sep=1.2pt, rounded corners=1pt, font=\footnotesize, text=seriesone!90!black] at (0.55,0.0) {$k\le l$};
   % Legend
-  \fill[seriesone!22, draw=black!75] (-2.1,-2.25) rectangle (-1.75,-2.00);
+  \fill[seriesone!20, draw=black!75] (-2.1,-2.25) rectangle (-1.75,-2.00);
   \node[anchor=west, font=\footnotesize] at (-1.68,-2.12) {root (even, $\eps=+1$)};
   \fill[pattern=north east lines, pattern color=black!45, draw=black!75] (1.65,-2.25) rectangle (2.00,-2.00);
   \node[anchor=west, font=\footnotesize] at (2.07,-2.12) {odd ($\eps=-1$)};
@@ -288,7 +333,7 @@ U(0,1,2,4)=-\frac2\pi\arctan\frac1{\sqrt2}.
 
 % Panel (b): number line and cross-ratios for (0,1,2,3,4,6)
 \begin{scope}[shift={(5.45,0.15)}]
-  \node[anchor=west, font=\bfseries\small] at (-0.4,2.00) {(b) Points $(x_0,\dots,x_5)=(0,1,2,3,4,6)$ and cross-ratios};
+  \node[anchor=west, font=\small] at (-0.4,2.00) {(b) Points $(x_0,\dots,x_5)=(0,1,2,3,4,6)$ and cross-ratios};
   \draw[black!80, line width=.9pt] (-0.25,0.25) -- (6.35,0.25);
   \foreach \i/\x in {0/0,1/1,2/2,3/3,4/4,5/6}{
     \draw[black!80, line width=.9pt] (\x,0.13) -- (\x,0.37);
@@ -310,7 +355,7 @@ U(0,1,2,4)=-\frac2\pi\arctan\frac1{\sqrt2}.
 
 % Panel (c): real factor table and resulting double sum
 \begin{scope}[shift={(-2.2,-3.45)}]
-  \node[anchor=west, font=\bfseries\small] at (0,0.45) {(c) Reading the real factors in Theorem~\ref{thm:main}};
+  \node[anchor=west, font=\small] at (0,0.45) {(c) Reading the real factors in Theorem~\ref{thm:main}};
   \node[anchor=north west, inner sep=0pt] at (0,0.15) {%
     \small
     \begin{tabular}{@{}lcccc@{}}
@@ -492,7 +537,12 @@ where $L$ is the perimeter of the convex hull of $\mathbf a_1,\dots,\mathbf a_n$
 \end{example}
 
 \begin{example}[Worked correlated case: four-point Brownian motion]\label{ex:brownian4}
-Consider a standard Brownian motion sampled at times $0,1,2,3$. Then $D_{ij}=|i-j|$. For instance, conditioning on $B_1=0$ gives covariance $\bigl(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\bigr)$ for $(-B_2,-B_3)$, so the associated orthant probability is $\tfrac14+(2\pi)^{-1}\arcsin(1/\sqrt2)=\tfrac38$. The six conditional probabilities in the pair formula are
+Consider a standard Brownian motion sampled at times $0,1,2,3$: $(X_0,X_1,X_2,X_3)=(0,B_1,B_2,B_3)$, so that $\Cov(X_i,X_j)=\min(i,j)$ and $D_{ij}=|i-j|$ ($r=3$, $m=2$). In Theorem~\ref{thm:general}, formula~\eqref{eq:V} together with~\eqref{eq:q1} gives $V(0,S_1,S_0)=\frac14\bigl(1-\frac2\pi\arctan\sqrt{S_1/(S_0-S_1)}\bigr)$. Taking unit weights $\lambda_k=1$ for the pair $(0,1)$ ($D_{01}=1$), conditioning on $B_1=0$ gives covariance $\bigl(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\bigr)$ for $(Y_2,Y_3)=(-B_2,-B_3)$ and $S_0=\Var(Y_2+Y_3)=5$:
+\begin{itemize}
+\item $\sigma=(2,3)$: $S_1=\Var(Z\mid Y_2)=1$, $\eps(2,3)=+1$, $V(0,1,5)=\frac14(1-\frac2\pi\arctan\frac12)$;
+\item $\sigma=(3,2)$: $S_1=\Var(Z\mid Y_3)=\frac12$, $\eps(3,2)=+1$, $V(0,\frac12,5)=\frac14(1-\frac2\pi\arctan\frac13)$.
+\end{itemize}
+Since $\arctan\frac12+\arctan\frac13=\frac\pi4$, the inner sum for $(0,1)$ equals $\frac38$ (matching $\frac14+\frac1{2\pi}\arcsin\frac1{\sqrt2}$). Repeating this calculation yields the six conditional orthant probabilities:
 \[
 \begin{array}{c|cccccc}
 (i,j)&(0,1)&(0,2)&(0,3)&(1,2)&(1,3)&(2,3)\\
@@ -500,7 +550,7 @@ Consider a standard Brownian motion sampled at times $0,1,2,3$. Then $D_{ij}=|i-
 \PP(\mathbf Y>0)&3/8&1/4&1/3&1/4&1/4&3/8 .
 \end{array}
 \]
-Substituting gives $\EE[\max(0,B_1,B_2,B_3)]=(1+1/\sqrt2+1/\sqrt3)/\sqrt{2\pi}\approx0.911367$. This agrees with Spitzer's identity for the equally spaced grid, which gives $\EE[\max_{0\le j\le m}B_{jh}]=\sqrt{h/(2\pi)}\sum_{j=1}^m j^{-1/2}$~\cite{JanssenVanLeeuwaarden2009}. The pair formula also applies to irregular grids.
+Substituting into~\eqref{eq:general} gives $\EE[\max(0,B_1,B_2,B_3)]=(1+1/\sqrt2+1/\sqrt3)/\sqrt{2\pi}\approx0.911367$. This agrees with Spitzer's identity on an equidistant grid, $\EE[\max_{0\le j\le m}B_{jh}]=\sqrt{h/(2\pi)}\sum_{j=1}^m j^{-1/2}$~\cite{JanssenVanLeeuwaarden2009}, while Theorem~\ref{thm:general} also applies to arbitrary irregular grids.
 \end{example}
 
 \begin{figure}[ht]
@@ -657,13 +707,13 @@ $8$ & $1.423600$ & $2.399535$ & $0.372897$ & $3$ & $2$\\
 \end{table}
 
 \paragraph{Elliptically distributed vectors.}
-In the standard radial representation of an elliptical law~\cite{CambanisHuangSimons1981}, let $\mathbf U$ be uniform on $S^{d-1}$, let $R\ge0$ be independent of $\mathbf U$, and write $\mathbf X=R A\mathbf U$ with a fixed matrix $A$. For any order-statistic product of degree $p$, its moment is the corresponding Gaussian moment for $A\mathbf G$ multiplied by
+In the standard radial representation of an elliptical law~\cite{CambanisHuangSimons1981}, let $\mathbf U$ be uniform on $S^{d-1}$, let $R\ge0$ be independent of $\mathbf U$, and write $\mathbf X=R\,\mathbf A\mathbf U$ with a fixed matrix $\mathbf A$. For any order-statistic product of degree $p$, its moment is the corresponding Gaussian moment for $\mathbf A\mathbf G$ multiplied by
 \begin{equation}\label{eq:radial}
 \frac{\EE[R^p]}{2^{p/2}\Gamma((d+p)/2)/\Gamma(d/2)} ,
 \end{equation}
-provided $\EE[R^p]<\infty$. Indeed, order statistics commute with multiplication by a nonnegative scalar, and a standard Gaussian vector has the polar representation $\mathbf G\stackrel d=\chi_d\mathbf U$ with independent radius and direction. In particular, if $\mathbf X$ has the multivariate Student distribution obtained by multiplying $A\mathbf G$ by the independent scale $(\nu/S)^{1/2}$ with $S\sim\chi_\nu^2$, the factor is $(\nu/2)^{p/2}\Gamma((\nu-p)/2)/\Gamma(\nu/2)$ for $p<\nu$. Afonja~\cite{Afonja1972} treated moments of the maximum in this Student model. Formula~\eqref{eq:radial} transfers the order-statistic product moments to any independent radial law.
+provided $\EE[R^p]<\infty$. Indeed, order statistics commute with multiplication by a nonnegative scalar, and a standard Gaussian vector has the polar representation $\mathbf G\stackrel d=\chi_d\mathbf U$ with independent radius and direction. In particular, if $\mathbf X$ has the multivariate Student distribution obtained by multiplying $\mathbf A\mathbf G$ by the independent scale $(\nu/S)^{1/2}$ with $S\sim\chi_\nu^2$, the factor is $(\nu/2)^{p/2}\Gamma((\nu-p)/2)/\Gamma(\nu/2)$ for $p<\nu$. Afonja~\cite{Afonja1972} treated moments of the maximum in this Student model. Formula~\eqref{eq:radial} transfers the order-statistic product moments to any independent radial law.
 
-For example, let the rows of $A$ be $n$ equally spaced directions on the unit circle. The angular distance to the nearest row is uniform on $[0,\pi/n]$. The maximum has moment $\EE[R^p]\frac n\pi\int_0^{\pi/n}\cos^p(t)\,dt$, an elementary expression for each integer $p\ge1$ with finite $\EE[R^p]$. If $\EE[R^2]=2$, all the radial laws have the same covariance matrix $AA^\mathsf T$, and the first two moments of the maximum $M_n$ are
+For example, let the rows of $\mathbf A$ be $n$ equally spaced directions on the unit circle. The angular distance to the nearest row is uniform on $[0,\pi/n]$. The maximum has moment $\EE[R^p]\frac n\pi\int_0^{\pi/n}\cos^p(t)\,dt$, an elementary expression for each integer $p\ge1$ with finite $\EE[R^p]$. If $\EE[R^2]=2$, all the radial laws have the same covariance matrix $\mathbf A\mathbf A^\top$, and the first two moments of the maximum $M_n$ are
 \[
 \EE[M_n]=\EE[R]\frac{\sin(\pi/n)}{\pi/n},
 \qquad
@@ -673,8 +723,32 @@ Figure~\ref{fig:elliptical} compares three choices of radius.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{../assets/elliptical-maxima.pdf}
-\caption{Exact means and variances for three radial laws with the same covariance matrix at each $n$. The radii are $\sqrt{2}$, $\chi_2$, and $\chi_2/\sqrt{S}$ with $S\sim\chi_3^2$ independent of $\chi_2$ (a covariance-normalized multivariate Student law). Their respective mean radii are $\sqrt{2}$, $\sqrt{\pi/2}$, and $1$. The second moment of the maximum is shared, so the different means also produce different variances.}\label{fig:elliptical}
+\begin{tikzpicture}
+\begin{axis}[illustration, name=left, width=7.4cm, height=5.8cm,
+  title={Expected maximum},
+  xlabel={number $n$ of directions}, ylabel={$\EE[M_n]$},
+  xmode=log, xmin=2.8, xmax=68, ymin=0.76, ymax=1.47,
+  xtick={3,4,8,16,32,64}, xticklabels={3,4,8,16,32,64},
+  minor x tick num=0]
+  \addplot[seriesthree, series] coordinates {(3,1.1695) (4,1.2732) (5,1.3230) (6,1.3505) (8,1.3781) (10,1.3911) (12,1.3981) (16,1.4051) (20,1.4084) (24,1.4102) (32,1.4119) (48,1.4132) (64,1.4136)};
+  \addplot[seriesone, series, densely dashed] coordinates {(3,1.0365) (4,1.1284) (5,1.1725) (6,1.1968) (8,1.2213) (10,1.2328) (12,1.2390) (16,1.2453) (20,1.2482) (24,1.2497) (32,1.2513) (48,1.2524) (64,1.2528)};
+  \addplot[seriestwo, series, dashdotted] coordinates {(3,0.8270) (4,0.9003) (5,0.9355) (6,0.9549) (8,0.9745) (10,0.9836) (12,0.9886) (16,0.9936) (20,0.9959) (24,0.9971) (32,0.9984) (48,0.9993) (64,0.9996)};
+\end{axis}
+\begin{axis}[illustration, at={(left.outer east)}, anchor=outer west, xshift=5mm,
+  width=7.1cm, height=5.8cm,
+  title={Variance of the maximum},
+  xlabel={number $n$ of directions}, ylabel={$\Var(M_n)$},
+  xmode=log, xmin=2.8, xmax=68, ymin=-0.03, ymax=1.08,
+  xtick={3,4,8,16,32,64}, xticklabels={3,4,8,16,32,64},
+  minor x tick num=0,
+  legend style={at={(0.97,0.68)}, anchor=east}]
+  \addplot[seriesthree, series] coordinates {(3,0.0457) (4,0.0155) (5,0.0065) (6,0.0032) (8,0.0010) (10,0.0004) (12,0.0002) (16,0.0001) (20,0.0000) (24,0.0000) (32,0.0000) (48,0.0000) (64,0.0000)};
+  \addplot[seriesone, series, densely dashed] coordinates {(3,0.3392) (4,0.3634) (5,0.3822) (6,0.3946) (8,0.4086) (10,0.4157) (12,0.4197) (16,0.4238) (20,0.4257) (24,0.4268) (32,0.4278) (48,0.4286) (64,0.4289)};
+  \addplot[seriestwo, series, dashdotted] coordinates {(3,0.7296) (4,0.8261) (5,0.8817) (6,0.9151) (8,0.9507) (10,0.9680) (12,0.9776) (16,0.9873) (20,0.9918) (24,0.9943) (32,0.9968) (48,0.9986) (64,0.9992)};
+  \legend{Uniform on a circle, Gaussian, {Student (3 d.f.)}}
+\end{axis}
+\end{tikzpicture}
+\caption{Exact means and variances for three radial laws with the same covariance matrix $\mathbf A\mathbf A^\top$ at each $n$. The radii are $\sqrt{2}$, $\chi_2$, and $\chi_2/\sqrt{S}$ with $S\sim\chi_3^2$ independent of $\chi_2$ (a covariance-normalized multivariate Student law). Their respective mean radii are $\sqrt{2}$, $\sqrt{\pi/2}$, and $1$. The second moment of the maximum is shared, so the different means also produce different variances.}\label{fig:elliptical}
 \end{figure}
 
 \subsection{Optimality of the weight}
@@ -772,34 +846,34 @@ Figures~\ref{fig:regimes} and~\ref{fig:example} compare these regimes quantitati
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
-\begin{axis}[illustration, name=left, width=7.5cm, height=6.3cm,
+\begin{axis}[illustration, name=left, width=7.4cm, height=5.8cm,
   title={Independent variables and formula regimes},
   xlabel={number $n$ of variables}, ylabel={expected maximum},
   xmode=log, xmin=1.8, xmax=130000, ymin=0, ymax=5.2,
-  legend style={at={(0.03,0.97)}, anchor=north west, fill=white, fill opacity=0.9, font=\scriptsize}]
+  legend style={at={(0.03,0.97)}, anchor=north west}]
   % Regime shading
-  \fill[seriesthree!12] (axis cs:1.8,0) rectangle (axis cs:5.5,5.2);
-  \fill[seriestwo!14] (axis cs:5.5,0) rectangle (axis cs:7.5,5.2);
-  \fill[black!5] (axis cs:7.5,0) rectangle (axis cs:130000,5.2);
+  \fill[seriesthree!11] (axis cs:1.8,0) rectangle (axis cs:5.5,5.2);
+  \fill[seriestwo!13] (axis cs:5.5,0) rectangle (axis cs:7.5,5.2);
+  \fill[black!4] (axis cs:7.5,0) rectangle (axis cs:130000,5.2);
   \draw[seriesthree!70!black, dotted, line width=.7pt] (axis cs:5.5,0) -- (axis cs:5.5,5.2);
   \draw[seriestwo!85!black, dotted, line width=.7pt] (axis cs:7.5,0) -- (axis cs:7.5,5.2);
-  \node[anchor=south, font=\tiny, text=seriesthree!75!black, align=center] at (axis cs:3.1,2.25) {$n\le5$\\elem.};
+  \node[anchor=south, font=\tiny, text=seriesthree!75!black, align=center] at (axis cs:3.0,2.20) {$n\le5$\\elem.};
   \node[anchor=west, font=\tiny, text=seriestwo!85!black] (li2lbl) at (axis cs:20,1.28) {$n=6,7$: $\Li_2$};
   \draw[-{Stealth[length=1.4mm]}, seriestwo!85!black, line width=.5pt] (li2lbl.west) -- (axis cs:6.8,1.15);
-  \node[anchor=south, font=\tiny, text=black!65, align=center] at (axis cs:1500,0.18) {$n\ge8$: weight $\ge3$ in this expansion\\(contour evaluation)};
+  \node[anchor=south, font=\tiny, text=black!65, align=center] at (axis cs:1800,0.18) {$n\ge8$: weight $\ge3$ in this expansion\\(contour evaluation)};
   % Curves
   \addplot[reference] coordinates {(2,1.1774) (3,1.4823) (4,1.6651) (5,1.7941) (6,1.8930) (7,1.9728) (8,2.0393) (10,2.1460) (15,2.3273) (20,2.4477) (30,2.6081) (50,2.7971) (100,3.0349) (200,3.2552) (500,3.5255) (1000,3.7169) (2000,3.8989) (5000,4.1273) (10000,4.2919) (20000,4.4505) (50000,4.6518) (100000,4.7985)};
-  \addplot[seriestwo, series, densely dashed, line width=1.1pt] coordinates {(2,0.7485) (3,0.9862) (4,1.1537) (5,1.2779) (6,1.3754) (7,1.4551) (8,1.5223) (10,1.6309) (15,1.8175) (20,1.9424) (30,2.1096) (50,2.3072) (100,2.5565) (200,2.7877) (500,3.0712) (1000,3.2718) (2000,3.4623) (5000,3.7010) (10000,3.8729) (20000,4.0382) (50000,4.2479) (100000,4.4005)};
+  \addplot[seriestwo, series, densely dashed] coordinates {(2,0.7485) (3,0.9862) (4,1.1537) (5,1.2779) (6,1.3754) (7,1.4551) (8,1.5223) (10,1.6309) (15,1.8175) (20,1.9424) (30,2.1096) (50,2.3072) (100,2.5565) (200,2.7877) (500,3.0712) (1000,3.2718) (2000,3.4623) (5000,3.7010) (10000,3.8729) (20000,4.0382) (50000,4.2479) (100000,4.4005)};
   \addplot[seriesone, series, mark=*, mark size=1.4pt] coordinates {(2,0.5642) (3,0.8463) (4,1.0294) (5,1.1630) (6,1.2672) (7,1.3522) (8,1.4236) (10,1.5388) (15,1.7359) (20,1.8675) (30,2.0428) (50,2.2491) (100,2.5076) (200,2.7460) (500,3.0367) (1000,3.2414) (2000,3.4353) (5000,3.6776) (10000,3.8516) (20000,4.0188) (50000,4.2305) (100000,4.3843)};
   \legend{bound $\sqrt{2\log n}$, {two-term asymp.~\eqref{eq:asymp-iid}}, {exact $\EE[\max(G_1,\dots,G_n)]$}}
 \end{axis}
-\begin{axis}[illustration, at={(left.outer east)}, anchor=outer west, xshift=4mm,
-  width=7.1cm, height=6.3cm,
+\begin{axis}[illustration, at={(left.outer east)}, anchor=outer west, xshift=5mm,
+  width=7.1cm, height=5.8cm,
   title={Relative error of asymptotic formulas},
   xlabel={number $n$ of variables}, ylabel={relative error (\%)},
   xmode=log, ymode=log, xmin=4.5, xmax=130000, ymin=0.25, ymax=80,
   ytick={0.5,1,2,5,10,20,50}, yticklabels={0.5,1,2,5,10,20,50},
-  legend style={at={(0.97,0.97)}, anchor=north east, fill=white, fill opacity=0.9, font=\scriptsize}]
+  legend style={at={(0.97,0.97)}, anchor=north east}]
   \addplot[reference, mark=square*, mark size=1.4pt] coordinates {(5,54.27) (6,49.39) (7,45.90) (8,43.25) (10,39.46) (15,34.06) (20,31.07) (30,27.68) (50,24.37) (100,21.03) (200,18.54) (500,16.10) (1000,14.67) (2000,13.50) (5000,12.23) (10000,11.43) (20000,10.74) (50000,9.96) (100000,9.45)};
   \addplot[seriestwo, series, mark=*, mark size=1.5pt] coordinates {(5,9.88) (6,8.54) (7,7.61) (8,6.94) (10,5.99) (15,4.70) (20,4.01) (30,3.27) (50,2.59) (100,1.95) (200,1.52) (500,1.14) (1000,0.94) (2000,0.79) (5000,0.64) (10000,0.55) (20000,0.48) (50000,0.41) (100000,0.37)};
   \draw[black!35, dashed, line width=.6pt] (axis cs:4.5,1) -- (axis cs:130000,1);
@@ -815,33 +889,38 @@ Figure~\ref{fig:example} contrasts all correlation and rank structures (left) wi
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
-\begin{axis}[illustration, name=left, width=7.5cm, height=6.4cm,
+\begin{axis}[illustration, name=left, width=7.4cm, height=5.8cm,
   title={Dependence and low-rank structures},
   xlabel={number $n$ of variables}, ylabel={expected maximum},
   xmode=log, xmin=1.8, xmax=130000, ymin=0, ymax=5.2,
-  legend style={at={(0.02,0.98)}, anchor=north west, fill=white, fill opacity=0.9, font=\scriptsize}]
+  legend style={at={(0.03,0.97)}, anchor=north west}]
   \addplot[seriesone, series, mark=*, mark size=1.3pt] coordinates {(2,0.5642) (3,0.8463) (5,1.1630) (10,1.5388) (20,1.8675) (50,2.2491) (100,2.5076) (200,2.7460) (500,3.0367) (1000,3.2414) (2000,3.4353) (5000,3.6776) (10000,3.8516) (20000,4.0188) (50000,4.2305) (100000,4.3843)};
   \addplot[seriestwo, series, mark=square*, mark size=1.2pt] coordinates {(2,0.1784) (3,0.3014) (5,0.4820) (10,0.7790) (20,1.1315) (50,1.6375) (100,2.0056) (200,2.3396) (500,2.7267) (1000,2.9850) (2000,3.2200) (5000,3.5031) (10000,3.7007) (20000,3.8869) (50000,4.1187) (100000,4.2849)};
   \addplot[seriesthree, series, mark=triangle*, mark size=1.6pt] coordinates {(2,0.0564) (3,0.0962) (5,0.1566) (10,0.2634) (20,0.4090) (50,0.6823) (100,0.9624) (200,1.3025) (500,1.8004) (1000,2.1674) (2000,2.5022) (5000,2.8910) (10000,3.1504) (20000,3.3863) (50000,3.6701) (100000,3.8681)};
-  \addplot[black!60, series, mark=diamond*, mark size=1.6pt] coordinates {(2,0.3989) (3,0.5984) (5,0.8223) (10,1.0881) (20,1.3205) (50,1.5903) (100,1.7731) (200,1.9417) (500,2.1473) (1000,2.2920) (2000,2.4292) (5000,2.6004) (10000,2.7235) (20000,2.8417) (50000,2.9914) (100000,3.1002)};
-  \addplot[violet!80!black, series, mark=pentagon*, mark size=1.4pt] coordinates {(2,0.7576) (3,1.0356) (5,1.2543) (10,1.4258) (20,1.5117) (50,1.5624) (100,1.5791) (200,1.5874) (500,1.5924) (1000,1.5941) (2000,1.5949) (5000,1.5954) (10000,1.5956) (100000,1.5957)};
-  \addplot[red!75!black, series, densely dashed, line width=1.1pt] coordinates {(2,0.7979) (3,1.0365) (5,1.1725) (10,1.2328) (20,1.2482) (50,1.2525) (100,1.2531) (200,1.2533) (500,1.2533) (1000,1.2533) (10000,1.2533) (100000,1.2533)};
-  \draw[violet!55!black, dotted, line width=.65pt] (axis cs:200,1.5958) -- (axis cs:130000,1.5958);
-  \node[anchor=south east, font=\tiny, text=violet!75!black] at (axis cs:120000,1.62) {$\sqrt{8/\pi}$ ($r=3$)};
-  \draw[red!60!black, dotted, line width=.65pt] (axis cs:200,1.2533) -- (axis cs:130000,1.2533);
-  \node[anchor=north east, font=\tiny, text=red!75!black] at (axis cs:120000,1.22) {$\sqrt{\pi/2}$ ($r=2$)};
+  \addplot[black!55, series, mark=diamond*, mark size=1.6pt] coordinates {(2,0.3989) (3,0.5984) (5,0.8223) (10,1.0881) (20,1.3205) (50,1.5903) (100,1.7731) (200,1.9417) (500,2.1473) (1000,2.2920) (2000,2.4292) (5000,2.6004) (10000,2.7235) (20000,2.8417) (50000,2.9914) (100000,3.1002)};
+  \addplot[seriesfour, series, mark=pentagon*, mark size=1.4pt] coordinates {(2,0.7576) (3,1.0356) (5,1.2543) (10,1.4258) (20,1.5117) (50,1.5624) (100,1.5791) (200,1.5874) (500,1.5924) (1000,1.5941) (2000,1.5949) (5000,1.5954) (10000,1.5956) (100000,1.5957)};
+  \addplot[seriesfive, series, densely dashed] coordinates {(2,0.7979) (3,1.0365) (5,1.1725) (10,1.2328) (20,1.2482) (50,1.2525) (100,1.2531) (200,1.2533) (500,1.2533) (1000,1.2533) (10000,1.2533) (100000,1.2533)};
+  \draw[seriesfour!75!black, dotted, line width=.65pt] (axis cs:200,1.5958) -- (axis cs:130000,1.5958);
+  \node[anchor=south east, font=\tiny, text=seriesfour] at (axis cs:120000,1.62) {$\sqrt{8/\pi}$ ($r=3$)};
+  \draw[seriesfive!80!black, dotted, line width=.65pt] (axis cs:200,1.2533) -- (axis cs:130000,1.2533);
+  \node[anchor=north east, font=\tiny, text=seriesfive] at (axis cs:120000,1.22) {$\sqrt{\pi/2}$ ($r=2$)};
   \legend{independent, {AR(1) $0.9^{|i-j|}$}, {AR(1) $0.99^{|i-j|}$}, {equicorr.\ $0.5$}, {rank $r=3$ ($S^2$)}, {rank $r=2$ ($S^1$)}}
 \end{axis}
-\begin{axis}[illustration, at={(left.outer east)}, anchor=outer west, xshift=4mm,
-  width=7.1cm, height=6.4cm,
+\begin{axis}[illustration, at={(left.outer east)}, anchor=outer west, xshift=5mm,
+  width=7.1cm, height=5.8cm,
   title={Quadrangulations per polygon},
   xlabel={number $n$ of variables ($n=2q+2$)}, ylabel={number of quadrangulations},
   ymode=log, xmin=3, xmax=31, ymin=0.6, ymax=5e9,
   xtick={4,6,8,10,14,18,22,26,30},
-  legend style={at={(0.03,0.97)}, anchor=north west, fill=white, fill opacity=0.9, font=\scriptsize}]
-  \addplot[seriesone, series, mark=*, mark size=1.6pt] coordinates {(4,1) (6,3) (8,12) (10,55) (12,273) (14,1428) (16,7752) (18,43263) (20,246675) (22,1430715) (24,8414640) (26,50067108) (28,300830572) (30,1822766520)};
-  \addplot[seriesthree, series, densely dashed, line width=1.1pt] coordinates {(4,1) (30,1)};
-  \addplot[violet!80!black, series, dashdotted, line width=1.1pt] coordinates {(4,3) (30,3)};
+  legend style={at={(0.03,0.97)}, anchor=north west}]
+  \fill[seriestwo!7] (axis cs:16,0.6) rectangle (axis cs:31,5e9);
+  \draw[black!45, dotted, line width=.7pt] (axis cs:8,0.6) -- (axis cs:8,5e9);
+  \draw[seriestwo!85!black, dashed, line width=.7pt] (axis cs:16,0.6) -- (axis cs:16,5e9);
+  \addplot[seriesone, series, mark=*, mark size=1.5pt] coordinates {(4,1) (6,3) (8,12) (10,55) (12,273) (14,1428) (16,7752) (18,43263) (20,246675) (22,1430715) (24,8414640) (26,50067108) (28,300830572) (30,1822766520)};
+  \addplot[seriesthree, series, densely dashed] coordinates {(4,1) (30,1)};
+  \addplot[seriesfour, series, dashdotted] coordinates {(4,3) (30,3)};
+  \node[anchor=south west, font=\tiny, text=black!65, align=left] at (axis cs:8.3,3.5e4) {$n\ge8$: outside $\overline{\mathcal D}$\\(contour~\eqref{eq:quad-contour})};
+  \node[anchor=south east, font=\tiny, text=seriestwo!85!black, align=right] at (axis cs:30.3,18) {$n\ge16$: $>7\,700$ per polygon\\($>1.4\times10^6$ at $n=22$)};
   \legend{i.i.d.\ formula (largest polygon), {bound per polygon for $r\le3$}, {bound per polygon for $r\le5$}}
 \end{axis}
 \end{tikzpicture}
@@ -856,15 +935,15 @@ The remainder of the paper is organized into four sections, whose logical depend
 \begin{tikzpicture}[
   font=\fontsize{8.3}{10.1}\selectfont,
   execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\thinmuskip=3mu\medmuskip=4mu\thickmuskip=5mu},
-  box/.style={draw=black!50, rounded corners=3pt, align=center, inner sep=3.5pt, minimum height=10mm, text width=40mm},
-  analytic/.style={box, fill=green!12!white},
-  certified/.style={box, draw=orange!70!black, fill=orange!13},
-  literature/.style={box, fill=black!13},
-  result/.style={box, draw=black, very thick, fill=green!7!white},
-  open/.style={box, draw=red!55!black, dashed, fill=red!4},
-  dependency/.style={-{Stealth[length=2mm]}, black!65, thick, rounded corners=3pt},
+  box/.style={draw=black!40, rounded corners=3pt, align=center, inner sep=3.5pt, minimum height=10mm, text width=40mm},
+  analytic/.style={box, draw=seriesone!55, fill=seriesone!11},
+  certified/.style={box, draw=seriestwo!70!black, fill=seriestwo!12},
+  literature/.style={box, draw=black!40, fill=black!8},
+  result/.style={box, draw=seriesone!85!black, very thick, fill=seriesone!4},
+  open/.style={box, draw=seriesfive!70!black, dashed, fill=seriesfive!5},
+  dependency/.style={-{Stealth[length=2mm]}, black!60, thick, rounded corners=3pt},
   heading/.style={font=\bfseries\fontsize{8.5}{10}\selectfont, text=black!65},
-  panel/.style={draw=black!40, rounded corners=4pt, inner sep=6pt, fill=black!2}
+  panel/.style={draw=black!35, rounded corners=4pt, inner sep=6pt, fill=black!2}
 ]
 
 % Generated by maps.py; edit the specification there.
@@ -945,11 +1024,11 @@ The remainder of the paper is organized into four sections, whose logical depend
   \draw[dependency] (moments) -- (optimal);
 \end{scope}
 \begin{scope}[shift={(-1.90,-8.00)}, every node/.style={font=\fontsize{8}{9.5}\selectfont, anchor=west}]
-  \draw[draw=black, very thick, fill=green!7!white, rounded corners=1pt] (0,1.57) rectangle ++(0.28,0.24);
+  \draw[draw=seriesone!85!black, very thick, fill=seriesone!4, rounded corners=1pt] (0,1.57) rectangle ++(0.28,0.24);
   \node at (0.4,1.69) {Result of the paper};
-  \draw[draw=black!50, fill=green!12!white, rounded corners=1pt] (0,1.15) rectangle ++(0.28,0.24);
+  \draw[draw=seriesone!55, fill=seriesone!11, rounded corners=1pt] (0,1.15) rectangle ++(0.28,0.24);
   \node at (0.4,1.27) {Analytical step};
-  \draw[draw=black!50, fill=black!13, rounded corners=1pt] (0,0.73) rectangle ++(0.28,0.24);
+  \draw[draw=black!40, fill=black!8, rounded corners=1pt] (0,0.73) rectangle ++(0.28,0.24);
   \node at (0.4,0.85) {Literature};
   \draw[dependency] (0,0.43) -- ++(0.56,0);
   \node at (0.65,0.43) {Used in the proof};
@@ -1348,7 +1427,7 @@ The contour prescription proves convergence of each term at ordered real configu
 \item \texttt{check\_contour.py} compares~\eqref{eq:quad-contour} with independent Gaussian quadrature, including the endpoint configuration for $n=10$ and $n=11$.
 \item \texttt{check\_moments.py} compares~\eqref{eq:iidmoments} for $n\le8$ and $p\le4$ with quadrature, \eqref{eq:general} for singular covariance matrices and~\eqref{eq:reduction} with simulation, and Lemma~\ref{lem:variation} for $m=4$ with a numerical continuation of~\eqref{eq:plackett}. It also computes Table~\ref{tab:variance}.
 \item \texttt{make\_figure.py} computes the values in Figure~\ref{fig:example}.
-\item \texttt{make\_extension\_figures.py} reproduces Figures~\ref{fig:contour} and~\ref{fig:elliptical} from their analytic formulas.
+\item \texttt{make\_extension\_figures.py} computes the contour and elliptical-law curves for Figures~\ref{fig:contour} and~\ref{fig:elliptical}.
 \end{itemize}
 
 \paragraph{Funding.} This work received no external funding.
