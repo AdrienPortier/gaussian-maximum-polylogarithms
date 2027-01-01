@@ -1,10 +1,12 @@
 # The Expected Maximum of Gaussian Variables by Multiple Polylogarithms
 
-**Adrien Portier**
+**Adrien Portier** · Master's student in Actuarial Science, UCLouvain, Belgium
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/gaussian-maximum-polylogarithms.pdf)
-[![Hexagon](https://img.shields.io/badge/Hexagon-2612.10392-0d7a72.svg)](https://hexagonmath.org/2612.10392)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.10392v1-0d7a72.svg)](https://hexagonmath.org/2612.10392v1)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
+[![Code license: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE)
+[![Paper license: CC BY 4.0](https://img.shields.io/badge/Paper_license-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 For three independent standard Gaussian variables, $\mathrm{E}[\max(G_1,G_2,G_3)]=3/(2\sqrt\pi)$. The [manuscript](paper/gaussian-maximum-polylogarithms.pdf) (also on [Hexagon](https://hexagonmath.org/2612.10392), `hexagon:2612.10392`) gives a binomial expansion for every sample size and explicit dilogarithms at $n=6,7$. For a centered Gaussian vector with any covariance matrix, it expresses the expected maximum and the moments of its order statistics in multiple polylogarithms. The starting point is a quadrangulation formula for a signed Gaussian expectation, with a contour that evaluates each term at every ordered real configuration. The [LaTeX source](paper/gaussian-maximum-polylogarithms.tex) and numerical checks are included.
 
@@ -128,7 +130,7 @@ and the exact unit-circle low-rank formula $\frac{n\sin(\pi/n)}{\sqrt{2\pi}} \to
 
 > The left panel compares Gaussian dependence structures. The right panel counts quadrangulations in the largest polygon for the independent formula. The horizontal lines bound the number of quadrangulations per polygon at fixed rank. The total number of cones and edges can still grow with $n$.
 
-## Reproduce the checks
+## Reproduce the results
 
 | Script | What it does |
 | :--- | :--- |
@@ -154,21 +156,29 @@ python make_extension_figures.py
 
 The checks run in a few seconds.
 
-## Build the manuscript
+## Build the paper
 
 ```sh
 cd paper
 latexmk -pdf gaussian-maximum-polylogarithms.tex
 ```
 
+## Use of AI
+
+This paper was written with extensive help from AI tools: Claude Opus (Anthropic), Codex (OpenAI) and Gemini (Google). They assisted with the proofs, the programs and the text. The author directed the work and is responsible for its content. The author has checked and understood some parts of the paper, but not all of them. The paper has not been peer reviewed, and corrections are welcome as issues in this repository.
+
 ## Citation
 
 ```bibtex
 @misc{portier2026gaussianmax,
-  title        = {The Expected Maximum of Gaussian Variables by Multiple Polylogarithms},
-  author       = {Portier, Adrien},
-  year         = {2026},
-  howpublished = {Hexagon preprint hexagon:2612.10392},
-  url          = {https://hexagonmath.org/2612.10392}
+  title  = {The Expected Maximum of {G}aussian Variables by Multiple Polylogarithms},
+  author = {Portier, Adrien},
+  year   = {2026},
+  note   = {Preprint, Hexagon 2612.10392v1},
+  url    = {https://hexagonmath.org/2612.10392v1}
 }
 ```
+
+## License
+
+The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [Apache License 2.0](LICENSE).
